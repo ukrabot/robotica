@@ -19,42 +19,41 @@ fmt = lambda n: '$' + f'{n:,}'.replace(',', '.')
 
 cards = []
 for p in products:
-    inc = ''.join(f'<li>{esc(i)}</li>' for i in p.get('includes', []))
+    name = p['name'].split(':')[0].strip()
     cards.append(f'''<article class="dp-card" id="{esc(p['slug'])}">
-  <a class="dp-img" href="{esc(p['url'])}"><img src="{esc(p.get('cover', p['img']))}" alt="Portada de {esc(p['short'])}" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p.get('cover', p['img']))}" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="{esc(p['url'])}">{esc(p['name'])}</a></h2>
+    <h2><a href="{esc(p['url'])}">{esc(name)}</a></h2>
     <p>{esc(p.get('desc', ''))}</p>
-    <ul>{inc}</ul>
     <div class="dp-price"><strong data-price-slug="{esc(p['slug'])}">{fmt(p['price'])}</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="{esc(p['slug'])}" aria-label="Comprar {esc(p['short'])}"></div>
-    <p class="dp-links"><a href="{esc(p['url'])}">Ver qué incluye →</a><a href="{esc(p['article'])}">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="{esc(p['url'])}">Ver el pack</a>
+    <a class="dp-guide" href="{esc(p['article'])}">Leer la guía gratuita</a>
   </div>
 </article>''')
 
 page_css = '''
-.dp-hero{max-width:1120px;margin:0 auto;padding:56px 24px 12px}
+.dp-hero{max-width:1240px;margin:0 auto;padding:56px 24px 12px}
 .dp-eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a97b23}
 .dp-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin:10px 0 14px}
 .dp-hero p{max-width:640px;color:#57534a;font-size:1.08rem;margin:0}
-.dp-wrap{max-width:1120px;margin:0 auto;padding:28px 24px 30px;display:grid;gap:28px}
-.dp-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:20px;padding:28px;align-items:start}
-.dp-img img{display:block;width:100%;height:auto;border-radius:14px}
-.dp-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#e7f0e4;color:#3f7a4b;font-size:.75rem;font-weight:700}
-.dp-card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.8rem;line-height:1.15;margin:10px 0 10px}
+.dp-wrap{max-width:1240px;margin:0 auto;padding:28px 24px 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dp-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:18px;overflow:hidden;transition:box-shadow .2s,transform .2s}\n.dp-card:hover{box-shadow:0 16px 36px rgba(30,25,15,.1);transform:translateY(-2px)}\n.dp-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.dp-img img{display:block;width:100%;height:auto}
+.dp-tag{align-self:flex-start;display:inline-block;padding:3px 10px;border-radius:999px;background:#e7f0e4;color:#3f7a4b;font-size:.75rem;font-weight:700}
+.dp-card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.3rem;line-height:1.2;margin:10px 0 8px}
 .dp-card h2 a{color:inherit;text-decoration:none}
 .dp-card h2 a:hover{text-decoration:underline}
-.dp-card p{color:#57534a;margin:0 0 12px}
+.dp-card p{color:#57534a;margin:0 0 14px;font-size:.92rem;line-height:1.55;flex:1}\n.dp-btn{display:block;text-align:center;padding:11px 14px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;margin-top:10px}\n.dp-btn:hover{background:#8d6519}\n.dp-guide{display:block;text-align:center;margin-top:10px;font-size:.88rem;color:#2f6fb0;font-weight:600;text-decoration:none}\n.dp-guide:hover{text-decoration:underline}
 .dp-card ul{margin:0 0 16px;padding-left:20px;color:#1e1b15}
 .dp-card li{margin-bottom:6px}
 .dp-price{display:flex;align-items:baseline;gap:12px}
-.dp-price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2rem}
+.dp-price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.7rem}
 .dp-price span{color:#57534a;font-size:.9rem}
 .dp-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0!important}
 .dp-links a{color:#2f6fb0;font-weight:600;text-decoration:none}
 .dp-links a:hover{text-decoration:underline}
-.dp-steps{max-width:1120px;margin:0 auto;padding:10px 24px 70px}
+.dp-steps{max-width:1240px;margin:0 auto;padding:10px 24px 70px}
 .dp-steps h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.7rem;margin:0 0 16px}
 .dp-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .dp-steps li{background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:16px;padding:20px;counter-increment:s}
@@ -62,7 +61,7 @@ page_css = '''
 .dp-steps b{display:block;margin-bottom:4px}
 .dp-steps li span{color:#57534a;font-size:.95rem}
 .dp-fine{color:#8b8577;font-size:.86rem;margin:18px 0 0}
-@media (max-width:860px){.dp-card{grid-template-columns:1fr;padding:20px;gap:20px}.dp-steps ol{grid-template-columns:1fr}}
+@media (max-width:1100px){.dp-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}\n@media (max-width:860px){.dp-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-steps ol{grid-template-columns:1fr}}\n@media (max-width:540px){.dp-wrap{grid-template-columns:1fr}}
 '''
 
 body = f'''<main id="main">
@@ -106,7 +105,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}{page_css}</style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
 {tracking}</head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -115,7 +114,7 @@ page = f'''<!DOCTYPE html>
 
 {body}
 
-<script src="/tienda/tienda.js?v=6" defer></script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 {footer}'''
 open('productos-digitales.html', 'w', encoding='utf-8').write(page)
 print('ok productos-digitales.html', len(page))
@@ -135,6 +134,7 @@ pd_css = page_css + """
 .pd-sub{font-size:1.12rem;color:#1e1b15;margin:0 0 12px}
 .pd-buy>p{color:#57534a}
 .pd-buy .dp-price{margin:18px 0 12px}
+.pd-buy .dp-price strong{font-size:2.2rem}
 .pd-trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px;color:#57534a;font-size:.92rem}
 .pd-trust li:before{content:"\\2713";color:#3f7a4b;font-weight:700;margin-right:8px}
 .pd-sec{margin:48px 0 0;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:20px;padding:30px}
@@ -233,7 +233,7 @@ for k, p in enumerate(products):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}{pd_css}</style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {tracking}</head>
 <body>
@@ -243,7 +243,7 @@ for k, p in enumerate(products):
 
 {pbody}
 
-<script src="/tienda/tienda.js?v=6" defer></script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 {footer}'''
     open(f'producto-digital/{slug}.html', 'w', encoding='utf-8').write(pg)
 print('ok', len(products), 'páginas en producto-digital/')

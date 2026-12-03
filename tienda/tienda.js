@@ -407,44 +407,96 @@
     var slug = box.getAttribute('data-ukr-pack');
     var seen = {}; try { seen = JSON.parse(store(PROMO_KEY) || '{}') || {}; } catch (e) { seen = {}; }
     if (seen[slug] && Date.now() - seen[slug] < 7 * 864e5) return;
-    var test = /[?&]ukr_promo=(\d+)/.exec(location.search);
-    catalog().then(function (d) {
-      var p = d.bySlug[slug];
-      if (!d.promo || !p || !p.available || Cart.qty(slug)) return;
-      var need = (test ? Number(test[1]) : d.promo.delay || 60) * 1000, read = 0, last = Date.now(), timer;
-      function packOnScreen() {
-        var r = box.getBoundingClientRect();
-        return r.top < innerHeight && r.bottom > 0;
-      }
-      function tick() {
+    var t1 = /[?&]ukr_promo=(\d+)/.exec(location.search), t2 = /[?&]ukr_promo2=(\d+)/.exec(location.search);
+    var p, promo;
+    // cuenta solo el tiempo con la pestaña visible y espera a que la tarjeta del pack no esté en pantalla
+    function after(secs, fn) {
+      var need = secs * 1000, read = 0, last = Date.now();
+      var timer = setInterval(function () {
         var now = Date.now();
         if (document.visibilityState === 'visible') read += Math.min(now - last, 2000);
         last = now;
-        if (read >= need && !packOnScreen() && !Cart.qty(slug)) { clearInterval(timer); show(p); }
-      }
-      timer = setInterval(tick, 1000);
+        if (read < need || Cart.qty(slug)) return;
+        var r = box.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) return;
+        clearInterval(timer); fn();
+      }, 1000);
+    }
+    catalog().then(function (d) {
+      p = d.bySlug[slug]; promo = d.promo;
+      if (!promo || !p || !p.available || Cart.qty(slug)) return;
+      after(t1 ? Number(t1[1]) : promo.delay || 60, first);
     }).catch(function () {});
-    function show(p) {
+    function parts() {
+      var x = String(p.name).split(':'), what = (x[1] || '').trim();
+      return { name: x[0], what: what ? what.charAt(0).toUpperCase() + what.slice(1) + '.' : 'Herramientas para aplicar lo que estás leyendo.' };
+    }
+    function buy() { Cart.set(slug, 1); location.href = '/carrito'; }
+    function first() {
       seen[slug] = Date.now(); store(PROMO_KEY, JSON.stringify(seen));
-      var parts = String(p.name).split(':'), name = parts[0], what = (parts[1] || '').trim();
-      what = what ? what.charAt(0).toUpperCase() + what.slice(1) + '.' : 'Herramientas para aplicar lo que estás leyendo.';
+      var n = parts();
       var w = el('aside', { class: 'ukr-promo', role: 'dialog', 'aria-modal': 'false', 'aria-labelledby': 'ukr-promo-t' },
         '<button type="button" class="ukr-promo-x" aria-label="Cerrar">×</button>' +
         '<img src="' + esc(p.img) + '" alt="" width="600" height="400">' +
         '<div class="ukr-promo-b"><p class="ukr-promo-k">¿Te está sirviendo esta guía?</p>' +
         '<p class="ukr-promo-t" id="ukr-promo-t">Compra nuestro pack digital</p>' +
-        '<p class="ukr-promo-n"><strong>' + esc(name) + '</strong><br>' + esc(what) + '</p>' +
+        '<p class="ukr-promo-n"><strong>' + esc(n.name) + '</strong><br>' + esc(n.what) + '</p>' +
         '<button type="button" class="ukr-promo-buy">Comprar · ' + clp(p.price) + '</button>' +
         '<a class="ukr-promo-more" href="' + esc(p.url) + '">Ver qué incluye</a></div>');
       document.body.appendChild(w);
       requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('is-on'); }); });
-      function close() { w.classList.remove('is-on'); document.removeEventListener('keydown', esc1); setTimeout(function () { w.remove(); }, 250); }
+      function close() {
+        w.classList.remove('is-on'); document.removeEventListener('keydown', esc1); setTimeout(function () { w.remove(); }, 250);
+        // si lo cerraron y siguen leyendo, el segundo aviso aparece al centro
+        if (promo.second) after(t2 ? Number(t2[1]) : promo.second.delay || 30, second);
+      }
       function esc1(e) { if (e.key === 'Escape') close(); }
       document.addEventListener('keydown', esc1);
       w.querySelector('.ukr-promo-x').addEventListener('click', close);
-      w.querySelector('.ukr-promo-buy').addEventListener('click', function () { Cart.set(slug, 1); location.href = '/carrito'; });
+      w.querySelector('.ukr-promo-buy').addEventListener('click', buy);
+    }
+    function second() {
+      var n = parts(), cfg = promo.second || {};
+      var title = cfg.title || '¿Quieres aplicar esta guía a tu proyecto?';
+      var text = cfg.text || p.desc || n.what;
+      var prev = document.activeElement;
+      var bg = el('div', { class: 'ukr-modal-bg' });
+      var w = el('div', { class: 'ukr-modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'ukr-modal-t', 'aria-describedby': 'ukr-modal-d' },
+        '<button type="button" class="ukr-promo-x" aria-label="Cerrar">×</button>' +
+        '<div class="ukr-modal-img"><img src="' + esc(p.cover || p.img) + '" alt="" width="1200" height="800"></div>' +
+        '<div class="ukr-modal-b"><p class="ukr-promo-k">Pack digital de esta guía</p>' +
+        '<p class="ukr-modal-t" id="ukr-modal-t">' + esc(title) + '</p>' +
+        '<p class="ukr-modal-n"><strong>' + esc(n.name) + '</strong></p>' +
+        '<p class="ukr-modal-d" id="ukr-modal-d">' + esc(text) + '</p>' +
+        '<p class="ukr-modal-p"><strong>' + clp(p.price) + '</strong> pago único · descarga inmediata</p>' +
+        '<button type="button" class="ukr-promo-buy">Comprar · ' + clp(p.price) + '</button>' +
+        '<a class="ukr-promo-more" href="' + esc(p.url) + '">Ver qué incluye</a>' +
+        '<button type="button" class="ukr-modal-no">No, gracias</button></div>');
+      bg.appendChild(w); document.body.appendChild(bg);
+      var oldOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('is-on'); }); });
+      var buyBtn = w.querySelector('.ukr-promo-buy'); buyBtn.focus();
+      function close() {
+        bg.classList.remove('is-on'); document.removeEventListener('keydown', key);
+        document.documentElement.style.overflow = oldOverflow;
+        setTimeout(function () { bg.remove(); }, 250); if (prev && prev.focus) prev.focus();
+      }
+      function key(e) {
+        if (e.key === 'Escape') { close(); return; }
+        if (e.key === 'Tab') { // mantiene el foco dentro de la ventana
+          var f = w.querySelectorAll('button, a[href]'), a = f[0], z = f[f.length - 1];
+          if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+          else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+        }
+      }
+      document.addEventListener('keydown', key);
+      bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+      w.querySelector('.ukr-promo-x').addEventListener('click', close);
+      w.querySelector('.ukr-modal-no').addEventListener('click', close);
+      buyBtn.addEventListener('click', buy);
     }
   }
+
 
   // ------------------------------------------------------------ arranque
   function start() {

@@ -214,11 +214,15 @@ tr.files-row td{background:#fbf9f4;padding:14px 16px}
           <h3>Aviso del pack en los artículos</h3>
           <p class="dim" style="margin:0">Cuando alguien lleva un tiempo leyendo un artículo que tiene pack, aparece un aviso en una esquina para comprar ese pack. Se muestra una vez por artículo cada 7 días y nunca si el pack ya está en su carrito o no tiene archivos.</p>
           <div class="field" style="margin-bottom:0"><label class="switch"><input type="checkbox" id="pp-on"> Mostrar el aviso</label></div>
-          <div class="inline">
-            <div class="field"><label for="pp-secs">Segundos de lectura antes del aviso</label><input id="pp-secs" type="number" min="10" max="600" step="5"></div>
-            <button class="btn" type="submit">Guardar</button>
-          </div>
-          <p class="msg hidden" id="pp-msg" role="status" style="margin:12px 0 0"></p>
+          <div class="field"><label for="pp-secs">Segundos de lectura antes del aviso</label><input id="pp-secs" type="number" min="10" max="600" step="5"></div>
+          <h3 style="margin-top:18px">Segundo aviso, al centro de la pantalla</h3>
+          <p class="dim" style="margin:0">Si la persona cierra el primer aviso y sigue leyendo, aparece una ventana al centro con el mismo pack. Solo una vez por visita.</p>
+          <div class="field" style="margin-bottom:0"><label class="switch"><input type="checkbox" id="pp2-on"> Mostrar el segundo aviso</label></div>
+          <div class="field"><label for="pp2-secs">Segundos de lectura después de cerrar el primero</label><input id="pp2-secs" type="number" min="10" max="600" step="5"></div>
+          <div class="field"><label for="pp2-title">Título (opcional, hasta 80 caracteres)</label><input id="pp2-title" maxlength="80"><span class="dim">Si lo dejas vacío: “¿Quieres aplicar esta guía a tu proyecto?”</span></div>
+          <div class="field"><label for="pp2-text">Texto (opcional, hasta 240 caracteres)</label><textarea id="pp2-text" rows="3" maxlength="240"></textarea><span class="dim">Si lo dejas vacío se muestra la descripción del pack.</span></div>
+          <button class="btn" type="submit">Guardar avisos</button>
+          <p class="msg hidden" id="promo-msg" role="status" style="margin:12px 0 0"></p>
         </form>
       </div>
       <div class="card table-wrap"><table>
@@ -518,12 +522,14 @@ $('#dprice-form').addEventListener('submit',function(e){
   .then(function(s){msg($('#dp-msg'),s.digital_price>0?'Listo: todos los packs cuestan '+clp(s.digital_price)+'.':'Precio general desactivado: cada pack usa su propio precio.','ok');loadProducts()})
   .catch(function(err){if(err.message!=='401')msg($('#dp-msg'),err.message,'err')});
 });
-function loadPromo(){api('/api/admin/settings').then(function(s){$('#pp-on').checked=s.pack_popup!==0;$('#pp-secs').value=s.pack_popup_secs||60}).catch(function(){})}
+function loadPromo(){api('/api/admin/settings').then(function(s){$('#pp-on').checked=s.pack_popup!==0;$('#pp-secs').value=s.pack_popup_secs||60;
+  $('#pp2-on').checked=s.pack_popup2!==0;$('#pp2-secs').value=s.pack_popup2_secs||30;$('#pp2-title').value=s.pack_popup2_title||'';$('#pp2-text').value=s.pack_popup2_text||''}).catch(function(){})}
 $('#promo-form').addEventListener('submit',function(e){
   e.preventDefault();
-  api('/api/admin/settings',{method:'POST',body:{pack_popup:$('#pp-on').checked,pack_popup_secs:Number($('#pp-secs').value)}})
-  .then(function(s){msg($('#pp-msg'),s.pack_popup?'Aviso activo: aparece a los '+s.pack_popup_secs+' segundos de lectura.':'Aviso desactivado.','ok')})
-  .catch(function(err){if(err.message!=='401')msg($('#pp-msg'),err.message,'err')});
+  api('/api/admin/settings',{method:'POST',body:{pack_popup:$('#pp-on').checked,pack_popup_secs:Number($('#pp-secs').value),
+    pack_popup2:$('#pp2-on').checked,pack_popup2_secs:Number($('#pp2-secs').value),pack_popup2_title:$('#pp2-title').value,pack_popup2_text:$('#pp2-text').value}})
+  .then(function(s){msg($('#promo-msg'),!s.pack_popup?'Avisos desactivados.':'Primer aviso a los '+s.pack_popup_secs+' s de lectura'+(s.pack_popup2?'; si lo cierran, el segundo aparece al centro '+s.pack_popup2_secs+' s después.':'; segundo aviso desactivado.'),'ok')})
+  .catch(function(err){if(err.message!=='401')msg($('#promo-msg'),err.message,'err')});
 });
 
 // ---------------------------------------------------- envío

@@ -375,11 +375,16 @@ async function catalog(env) {
   return json({
     products: CATALOG.map(p => {
       const m = merged(p.slug, overrides, files, settings);
-      return { slug: m.slug, name: m.name, short: m.short, price: m.price, img: m.img, url: m.url, stock: m.stock, available: m.available, digital: m.digital };
+      return { slug: m.slug, name: m.name, short: m.short, price: m.price, img: m.img, url: m.url, stock: m.stock, available: m.available, digital: m.digital,
+        ...(m.digital ? { desc: m.desc, cover: m.cover } : {}) };
     }),
     shipping: { rm: settings.ship_rm, regiones: settings.ship_regiones },
     fx: methods.includes('paypal') ? { rate: settings.pp_rate, markup: settings.pp_markup } : null,
-    promo: settings.pack_popup === 0 ? null : { delay: settings.pack_popup_secs },
+    // aviso del pack en los artículos: el primero en una esquina; si lo cierran, un segundo al centro
+    promo: settings.pack_popup === 0 ? null : {
+      delay: settings.pack_popup_secs,
+      second: settings.pack_popup2 === 0 ? null : { delay: settings.pack_popup2_secs, title: settings.pack_popup2_title, text: settings.pack_popup2_text },
+    },
     regions: REGIONS,
     methods,
   });
@@ -735,7 +740,18 @@ async function admin(req, env, url) {
       if (![rm, rg].every(v => Number.isInteger(v) && v >= 0 && v <= 200000)) return fail('Las tarifas deben ser números enteros entre $0 y $200.000.');
       patch.ship_rm = rm; patch.ship_regiones = rg;
     }
-    for (const k of ['pay_flow', 'pay_mp', 'pay_pp', 'pack_popup']) if (b[k] !== undefined) patch[k] = b[k] ? 1 : 0;
+    for (const k of ['pay_flow', 'pay_mp', 'pay_pp', 'pack_popup', 'pack_popup2']) if (b[k] !== undefined) patch[k] = b[k] ? 1 : 0;
+    if (b.pack_popup2_secs !== undefined) {
+      const v = Number(b.pack_popup2_secs);
+      if (!Number.isInteger(v) || v < 10 || v > 600) return fail('El tiempo del segundo aviso debe estar entre 10 y 600 segundos.');
+      patch.pack_popup2_secs = v;
+    }
+    for (const [k, max] of [['pack_popup2_title', 80], ['pack_popup2_text', 240]]) {
+      if (b[k] === undefined) continue;
+      const v = String(b[k] ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (v.length > max) return fail(`El ${k === 'pack_popup2_title' ? 'título' : 'texto'} del segundo aviso admite hasta ${max} caracteres.`);
+      patch[k] = v;
+    }
     if (b.pp_rate !== undefined) {
       const v = Math.round(Number(b.pp_rate) * 100) / 100;
       if (!(v >= 100 && v <= 10000)) return fail('El tipo de cambio debe estar entre $100 y $10.000 por dólar.');

@@ -135,3 +135,20 @@
 .ukr-promo button:focus-visible,.ukr-promo a:focus-visible{outline:2px solid var(--t-blue);outline-offset:2px}
 @media (max-width:600px){.ukr-promo{left:12px;right:12px;bottom:12px;width:auto;max-width:none;display:grid;grid-template-columns:96px 1fr}.ukr-promo img{height:100%;aspect-ratio:auto;object-position:82% 50%}.ukr-promo-b{padding:12px 14px 14px}.ukr-promo-k{display:none}.ukr-promo-t{font-size:1.05rem;padding-right:28px}.ukr-promo-n{font-size:.82rem;margin-bottom:10px}.ukr-promo-buy{padding:10px 12px;font-size:.94rem}.ukr-promo-more{margin-top:6px}.ukr-promo-x{background:transparent;color:var(--t-ink)}}
 @media (prefers-reduced-motion:reduce){.ukr-promo{transition:none}}
+.ukr-modal-bg{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;padding:16px;background:rgba(20,18,12,.55);opacity:0;transition:opacity .25s}
+.ukr-modal-bg.is-on{opacity:1}
+.ukr-modal{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--t-card);color:var(--t-ink);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;transform:translateY(16px) scale(.98);transition:transform .25s}
+.ukr-modal-bg.is-on .ukr-modal{transform:none}
+.ukr-modal-img{background:#1e1b15;display:flex;align-items:center}
+.ukr-modal-img img{display:block;width:100%;height:auto}
+.ukr-modal-b{padding:30px 28px 26px}
+.ukr-modal-t{margin:4px 0 10px;font:600 1.6rem/1.2 Lora,Georgia,serif}
+.ukr-modal-n{margin:0 0 6px;font-size:1rem}
+.ukr-modal-d{margin:0 0 14px;font-size:.95rem;line-height:1.55;color:var(--t-muted)}
+.ukr-modal-p{margin:0 0 16px;font-size:.9rem;color:var(--t-muted)}
+.ukr-modal-p strong{font:400 1.7rem Lora,Georgia,serif;color:var(--t-ink);margin-right:6px}
+.ukr-modal-no{display:block;margin:12px auto 0;border:0;background:none;color:var(--t-muted);font:500 .86rem Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.ukr-modal button:focus-visible,.ukr-modal a:focus-visible{outline:2px solid var(--t-blue);outline-offset:2px}
+@media (max-width:700px){.ukr-modal{grid-template-columns:1fr}.ukr-modal-img img{aspect-ratio:3/2;height:auto}.ukr-modal-b{padding:20px 20px 18px}.ukr-modal-t{font-size:1.3rem}}
+@media (prefers-reduced-motion:reduce){.ukr-modal-bg,.ukr-modal{transition:none}}
+.ukr-modal .ukr-promo-x{z-index:2;background:rgba(30,25,15,.72);color:#fff}

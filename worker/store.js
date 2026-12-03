@@ -15,6 +15,8 @@ const UNPAID = ['pendiente_pago', 'rechazado', 'anulado', 'error_flow'];
 // Un pedido solo digital se entrega al pagarse (la entrega es la descarga)
 const paidStatus = o => (o.zone === 'digital' ? 'entregado' : 'pagado');
 const CHUNK = 1024 * 1024; // las celdas BLOB de SQLite en Durable Objects admiten hasta 2 MB
+// Ajustes que se guardan como texto (el resto son números)
+const TEXT_SETTINGS = ['pack_popup2_title', 'pack_popup2_text'];
 // Estados de preparación que el admin puede asignar a un pedido pagado
 export const FULFILL = ['pagado', 'preparando', 'enviado', 'entregado', 'cancelado'];
 
@@ -100,13 +102,15 @@ export class Store extends DurableObject {
 
   // ---------------------------------------------------------------- ajustes
   getSettings() {
-    const s = { ship_rm: 3990, ship_regiones: 5990, pay_flow: 1, pay_mp: 1, pay_pp: 1, pp_rate: 0, pp_markup: 0, pp_rate_at: 0, digital_price: 0, pack_popup: 1, pack_popup_secs: 60 };
-    for (const r of this.sql.exec('SELECT key, value FROM settings').toArray()) s[r.key] = Number(r.value);
+    const s = { ship_rm: 3990, ship_regiones: 5990, pay_flow: 1, pay_mp: 1, pay_pp: 1, pp_rate: 0, pp_markup: 0, pp_rate_at: 0, digital_price: 0, pack_popup: 1, pack_popup_secs: 60,
+      pack_popup2: 1, pack_popup2_secs: 30, pack_popup2_title: '', pack_popup2_text: '' };
+    for (const r of this.sql.exec('SELECT key, value FROM settings').toArray()) s[r.key] = TEXT_SETTINGS.includes(r.key) ? r.value : Number(r.value);
     return s;
   }
   saveSettings(patch) {
     for (const [k, v] of Object.entries(patch)) {
-      if (!['ship_rm', 'ship_regiones', 'pay_flow', 'pay_mp', 'pay_pp', 'pp_rate', 'pp_markup', 'pp_rate_at', 'digital_price', 'pack_popup', 'pack_popup_secs'].includes(k)) continue;
+      if (!['ship_rm', 'ship_regiones', 'pay_flow', 'pay_mp', 'pay_pp', 'pp_rate', 'pp_markup', 'pp_rate_at', 'digital_price', 'pack_popup', 'pack_popup_secs',
+        'pack_popup2', 'pack_popup2_secs', ...TEXT_SETTINGS].includes(k)) continue;
       this.sql.exec('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', k, String(v));
     }
     return this.getSettings();

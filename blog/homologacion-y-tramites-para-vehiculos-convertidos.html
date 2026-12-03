@@ -296,19 +296,24 @@ details p{padding-top:10px;margin-bottom:0}
   </script>
 
 <style>
-.pack-link{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;margin:40px 0;padding:20px;border:1px solid rgba(169,123,35,.35);border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(30,25,15,.05)}
-.pack-link img{width:100%;height:auto;border-radius:10px;display:block}
-.pack-link .pack-tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
-.pack-link .pack-link-t{font-family:Georgia,serif;font-size:1.35rem;line-height:1.25;margin:6px 0 6px;color:#1e1b15}
-.pack-link .pack-link-t a{color:inherit;text-decoration:none}
-.pack-link .pack-link-t a:hover{text-decoration:underline}
-.pack-link p{margin:0 0 12px;font-size:.95rem}
-.pack-link .pack-link-btn{display:inline-block;padding:10px 18px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:.92rem}
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
 .pack-link .pack-link-btn:hover{background:#8d6519}
 .pack-callout a{font-weight:600}
-@media (max-width:640px){.pack-link{grid-template-columns:1fr;gap:14px}}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
 </style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
 </head>
 <body>
 
@@ -364,13 +369,15 @@ details p{padding-top:10px;margin-bottom:0}
   </ol>
 </div>
 
-<aside id="pack" class="pack-link" data-ukr-pack="pack-homologacion-ev" aria-label="Pack digital de esta guía">
-  <a href="/producto-digital/pack-homologacion-ev" tabindex="-1" aria-hidden="true"><img src="/blog/pack-homologacion-ev-thumb.jpg" alt="" width="600" height="400" loading="lazy"></a>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-homologacion-ev" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-homologacion-ev" tabindex="-1" aria-hidden="true"><img src="/blog/pack-homologacion-ev.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div>
-    <span class="pack-tag">Pack digital de esta guía</span>
-    <p class="pack-link-t"><a href="/producto-digital/pack-homologacion-ev">Pack Homologación EV</a></p>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-homologacion-ev">Pack Homologación EV: prepárate mientras llega el reglamento</a></h2>
     <p>Revisa si tu auto calificaría para una conversión legal, calcula el cambio de masa y de reparto por eje, prepara la seguridad eléctrica, compara talleres y arma el expediente mientras se publica el reglamento de la Ley 21.793.</p>
-    <a class="pack-link-btn" href="/producto-digital/pack-homologacion-ev">Ver qué incluye · <span data-price-slug="pack-homologacion-ev">$7.990</span></a>
+    <ul><li>Planificador en Excel con 8 hojas: elegibilidad, masa y reparto por eje, seguridad eléctrica, comparación de talleres, expediente, trámites y seguimiento normativo</li><li>Guía en PDF de 18 páginas: estado de la normativa, la Ley 21.793, el borrador de reglamento, elegibilidad, Par Modelo-Kit, talleres, seguridad eléctrica, certificados, Registro Civil, seguro y qué hacer si ya convertiste</li><li>Modelo de solicitud por Ley de Transparencia y diagrama de la ruta de trámites</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-homologacion-ev">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-homologacion-ev">Ver el pack completo</a>
   </div>
 </aside>
 
@@ -783,6 +790,6 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
-<script src="/tienda/tienda.js?v=6" defer></script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>

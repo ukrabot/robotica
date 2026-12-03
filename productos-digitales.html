@@ -96,27 +96,33 @@ footer{border-top:1px solid var(--border);background:#f1ede3}
 @media(max-width:940px){.wrap{grid-template-columns:1fr}.side{position:static}}
 @media(max-width:700px){.prose{padding:26px 22px}.nav-links{gap:12px}.page-hero{padding-top:44px}}
 
-.dp-hero{max-width:1120px;margin:0 auto;padding:56px 24px 12px}
+.dp-hero{max-width:1240px;margin:0 auto;padding:56px 24px 12px}
 .dp-eyebrow{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#a97b23}
 .dp-hero h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.08;margin:10px 0 14px}
 .dp-hero p{max-width:640px;color:#57534a;font-size:1.08rem;margin:0}
-.dp-wrap{max-width:1120px;margin:0 auto;padding:28px 24px 30px;display:grid;gap:28px}
-.dp-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:20px;padding:28px;align-items:start}
-.dp-img img{display:block;width:100%;height:auto;border-radius:14px}
-.dp-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:#e7f0e4;color:#3f7a4b;font-size:.75rem;font-weight:700}
-.dp-card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.8rem;line-height:1.15;margin:10px 0 10px}
+.dp-wrap{max-width:1240px;margin:0 auto;padding:28px 24px 30px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.dp-card{display:flex;flex-direction:column;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:18px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.dp-card:hover{box-shadow:0 16px 36px rgba(30,25,15,.1);transform:translateY(-2px)}
+.dp-body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
+.dp-img img{display:block;width:100%;height:auto}
+.dp-tag{align-self:flex-start;display:inline-block;padding:3px 10px;border-radius:999px;background:#e7f0e4;color:#3f7a4b;font-size:.75rem;font-weight:700}
+.dp-card h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.3rem;line-height:1.2;margin:10px 0 8px}
 .dp-card h2 a{color:inherit;text-decoration:none}
 .dp-card h2 a:hover{text-decoration:underline}
-.dp-card p{color:#57534a;margin:0 0 12px}
+.dp-card p{color:#57534a;margin:0 0 14px;font-size:.92rem;line-height:1.55;flex:1}
+.dp-btn{display:block;text-align:center;padding:11px 14px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;margin-top:10px}
+.dp-btn:hover{background:#8d6519}
+.dp-guide{display:block;text-align:center;margin-top:10px;font-size:.88rem;color:#2f6fb0;font-weight:600;text-decoration:none}
+.dp-guide:hover{text-decoration:underline}
 .dp-card ul{margin:0 0 16px;padding-left:20px;color:#1e1b15}
 .dp-card li{margin-bottom:6px}
 .dp-price{display:flex;align-items:baseline;gap:12px}
-.dp-price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2rem}
+.dp-price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.7rem}
 .dp-price span{color:#57534a;font-size:.9rem}
 .dp-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0!important}
 .dp-links a{color:#2f6fb0;font-weight:600;text-decoration:none}
 .dp-links a:hover{text-decoration:underline}
-.dp-steps{max-width:1120px;margin:0 auto;padding:10px 24px 70px}
+.dp-steps{max-width:1240px;margin:0 auto;padding:10px 24px 70px}
 .dp-steps h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.7rem;margin:0 0 16px}
 .dp-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
 .dp-steps li{background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:16px;padding:20px;counter-increment:s}
@@ -124,9 +130,11 @@ footer{border-top:1px solid var(--border);background:#f1ede3}
 .dp-steps b{display:block;margin-bottom:4px}
 .dp-steps li span{color:#57534a;font-size:.95rem}
 .dp-fine{color:#8b8577;font-size:.86rem;margin:18px 0 0}
-@media (max-width:860px){.dp-card{grid-template-columns:1fr;padding:20px;gap:20px}.dp-steps ol{grid-template-columns:1fr}}
+@media (max-width:1100px){.dp-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.dp-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.dp-steps ol{grid-template-columns:1fr}}
+@media (max-width:540px){.dp-wrap{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
 
 
 <!-- Google tag (gtag.js) -->
@@ -180,195 +188,179 @@ footer{border-top:1px solid var(--border);background:#f1ede3}
 </section>
 <section class="dp-wrap" aria-label="Productos">
 <article class="dp-card" id="pack-conversion-ev">
-  <a class="dp-img" href="/producto-digital/pack-conversion-ev"><img src="/blog/pack-conversion-ev.jpg" alt="Portada de Pack Conversión EV (Excel + PDF)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-conversion-ev" tabindex="-1" aria-hidden="true"><img src="/blog/pack-conversion-ev.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-conversion-ev">Pack Conversión EV: planificador en Excel + guía práctica en PDF</a></h2>
+    <h2><a href="/producto-digital/pack-conversion-ev">Pack Conversión EV</a></h2>
     <p>Haz los números de tu conversión a eléctrico antes de comprar: un planificador que calcula con los datos de tu auto y una guía práctica para llevar el proyecto ordenado hasta el certificado, con la Ley 21.793 explicada.</p>
-    <ul><li>Planificador en Excel con 10 hojas: peso, batería, consumo, autonomía, motor, presupuesto, ahorro, checklist y registro de consumo</li><li>Guía práctica en PDF de 13 páginas: test de decisión, normativa en Chile, preguntas para el taller, seguridad de alto voltaje y plan de pruebas</li><li>Se entrega en un archivo .zip con instrucciones; se abre en Excel, LibreOffice y Google Sheets</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-conversion-ev">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-conversion-ev" aria-label="Comprar Pack Conversión EV (Excel + PDF)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-conversion-ev">Ver qué incluye →</a><a href="/blog/transforma-tu-vehiculo-guia-completa-sobre-kits-de-conversion-a-coche-electrico">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-conversion-ev">Ver el pack</a>
+    <a class="dp-guide" href="/blog/transforma-tu-vehiculo-guia-completa-sobre-kits-de-conversion-a-coche-electrico">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-reparacion-baterias">
-  <a class="dp-img" href="/producto-digital/pack-reparacion-baterias"><img src="/blog/pack-reparacion-baterias.jpg" alt="Portada de Pack Reparación de Baterías (Excel + PDF)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-reparacion-baterias" tabindex="-1" aria-hidden="true"><img src="/blog/pack-reparacion-baterias.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-reparacion-baterias">Pack Reparación de Baterías: planilla de diagnóstico en Excel + guía práctica en PDF</a></h2>
+    <h2><a href="/producto-digital/pack-reparacion-baterias">Pack Reparación de Baterías</a></h2>
     <p>Diagnostica tu batería de taladro grupo por grupo, elige celdas que soporten la corriente de tu herramienta y decide con números si conviene reparar, llevar a un taller o comprar una nueva.</p>
-    <ul><li>Planilla en Excel con 8 hojas: configuración del pack, diagnóstico por grupo, tabla de celdas, cinta de níquel, costos, checklist y registro</li><li>Guía práctica en PDF de 12 páginas: cuándo no reparar, seguridad con litio, diagnóstico en 6 pasos, soldadura por puntos y primera carga</li><li>Se entrega en un archivo .zip con instrucciones; se abre en Excel, LibreOffice y Google Sheets</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-reparacion-baterias">$5.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-reparacion-baterias" aria-label="Comprar Pack Reparación de Baterías (Excel + PDF)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-reparacion-baterias">Ver qué incluye →</a><a href="/blog/como-reparar-baterias-de-taladros-inalambricos-bms-y-celdas-guia-completa">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-reparacion-baterias">Ver el pack</a>
+    <a class="dp-guide" href="/blog/como-reparar-baterias-de-taladros-inalambricos-bms-y-celdas-guia-completa">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-cargador-en-casa">
-  <a class="dp-img" href="/producto-digital/pack-cargador-en-casa"><img src="/blog/pack-cargador-en-casa.jpg" alt="Portada de Pack Cargador en Casa (Excel + PDF)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-cargador-en-casa" tabindex="-1" aria-hidden="true"><img src="/blog/pack-cargador-en-casa.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-cargador-en-casa">Pack Cargador en Casa: calculadora en Excel + guía práctica en PDF</a></h2>
+    <h2><a href="/producto-digital/pack-cargador-en-casa">Pack Cargador en Casa</a></h2>
     <p>Elige la potencia correcta, revisa si tu empalme la soporta, entiende lo que exige el RIC N°15 de la SEC y compara cotizaciones en igualdad antes de instalar tu cargador.</p>
-    <ul><li>Calculadora en Excel con 7 hojas: necesidad de carga, empalme, protección y cable, comparador de cotizaciones, ahorro y checklist</li><li>Guía práctica en PDF de 13 páginas: enchufe o wallbox, requisitos del RIC N°15, preguntas al instalador, día de la instalación y declaración TE6</li><li>Se entrega en un archivo .zip con instrucciones; se abre en Excel, LibreOffice y Google Sheets</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-cargador-en-casa">$4.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-cargador-en-casa" aria-label="Comprar Pack Cargador en Casa (Excel + PDF)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-cargador-en-casa">Ver qué incluye →</a><a href="/blog/instalar-cargador-de-auto-electrico-en-casa-chile-wallbox-normativa-y-costos">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-cargador-en-casa">Ver el pack</a>
+    <a class="dp-guide" href="/blog/instalar-cargador-de-auto-electrico-en-casa-chile-wallbox-normativa-y-costos">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-feria-cientifica-robotica">
-  <a class="dp-img" href="/producto-digital/pack-feria-cientifica-robotica"><img src="/blog/pack-feria-cientifica-robotica.jpg" alt="Portada de Pack Feria Científica de Robótica (Excel + PDF + códigos)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-feria-cientifica-robotica" tabindex="-1" aria-hidden="true"><img src="/blog/pack-feria-cientifica-robotica.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-feria-cientifica-robotica">Pack Feria Científica de Robótica: planificador en Excel + guía en PDF + códigos Arduino</a></h2>
+    <h2><a href="/producto-digital/pack-feria-cientifica-robotica">Pack Feria Científica de Robótica</a></h2>
     <p>Elige el proyecto que le conviene a tu equipo, planifica desde la fecha límite real, diseña un experimento con repeticiones y llega a la feria con informe, póster y respuestas para los jueces.</p>
-    <ul><li>Planificador en Excel con 9 hojas: calendario hacia atrás, elegir proyecto, materiales de los 12 proyectos, dos hojas de experimento con promedio, desviación, gráfico y conclusión, bitácora, rúbrica de ensayo y checklist</li><li>Guía en PDF de 27 páginas: investigación o innovación (Explora y FCNJ), pregunta e hipótesis, diseño del experimento, 12 fichas de proyecto, informe, póster, presentación y preguntas de los jueces</li><li>3 códigos de Arduino comentados: siguelíneas proporcional, registro de distancia con ultrasonido y riego con registro de humedad, con datos listos para pegar en el Excel</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-feria-cientifica-robotica">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-feria-cientifica-robotica" aria-label="Comprar Pack Feria Científica de Robótica (Excel + PDF + códigos)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-feria-cientifica-robotica">Ver qué incluye →</a><a href="/blog/12-proyectos-de-robotica-para-la-feria-cientifica">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-feria-cientifica-robotica">Ver el pack</a>
+    <a class="dp-guide" href="/blog/12-proyectos-de-robotica-para-la-feria-cientifica">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-diagnostico-bms">
-  <a class="dp-img" href="/producto-digital/pack-diagnostico-bms"><img src="/blog/pack-diagnostico-bms.jpg" alt="Portada de Pack Diagnóstico de BMS (Excel + PDF)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-diagnostico-bms" tabindex="-1" aria-hidden="true"><img src="/blog/pack-diagnostico-bms.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-diagnostico-bms">Pack Diagnóstico de BMS: planilla de diagnóstico en Excel + guía de reparación en PDF</a></h2>
+    <h2><a href="/producto-digital/pack-diagnostico-bms">Pack Diagnóstico de BMS</a></h2>
     <p>Anota tus mediciones y descubre si falla una celda, la salida, una protección retenida o los MOSFETs; decide con números si reparar o cambiar la placa, y elige, conecta y configura el BMS correcto.</p>
-    <ul><li>Planilla en Excel con 8 hojas: voltaje de cada celda desde el arnés de balance, salida y MOSFETs con carga de prueba, diagnóstico completo, reparar o reemplazar con costos y bloqueos de seguridad, elegir BMS, registro y checklist</li><li>Guía en PDF de 14 páginas: seguridad, herramientas, cómo reconocer una placa, diagnóstico paso a paso, probar y cambiar MOSFETs, desbloqueo, elegir, conectar y configurar un BMS nuevo, y cuándo descartar una celda</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-diagnostico-bms">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-diagnostico-bms" aria-label="Comprar Pack Diagnóstico de BMS (Excel + PDF)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-diagnostico-bms">Ver qué incluye →</a><a href="/blog/diagnostico-de-bms-reparar-o-reemplazar-la-placa-de-proteccion">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-diagnostico-bms">Ver el pack</a>
+    <a class="dp-guide" href="/blog/diagnostico-de-bms-reparar-o-reemplazar-la-placa-de-proteccion">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-brazo-robotico-3d">
-  <a class="dp-img" href="/producto-digital/pack-brazo-robotico-3d"><img src="/blog/pack-brazo-robotico-3d.jpg" alt="Portada de Pack Brazo Robótico 3D (Excel + PDF + códigos)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-brazo-robotico-3d" tabindex="-1" aria-hidden="true"><img src="/blog/pack-brazo-robotico-3d.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-brazo-robotico-3d">Pack Brazo Robótico 3D: calculadora en Excel + guía en PDF + códigos Arduino</a></h2>
+    <h2><a href="/producto-digital/pack-brazo-robotico-3d">Pack Brazo Robótico 3D</a></h2>
     <p>Calcula el torque y la reducción de cada articulación antes de imprimir, ajusta el Vref de cada driver, controla el brazo con homing por finales de carrera y calibra los pasos por grado con mediciones reales.</p>
-    <ul><li>Calculadora en Excel con 9 hojas: torque y reducción, pasos y velocidad, Vref de cada driver, fuente, impresión, presupuesto, calibración y checklist</li><li>Guía en PDF de 16 páginas: reducciones, diseño e impresión, motores, drivers y Vref, CNC Shield, ensamblaje, homing, calibración y solución de problemas</li><li>3 códigos de Arduino comentados: prueba de motor, calibración de pasos por grado y control de 3 ejes con homing y comandos por Monitor Serie</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-brazo-robotico-3d">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-brazo-robotico-3d" aria-label="Comprar Pack Brazo Robótico 3D (Excel + PDF + códigos)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-brazo-robotico-3d">Ver qué incluye →</a><a href="/blog/construye-tu-propio-brazo-robotico-impreso-en-3d-con-motores-paso-a-paso">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-brazo-robotico-3d">Ver el pack</a>
+    <a class="dp-guide" href="/blog/construye-tu-propio-brazo-robotico-impreso-en-3d-con-motores-paso-a-paso">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-detector-de-metales">
-  <a class="dp-img" href="/producto-digital/pack-detector-de-metales"><img src="/blog/pack-detector-de-metales.jpg" alt="Portada de Pack Detector de Metales (Excel + PDF + códigos)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-detector-de-metales" tabindex="-1" aria-hidden="true"><img src="/blog/pack-detector-de-metales.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-detector-de-metales">Pack Detector de Metales: calculadora en Excel + guía en PDF + códigos Arduino</a></h2>
+    <h2><a href="/producto-digital/pack-detector-de-metales">Pack Detector de Metales</a></h2>
     <p>Diseña la bobina y el oscilador antes de bobinar, mide la frecuencia con el Timer1 del Arduino, fija el umbral con el ruido real de tu circuito y registra a qué distancia detecta cada objeto.</p>
-    <ul><li>Calculadora en Excel con 7 hojas: bobina (inductancia, vueltas, alambre), oscilador y conteo, ruido y umbral, pruebas de detección, presupuesto y checklist</li><li>Guía en PDF de 17 páginas: cómo funciona, construir la bobina y el blindaje, oscilador, acondicionamiento, conteo con el Timer1, umbral, pruebas, montaje, problemas, pulso de inducción y la Ley 17.288</li><li>3 códigos de Arduino comentados: contador de frecuencia con autoprueba, detector con tono, LEDs y re-cero, y registro de pruebas por objeto</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-detector-de-metales">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-detector-de-metales" aria-label="Comprar Pack Detector de Metales (Excel + PDF + códigos)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-detector-de-metales">Ver qué incluye →</a><a href="/blog/construye-tu-propio-detector-de-metales-casero-con-arduino">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-detector-de-metales">Ver el pack</a>
+    <a class="dp-guide" href="/blog/construye-tu-propio-detector-de-metales-casero-con-arduino">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-crossover-2-vias">
-  <a class="dp-img" href="/producto-digital/pack-crossover-2-vias"><img src="/blog/pack-crossover-2-vias.jpg" alt="Portada de Pack Crossover 2 Vías (Excel + PDF + esquema)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-crossover-2-vias" tabindex="-1" aria-hidden="true"><img src="/blog/pack-crossover-2-vias.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-crossover-2-vias">Pack Crossover 2 Vías: calculadora en Excel + guía en PDF + esquema</a></h2>
+    <h2><a href="/producto-digital/pack-crossover-2-vias">Pack Crossover 2 Vías</a></h2>
     <p>Calcula un crossover pasivo de 2º orden con valores comerciales, revisa la respuesta de la suma con el tweeter invertido y dimensiona L-pad, red Zobel y bobinas antes de comprar componentes.</p>
-    <ul><li>Calculadora en Excel con 9 hojas: filtro de 2º orden (LR2, Butterworth, Bessel) con valores comerciales, respuesta de la suma, L-pad, red Zobel, bobinas, tolerancias, presupuesto y checklist</li><li>Guía en PDF de 17 páginas: datos de los drivers, cálculo, polaridad y suma, valores comerciales, bobinas, L-pad, Zobel, medición con REW, simulación, montaje y problemas</li><li>Esquema del crossover de ejemplo (LR2 a 2.500 Hz para 8 Ω) en alta resolución</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-crossover-2-vias">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-crossover-2-vias" aria-label="Comprar Pack Crossover 2 Vías (Excel + PDF + esquema)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-crossover-2-vias">Ver qué incluye →</a><a href="/blog/como-disenar-un-crossover-pasivo-para-altavoces-de-2-vias">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-crossover-2-vias">Ver el pack</a>
+    <a class="dp-guide" href="/blog/como-disenar-un-crossover-pasivo-para-altavoces-de-2-vias">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-homologacion-ev">
-  <a class="dp-img" href="/producto-digital/pack-homologacion-ev"><img src="/blog/pack-homologacion-ev.jpg" alt="Portada de Pack Homologación EV (Excel + PDF + modelo)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-homologacion-ev" tabindex="-1" aria-hidden="true"><img src="/blog/pack-homologacion-ev.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-homologacion-ev">Pack Homologación EV: planificador en Excel + guía en PDF + modelo de consulta</a></h2>
+    <h2><a href="/producto-digital/pack-homologacion-ev">Pack Homologación EV</a></h2>
     <p>Revisa si tu auto calificaría para una conversión legal, calcula el cambio de masa y de reparto por eje, prepara la seguridad eléctrica, compara talleres y arma el expediente mientras se publica el reglamento de la Ley 21.793.</p>
-    <ul><li>Planificador en Excel con 8 hojas: elegibilidad, masa y reparto por eje, seguridad eléctrica, comparación de talleres, expediente, trámites y seguimiento normativo</li><li>Guía en PDF de 18 páginas: estado de la normativa, la Ley 21.793, el borrador de reglamento, elegibilidad, Par Modelo-Kit, talleres, seguridad eléctrica, certificados, Registro Civil, seguro y qué hacer si ya convertiste</li><li>Modelo de solicitud por Ley de Transparencia y diagrama de la ruta de trámites</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-homologacion-ev">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-homologacion-ev" aria-label="Comprar Pack Homologación EV (Excel + PDF + modelo)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-homologacion-ev">Ver qué incluye →</a><a href="/blog/homologacion-y-tramites-para-vehiculos-convertidos">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-homologacion-ev">Ver el pack</a>
+    <a class="dp-guide" href="/blog/homologacion-y-tramites-para-vehiculos-convertidos">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-hmi-delta-dop100">
-  <a class="dp-img" href="/producto-digital/pack-hmi-delta-dop100"><img src="/blog/pack-hmi-delta-dop100.jpg" alt="Portada de Pack HMI Delta DOP-100 (Excel + PDF + diagrama)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-hmi-delta-dop100" tabindex="-1" aria-hidden="true"><img src="/blog/pack-hmi-delta-dop100.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-hmi-delta-dop100">Pack HMI Delta DOP-100: planificador en Excel + guía en PDF + diagrama de conexión</a></h2>
+    <h2><a href="/producto-digital/pack-hmi-delta-dop100">Pack HMI Delta DOP-100</a></h2>
     <p>Elige el modelo DOP-100 correcto, documenta el mapa de direcciones antes de dibujar pantallas, calcula el tiempo de refresco del enlace serie y pon en marcha la HMI con un proyecto completo de horno.</p>
-    <ul><li>Planificador en Excel con 9 hojas: elección de modelo, mapa de direcciones con dirección Modbus de un DVP, comunicación y tiempo de refresco, escalado, alarmas, recetas, pantallas y puesta en marcha</li><li>Guía en PDF de 18 páginas: modelos, montaje, DOPSoft 4 y DIAScreen, RS-485, comunicación, direcciones, diseño de pantallas, macros, alarmas, recetas, usuarios, proyecto de horno y diagnóstico</li><li>Diagrama de conexión HMI–PLC en alta resolución</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-hmi-delta-dop100">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-hmi-delta-dop100" aria-label="Comprar Pack HMI Delta DOP-100 (Excel + PDF + diagrama)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-hmi-delta-dop100">Ver qué incluye →</a><a href="/blog/descubre-las-pantallas-hmi-delta-dop-100-programacion-y-ejemplos-practicos">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-hmi-delta-dop100">Ver el pack</a>
+    <a class="dp-guide" href="/blog/descubre-las-pantallas-hmi-delta-dop-100-programacion-y-ejemplos-practicos">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-bicicleta-electrica">
-  <a class="dp-img" href="/producto-digital/pack-bicicleta-electrica"><img src="/blog/pack-bicicleta-electrica.jpg" alt="Portada de Pack Bicicleta Eléctrica (Excel + PDF + diagrama)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-bicicleta-electrica" tabindex="-1" aria-hidden="true"><img src="/blog/pack-bicicleta-electrica.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-bicicleta-electrica">Pack Bicicleta Eléctrica: planificador en Excel + guía en PDF + diagrama de cableado</a></h2>
+    <h2><a href="/producto-digital/pack-bicicleta-electrica">Pack Bicicleta Eléctrica</a></h2>
     <p>Convierte tu bicicleta en eléctrica dentro de la ley chilena: comprueba que siga siendo ciclo, calcula autonomía, rueda y fusible, arma el presupuesto e instala el kit paso a paso.</p>
-    <ul><li>Planificador en Excel con 9 hojas: legalidad, autonomía y costo por km, rueda y velocidad real de corte, corriente y fusible, presupuesto, convertir o comprar, instalación y mantenimiento</li><li>Guía en PDF de 18 páginas: la ley chilena, elección de kit, bicicleta y batería, instalación paso a paso, configuración de la pantalla, primera prueba, seguridad del litio y mantenimiento</li><li>Diagrama de cableado del kit en alta resolución</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-bicicleta-electrica">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-bicicleta-electrica" aria-label="Comprar Pack Bicicleta Eléctrica (Excel + PDF + diagrama)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-bicicleta-electrica">Ver qué incluye →</a><a href="/blog/como-convertir-una-bicicleta-normal-en-electrica-paso-a-paso">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-bicicleta-electrica">Ver el pack</a>
+    <a class="dp-guide" href="/blog/como-convertir-una-bicicleta-normal-en-electrica-paso-a-paso">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-programadores-eeprom-bios">
-  <a class="dp-img" href="/producto-digital/pack-programadores-eeprom-bios"><img src="/blog/pack-programadores-eeprom-bios.jpg" alt="Portada de Pack Programadores EEPROM y BIOS (Excel + PDF + pinout)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-programadores-eeprom-bios" tabindex="-1" aria-hidden="true"><img src="/blog/pack-programadores-eeprom-bios.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-programadores-eeprom-bios">Pack Programadores EEPROM y BIOS: planificador en Excel + guía en PDF + pinout SOIC8</a></h2>
+    <h2><a href="/producto-digital/pack-programadores-eeprom-bios">Pack Programadores EEPROM y BIOS</a></h2>
     <p>Recupera una BIOS o una EEPROM sin quemar el chip: identifica el chip y su voltaje, elige el programador correcto, haz un respaldo verificado y escribe sin perder la MAC ni el número de serie.</p>
-    <ul><li>Planificador en Excel con 7 hojas: identificador de chip (familia, voltaje y tamaño del archivo), comparador de programadores, validador de respaldo con SHA-256, procedimiento, registro de trabajos y presupuesto</li><li>Guía en PDF de 18 páginas: tipos de memoria, voltajes por familia, el CH341A sin riesgos, TL866II Plus, T48 y RT809H, clip o desoldar, flashrom, respaldo verificado, preparar el archivo, casos frecuentes y solución de problemas</li><li>Pinout de la flash SPI 25xx en SOIC8 en alta resolución</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-programadores-eeprom-bios">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-programadores-eeprom-bios" aria-label="Comprar Pack Programadores EEPROM y BIOS (Excel + PDF + pinout)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-programadores-eeprom-bios">Ver qué incluye →</a><a href="/blog/los-mejores-programadores-universales-de-eeprom-y-bios">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-programadores-eeprom-bios">Ver el pack</a>
+    <a class="dp-guide" href="/blog/los-mejores-programadores-universales-de-eeprom-y-bios">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-consola-retro-pi-zero-2w">
-  <a class="dp-img" href="/producto-digital/pack-consola-retro-pi-zero-2w"><img src="/blog/pack-consola-retro-pi-zero-2w.jpg" alt="Portada de Pack Consola Retro Pi Zero 2 W (Excel + PDF + diagrama)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-consola-retro-pi-zero-2w" tabindex="-1" aria-hidden="true"><img src="/blog/pack-consola-retro-pi-zero-2w.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-consola-retro-pi-zero-2w">Pack Consola Retro Pi Zero 2 W: planificador en Excel + guía en PDF + diagrama de cableado</a></h2>
+    <h2><a href="/producto-digital/pack-consola-retro-pi-zero-2w">Pack Consola Retro Pi Zero 2 W</a></h2>
     <p>Arma tu consola retro portátil con Raspberry Pi Zero 2 W sin choques de pines ni sustos con la batería: configuración lista para copiar, autonomía calculada y guía de armado paso a paso.</p>
-    <ul><li>Planificador en Excel con 7 hojas: pines GPIO sin choques, líneas para el config.txt, autonomía y elevador, presupuesto, compatibilidad de consolas y lista de pruebas</li><li>Guía en PDF de 18 páginas: materiales, sistema y microSD, alimentación y seguridad del litio, autonomía, mapa de pines, botones con gpio-key, pantalla, audio I2S, armado, temperatura y problemas</li><li>Diagrama de cableado del header de 40 pines en alta resolución</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-consola-retro-pi-zero-2w">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-consola-retro-pi-zero-2w" aria-label="Comprar Pack Consola Retro Pi Zero 2 W (Excel + PDF + diagrama)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-consola-retro-pi-zero-2w">Ver qué incluye →</a><a href="/blog/construye-tu-consola-retro-portatil-con-raspberry-pi-zero-2-w">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-consola-retro-pi-zero-2w">Ver el pack</a>
+    <a class="dp-guide" href="/blog/construye-tu-consola-retro-portatil-con-raspberry-pi-zero-2-w">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-analizador-wifi-esp32">
-  <a class="dp-img" href="/producto-digital/pack-analizador-wifi-esp32"><img src="/blog/pack-analizador-wifi-esp32.jpg" alt="Portada de Pack Analizador WiFi ESP32 (sketches + Excel + PDF)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-analizador-wifi-esp32" tabindex="-1" aria-hidden="true"><img src="/blog/pack-analizador-wifi-esp32.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-analizador-wifi-esp32">Pack Analizador WiFi ESP32: 5 sketches + planificador en Excel + guía en PDF</a></h2>
+    <h2><a href="/producto-digital/pack-analizador-wifi-esp32">Pack Analizador WiFi ESP32</a></h2>
     <p>Diagnostica tu Wi-Fi de 2,4 GHz con un ESP32: elige el mejor canal con datos, mide el tráfico real, encuentra las zonas débiles de tu casa y arma un analizador portátil con pantalla.</p>
-    <ul><li>5 sketches para ESP32: escáner para Excel, mapa de canales, medidor de cobertura, ocupación por canal y analizador portátil con OLED</li><li>Planificador en Excel con 7 hojas: elegir canal, ocupación real, cobertura por habitación, autonomía y regulador, materiales y uso responsable</li><li>Guía en PDF de 18 páginas: Arduino IDE, canales de 2,4 GHz, RSSI, ajustes del router, cableado del portátil, problemas y ley en Chile</li><li>Se entrega en un archivo .zip con dos diagramas e instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-analizador-wifi-esp32">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-analizador-wifi-esp32" aria-label="Comprar Pack Analizador WiFi ESP32 (sketches + Excel + PDF)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-analizador-wifi-esp32">Ver qué incluye →</a><a href="/blog/esp32-como-analizador-wifi-deteccion-de-redes-y-dispositivos">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-analizador-wifi-esp32">Ver el pack</a>
+    <a class="dp-guide" href="/blog/esp32-como-analizador-wifi-deteccion-de-redes-y-dispositivos">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-armado-baterias-18650-21700">
-  <a class="dp-img" href="/producto-digital/pack-armado-baterias-18650-21700"><img src="/blog/pack-armado-baterias-18650-21700.jpg" alt="Portada de Pack Armado de Baterías 18650/21700 (Excel + PDF + diagramas)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-armado-baterias-18650-21700" tabindex="-1" aria-hidden="true"><img src="/blog/pack-armado-baterias-18650-21700.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-armado-baterias-18650-21700">Pack Armado de Baterías 18650 y 21700: planificador en Excel + guía en PDF + diagramas</a></h2>
+    <h2><a href="/producto-digital/pack-armado-baterias-18650-21700">Pack Armado de Baterías 18650 y 21700</a></h2>
     <p>Arma tu pack de litio con números y no a ojo: define serie y paralelo, empareja las celdas, comprueba que el níquel sea puro, dimensiona tiras, BMS y fusible y haz una puesta en marcha segura.</p>
-    <ul><li>Planificador en Excel con 8 hojas: diseño S/P, tiras de níquel, emparejar hasta 60 celdas en grupos parejos, BMS y protecciones, puesta en marcha, presupuesto y seguridad</li><li>Guía de taller en PDF de 18 páginas: elegir la celda, pruebas del níquel sin ácidos, ajustar la soldadora de puntos, orden de armado, cableado del BMS y problemas</li><li>Diagrama de cableado del BMS (4S3P) y diagrama de la prueba de 4 hilos para el níquel</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-armado-baterias-18650-21700">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-armado-baterias-18650-21700" aria-label="Comprar Pack Armado de Baterías 18650/21700 (Excel + PDF + diagramas)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-armado-baterias-18650-21700">Ver qué incluye →</a><a href="/blog/como-armar-pack-baterias-18650-21700-paso-a-paso">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-armado-baterias-18650-21700">Ver el pack</a>
+    <a class="dp-guide" href="/blog/como-armar-pack-baterias-18650-21700-paso-a-paso">Leer la guía gratuita</a>
   </div>
 </article>
 <article class="dp-card" id="pack-altavoz-bluetooth">
-  <a class="dp-img" href="/producto-digital/pack-altavoz-bluetooth"><img src="/blog/pack-altavoz-bluetooth.jpg" alt="Portada de Pack Altavoz Bluetooth Hi-Fi (Excel + PDF + diagramas)" width="1200" height="800" loading="lazy"></a>
+  <a class="dp-img" href="/producto-digital/pack-altavoz-bluetooth" tabindex="-1" aria-hidden="true"><img src="/blog/pack-altavoz-bluetooth.jpg" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
     <span class="dp-tag">Descarga inmediata</span>
-    <h2><a href="/producto-digital/pack-altavoz-bluetooth">Pack Altavoz Bluetooth Hi-Fi: planificador en Excel + guía en PDF + diagramas</a></h2>
+    <h2><a href="/producto-digital/pack-altavoz-bluetooth">Pack Altavoz Bluetooth Hi-Fi</a></h2>
     <p>Calcula la caja con los datos de tu woofer, saca los cortes del MDF, arma el crossover con L-pad, dimensiona fuente o batería y mide el resultado, sin adivinar.</p>
-    <ul><li>Planificador en Excel con 12 hojas: caja sellada y bass-reflex con puerto, curva de graves, cortes del MDF, crossover y L-pad, amplificador y fuente, batería y autonomía, medición y presupuesto</li><li>Guía en PDF de 18 páginas: hoja de datos del woofer, armado de la caja, crossover, Bluetooth y códecs, amplificador, batería, cableado sin ruido y medición</li><li>Diagrama de cableado de un par estéreo y esquema del crossover de 2 vías</li><li>Se entrega en un archivo .zip con instrucciones</li></ul>
     <div class="dp-price"><strong data-price-slug="pack-altavoz-bluetooth">$7.990</strong><span>Pago único</span></div>
-    <div class="ukr-buy" data-ukr-buy="pack-altavoz-bluetooth" aria-label="Comprar Pack Altavoz Bluetooth Hi-Fi (Excel + PDF + diagramas)"></div>
-    <p class="dp-links"><a href="/producto-digital/pack-altavoz-bluetooth">Ver qué incluye →</a><a href="/blog/construye-tu-propio-altavoz-bluetooth-de-alta-fidelidad">Leer la guía gratuita</a></p>
+    <a class="dp-btn" href="/producto-digital/pack-altavoz-bluetooth">Ver el pack</a>
+    <a class="dp-guide" href="/blog/construye-tu-propio-altavoz-bluetooth-de-alta-fidelidad">Leer la guía gratuita</a>
   </div>
 </article>
 </section>
@@ -383,7 +375,7 @@ footer{border-top:1px solid var(--border);background:#f1ede3}
 </section>
 </main>
 
-<script src="/tienda/tienda.js?v=6" defer></script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">

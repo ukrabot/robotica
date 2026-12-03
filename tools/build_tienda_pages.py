@@ -33,7 +33,7 @@ for fn, (title, desc, body) in PAGES.items():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
 {tracking}</head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -42,7 +42,7 @@ for fn, (title, desc, body) in PAGES.items():
 
 {body}
 
-<script src="/tienda/tienda.js?v=6" defer></script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 {footer}'''
     open(fn, 'w', encoding='utf-8').write(page)
     print('ok', fn, len(page))
