@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Construye tu Propio Altavoz Bluetooth de Alta Fidelidad">
 <meta property="og:description" content="Caja con Thiele-Small, amplificador clase D, módulo Bluetooth y crossover: el paso a paso del altavoz Hi-Fi casero.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/altavoz_bluetooth_hero.jpg">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/altavoz-bluetooth-hifi-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/construye-tu-propio-altavoz-bluetooth-de-alta-fidelidad">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
@@ -21,14 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Construye tu Propio Altavoz Bluetooth de Alta Fidelidad">
 <meta name="twitter:description" content="De la caja al sonido: cómo diseñar y construir tu propio altavoz Bluetooth de alta fidelidad.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/altavoz_bluetooth_hero.jpg">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/altavoz-bluetooth-hifi-hero.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Construye tu Propio Altavoz Bluetooth de Alta Fidelidad",
-  "description":"Guía completa para construir un altavoz Bluetooth de alta fidelidad casero: qué significa realmente 'alta fidelidad' en un altavoz portátil, diseño acústico de la caja con los parámetros Thiele-Small (volumen, sintonía bass-reflex, puerto), elección de drivers (woofer, tweeter o full-range), amplificadores clase D (TPA3116, TAS5754), módulos Bluetooth con aptX y AAC, diseño del crossover de 2 vías, construcción de la caja en MDF con amortiguación interna, montaje de la electrónica evitando ruido y zumbido, medición de la respuesta en frecuencia con apps y micrófono, un presupuesto realista por componentes y una tabla de problemas comunes con sus soluciones.",
+  "description":"Guía completa para construir un altavoz Bluetooth de alta fidelidad casero: qué significa realmente 'alta fidelidad' en un altavoz portátil, diseño acústico de la caja con los parámetros Thiele-Small (volumen, sintonía bass-reflex, puerto), elección de drivers (woofer, tweeter o full-range), amplificadores clase D (TPA3116D2, TAS5805M), módulos Bluetooth con aptX y AAC, diseño del crossover de 2 vías, construcción de la caja en MDF con amortiguación interna, montaje de la electrónica evitando ruido y zumbido, medición de la respuesta en frecuencia con apps y micrófono, un presupuesto realista por componentes y una tabla de problemas comunes con sus soluciones.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -43,12 +43,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-08-15",
-  "dateModified":"2026-11-17",
+  "dateModified":"2026-12-03",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/construye-tu-propio-altavoz-bluetooth-de-alta-fidelidad"},
-  "image":"https://www.ukrabot.cl/blog/altavoz_bluetooth_hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/altavoz-bluetooth-hifi-hero.jpg",
   "proficiencyLevel":"Intermedio",
-  "dependencies":"Módulo Bluetooth 5.x con aptX, amplificador clase D (TPA3116D2), woofer 5-6,5\", tweeter, MDF 15-18 mm, crossover pasivo, fuente 24V, sellante y material absorbente",
-  "wordCount":"3100",
+  "dependencies":"Receptor Bluetooth de audio con AAC o aptX, amplificador clase D (TPA3116D2), woofer 5-6,5\", tweeter, MDF 15-18 mm, crossover pasivo, fuente 24V, sellante y material absorbente",
+  "wordCount":"3055",
   "inLanguage":"es-CL"
 }
 </script>
@@ -67,9 +67,50 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[{"@type":"Question","name":"¿Qué tan difícil es construir un altavoz Bluetooth casero?","acceptedAnswer":{"@type":"Answer","text":"Es un proyecto de fin de semana para alguien con experiencia básica en electrónica y herramientas de carpintería. El nivel de dificultad real está en la caja (corte y sellado) y en el cableado ordenado; la electrónica en sí es conectar cinco bloques. Si es tu primer proyecto, usa un driver full-range (eliminas el crossover) y una caja sellada: baja el riesgo sin sacrificar el resultado."}},{"@type":"Question","name":"¿Necesito batería o puedo usar una fuente de pared?","acceptedAnswer":{"@type":"Answer","text":"Ambas funcionan. Una fuente de 24V/4-5A es más simple y barata, pero ata el altavoz a un enchufe. Con batería Li-ion (por ejemplo, 6 celdas 18650 en 3S2P con BMS, unos 21-25V nominales) el altavoz es portátil; en ese caso elige un amplificador que funcione bien con el voltaje de la batería y ten en cuenta que la autonomía con música a volumen medio ronda las 4-8 horas con 2.000-4.000 mAh efectivos."}},{"@type":"Question","name":"¿Cuánto dura la batería de un altavoz Bluetooth casero?","acceptedAnswer":{"@type":"Answer","text":"Depende del consumo: un amplificador clase D de 2×25 W rms consume alrededor de 1,5-2 A a 24V con música a volumen medio. Con un pack 3S de 5.000 mAh (unos 55 Wh), eso da entre 4 y 7 horas de reproducción realista. A volumen alto el consumo se duplica, así que define el pack según tu uso: uso doméstico con fuente, uso portátil con pack grande."}},{"@type":"Question","name":"¿Por qué suena mejor con aptX que con SBC?","acceptedAnswer":{"@type":"Answer","text":"El códec SBC estándar del Bluetooth funciona en modo conservador en la mayoría de los teléfonos (tasa de bits baja), lo que recorta las frecuencias altas y añade artefactos. aptX y aptX HD transmiten más bits por segundo y preservan mejor la señal original; AAC hace lo propio en iPhones. La diferencia se nota sobre todo en platillos, voces y texturas; en podcasts o música ambiental es casi imperceptible."}},{"@type":"Question","name":"¿Puedo convertir un altavoz viejo en Bluetooth?","acceptedAnswer":{"@type":"Answer","text":"Sí, y es el proyecto más rentable: si el altavoz (la caja y los drivers) está sano, solo necesitas añadir un módulo Bluetooth con salida analógica conectado a la entrada del amplificador existente o reemplazar el amplificador completo por un TPA3116. En altavoces de estantería pasivos necesitarás amplificador interno; en activos, un módulo Bluetooth a la entrada suele bastar. Mide el altavoz antes de gastar: si el woofer tiene la suspensión rota o la bobina suena raspada, no vale la pena."}}]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Qué tan difícil es construir un altavoz Bluetooth casero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Es un proyecto de fin de semana para alguien con experiencia básica en electrónica y herramientas de carpintería. El nivel de dificultad real está en la caja (corte y sellado) y en el cableado ordenado; la electrónica en sí es conectar cinco bloques. Si es tu primer proyecto, usa un driver full-range (eliminas el crossover) y una caja sellada: baja el riesgo sin sacrificar el resultado."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Necesito batería o puedo usar una fuente de pared?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ambas funcionan. Una fuente de 24V/4-5A es más simple y barata, pero ata el altavoz a un enchufe. Con batería de ion-litio el altavoz es portátil. Ojo con el voltaje: un pack 3S (3 celdas 18650 en serie) da 11,1 V nominales y 12,6 V cargado; para acercarse a los 24 V de un TPA3116D2 se necesita un pack 6S (22,2 V nominales y 25,2 V cargado), siempre con BMS, fusible y un cargador del voltaje correcto. Con 12 V el TPA3116D2 funciona, pero con menos potencia máxima."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto dura la batería de un altavoz Bluetooth casero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende del volumen, porque la música tiene picos muy por encima de su nivel medio. A volumen de living, un altavoz de 2 vías suele consumir en promedio unos pocos watts (por ejemplo 4 a 8 W entre amplificador, pérdidas y módulo Bluetooth). Un pack 3S2P de 18650 de 2.500 mAh guarda unos 55 Wh: con 6 W de consumo medio y un 85 % aprovechable da unas 8 horas. A volumen de fiesta el consumo se multiplica y la autonomía cae a un par de horas. Calcula con la fórmula: horas ≈ Wh × 0,85 ÷ consumo medio en W."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Suena mejor con aptX o AAC que con SBC?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SBC es el códec obligatorio del Bluetooth y su calidad depende de la tasa que negocien el teléfono y el módulo: en buena configuración suena correcto, pero en implementaciones conservadoras puede perder detalle en los agudos. aptX y aptX HD (Android compatibles) y AAC (iPhone y muchos Android) suelen mantener mejor la señal. La diferencia es más sutil que la que aportan la caja y los drivers, y se nota sobre todo en platillos y voces."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo convertir un altavoz viejo en Bluetooth?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, y es el proyecto más rentable: si el altavoz (la caja y los drivers) está sano, solo necesitas añadir un módulo Bluetooth con salida analógica conectado a la entrada del amplificador existente o reemplazar el amplificador completo por un TPA3116. En altavoces de estantería pasivos necesitarás amplificador interno; en activos, un módulo Bluetooth a la entrada suele bastar. Mide el altavoz antes de gastar: si el woofer tiene la suspensión rota o la bobina suena raspada, no vale la pena."
+   }
+  }
+ ]
 }
 </script>
 
@@ -212,6 +253,20 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:center;margin:40px 0;padding:20px;border:1px solid rgba(169,123,35,.35);border-radius:16px;background:#fff;box-shadow:0 12px 30px rgba(30,25,15,.05)}
+.pack-link img{width:100%;height:auto;border-radius:10px;display:block}
+.pack-link .pack-tag{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link .pack-link-t{font-family:Georgia,serif;font-size:1.35rem;line-height:1.25;margin:6px 0 6px;color:#1e1b15}
+.pack-link .pack-link-t a{color:inherit;text-decoration:none}
+.pack-link .pack-link-t a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px;font-size:.95rem}
+.pack-link .pack-link-btn{display:inline-block;padding:10px 18px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:.92rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:640px){.pack-link{grid-template-columns:1fr;gap:14px}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=6">
 </head>
 <body>
 
@@ -234,12 +289,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="altavoz_bluetooth_hero.jpg" alt="Altavoz Bluetooth casero en construcción sobre un banco de trabajo con woofer, tweeter y placa amplificadora" fetchpriority="high">
+  <img src="altavoz-bluetooth-hifi-hero.jpg" alt="Ilustración de un altavoz casero de dos vías en MDF: caja terminada con woofer y tweeter, caja abierta con crossover y lana acústica, y placas de amplificador clase D y receptor Bluetooth de audio sobre la mesa" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Audio y electrónica de sonido · Actualizado el <time datetime="2026-11-17">17 de noviembre de 2026</time></div>
+    <div class="eyebrow">Audio y electrónica de sonido · Actualizado el <time datetime="2026-12-03">3 de diciembre de 2026</time></div>
     <h1>Construye tu Propio Altavoz Bluetooth de Alta Fidelidad</h1>
-    <p>Diseño acústico de la caja con Thiele-Small, amplificador clase D, módulo Bluetooth con aptX, crossover de 2 vías y medición real del resultado.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 17 min de lectura</p>
+    <p>Diseño acústico de la caja con Thiele-Small, amplificador clase D, módulo Bluetooth con AAC o aptX, crossover de 2 vías y medición real del resultado.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 13 min de lectura</p>
   </div>
 </header>
 
@@ -247,8 +302,8 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="altavoz_bluetooth_esquema.svg" alt="Diagrama de bloques de un altavoz Bluetooth de alta fidelidad casero: fuente, módulo Bluetooth, amplificador clase D, crossover y drivers" loading="lazy">
-  <div class="caption">La cadena completa del altavoz: cada bloque degrada o preserva la señal, y el más barato suele ser el eslabón que arruina el sonido.</div>
+  <img src="altavoz-bluetooth-diagrama-cableado.jpg" alt="Diagrama de cableado de un altavoz Bluetooth estéreo: fuente de 24 V o batería 6S con BMS y fusible, receptor Bluetooth de audio, amplificador TPA3116D2 y un crossover de 2 vías por canal hacia woofer y tweeter con polaridad invertida" loading="lazy" width="1600" height="900">
+  <div class="caption">La cadena completa: el amplificador entrega la señal completa y el crossover de cada canal separa graves y agudos. En un crossover Linkwitz-Riley de 2.º orden el tweeter va con la polaridad invertida.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -269,6 +324,16 @@ details p{padding-top:10px;margin-bottom:0}
   </ol>
 </div>
 
+<aside id="pack" class="pack-link" data-ukr-pack="pack-altavoz-bluetooth" aria-label="Pack digital de esta guía">
+  <a href="/producto-digital/pack-altavoz-bluetooth" tabindex="-1" aria-hidden="true"><img src="/blog/pack-altavoz-bluetooth-thumb.jpg" alt="" width="600" height="400" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía</span>
+    <p class="pack-link-t"><a href="/producto-digital/pack-altavoz-bluetooth">Pack Altavoz Bluetooth Hi-Fi</a></p>
+    <p>Calcula la caja con los datos de tu woofer, saca los cortes del MDF, arma el crossover con L-pad, dimensiona fuente o batería y mide el resultado, sin adivinar.</p>
+    <a class="pack-link-btn" href="/producto-digital/pack-altavoz-bluetooth">Ver qué incluye · <span data-price-slug="pack-altavoz-bluetooth">$7.990</span></a>
+  </div>
+</aside>
+
 
 <section id="que-es-hifi">
 <h2>Qué significa "alta fidelidad" en un altavoz</h2>
@@ -276,7 +341,7 @@ details p{padding-top:10px;margin-bottom:0}
 <ul>
 <li><strong>Respuesta en frecuencia</strong> razonablemente plana entre 50–60 Hz y 18 kHz, con una caída suave en los extremos.</li>
 <li><strong>THD bajo</strong> (menor a 1 %) a niveles de escucha normales; los amplificadores clase D modernos lo logran fácilmente.</li>
-<li><strong>Sin compresión de audio</strong> en la fuente: el Bluetooth debe soportar códecs de alta calidad (aptX, aptX HD o AAC) en lugar de SBC de baja tasa.</li>
+<li><strong>Un buen códec Bluetooth:</strong> todos los códecs Bluetooth habituales comprimen con pérdida. AAC (el que usa el iPhone) y aptX o aptX HD (en Android compatibles) suelen rendir mejor que SBC, aunque un SBC bien implementado ya suena correcto.</li>
 <li><strong>Caja sin resonancias audibles:</strong> paneles rígidos y amortiguados que no canten con la música.</li>
 </ul>
 <p>Un error común es gastar todo el presupuesto en drivers y descuidar la caja: un buen woofer dentro de una caja incorrecta suena peor que un woofer mediocre en una caja bien calculada. La caja <strong>es</strong> el instrumento.</p>
@@ -290,14 +355,14 @@ details p{padding-top:10px;margin-bottom:0}
 <tbody>
 <tr><td>Respuesta en graves</td><td>Caída suave de 12 dB/oct</td><td>Extensión mayor con pendiente de 24 dB/oct</td></tr>
 <tr><td>Transitorios</td><td>Control más firme, menos retardo</td><td>Sensibles al ajuste del puerto; riesgo de resonancia</td></tr>
-<tr><td>Volumen necesario</td><td>Menor</td><td>Mayor (típicamente 1,5–2×)</td></tr>
+<tr><td>Volumen necesario</td><td>Menor</td><td>Mayor (con el mismo woofer, a menudo el doble o más)</td></tr>
 <tr><td>Complejidad de construcción</td><td>Simple</td><td>Requiere calcular largo y diámetro del puerto</td></tr>
 <tr><td>Ideal para</td><td>Música con graves definidos, salas pequeñas</td><td>Más extensión de graves por el mismo woofer</td></tr>
 </tbody>
 </table>
 </div>
 <p>Para un primer altavoz, la <strong>caja sellada</strong> es la elección sensata: perdonas errores de construcción, no hay que sintonizar puerto y el control del cono es más predecible. Si quieres más graves, pasas a bass-reflex en el segundo proyecto.</p>
-<p>El volumen interno recomendado para cada woofer aparece en su hoja de datos como <strong>Vas</strong> (volumen equivalente de aire) junto con <strong>Qts</strong> y <strong>Fs</strong>. Como regla general, una caja sellada de 6 a 12 litros funciona con woofer de 5–6,5 pulgadas de Qts entre 0,4 y 0,7. Calcula el volumen neto <em>descontando</em> el volumen que ocupan drivers, refuerzos y el puerto.</p>
+<p>El volumen interno recomendado para cada woofer aparece en su hoja de datos como <strong>Vas</strong> (volumen equivalente de aire) junto con <strong>Qts</strong> y <strong>Fs</strong>. No hay un volumen “estándar”: en una caja sellada el volumen fija el factor de calidad Qtc = Qts · √(1 + Vas/Vb). Para el habitual Qtc ≈ 0,707, el volumen es Vb = Vas / ((0,707/Qts)² − 1). Por ejemplo, un woofer de 5,25" con Vas = 11 L y Qts = 0,40 pide unos 5 L netos; uno con Qts = 0,55 pediría bastante más, y un woofer con Qts sobre ~0,7 no sirve para caja sellada. Calcula el volumen neto <em>descontando</em> el volumen que ocupan drivers, refuerzos y el puerto.</p>
 <div class="note"><strong>Nota:</strong> los parámetros Thiele-Small (Vas, Qts, Fs) los publica el fabricante del woofer en su hoja de datos. Si el woofer no trae hoja de datos, no lo compres: sin esos números estás diseñando a ciegas.</div>
 </section>
 <section id="drivers">
@@ -319,14 +384,14 @@ details p{padding-top:10px;margin-bottom:0}
 </section>
 <section id="amplificador">
 <h2>Amplificador clase D y módulo Bluetooth</h2>
-<p>Los <strong>amplificadores clase D</strong> convierten la señal en PWM de alta frecuencia y filtran la salida, alcanzando eficiencias del 85–90 % frente al 50–60 % de un clase AB. Para un altavoz a batería o fuente externa, eso significa menos calor y más volumen útil. Opciones probadas:</p>
+<p>Los <strong>amplificadores clase D</strong> convierten la señal en PWM de alta frecuencia y filtran la salida, alcanzando eficiencias sobre el 85–90 % a potencia alta, frente a valores bastante menores de un clase AB con música real. Para un altavoz a batería o fuente externa, eso significa menos calor y más volumen útil. Opciones probadas:</p>
 <ul>
-<li><strong>TPA3116D2 (Texas Instruments):</strong> el favorito de la comunidad DIY; entrega 2×50 W a 21 V con 4 Ω y suena limpio hasta niveles altos.</li>
-<li><strong>TAS5754 o TAS5805:</strong> amplificadores digitales con DSP integrado (ecualización, límites); ideales si quieres ajustar la respuesta por software.</li>
-<li><strong>PAM8403 / PAM8610:</strong> muy baratos (2–5 USD) y buenos para un primer prototipo pequeño, pero con ruido de fondo perceptible y poca potencia.</li>
+<li><strong>TPA3116D2 (Texas Instruments):</strong> el favorito de la comunidad DIY; según Texas Instruments entrega 2×50 W en 4 Ω con 21 V (cifra al 10 % de distorsión, en el límite del recorte) y acepta de 4,5 a 26 V de alimentación. A niveles domésticos suena limpio.</li>
+<li><strong>TAS5805M (y similares):</strong> amplificadores con DSP integrado (ecualización, limitadores, crossover digital), 2×23 W en 8 Ω. Ojo: su entrada es digital (I2S) y se configuran por I2C, así que necesitan un módulo Bluetooth con salida I2S o una placa que ya traiga todo resuelto.</li>
+<li><strong>PAM8403 / PAM8610:</strong> muy baratos (2–5 USD) y buenos para un prototipo pequeño, pero con poca potencia: el PAM8403 funciona a 5 V y entrega unos 3 W por canal, y el PAM8610 se alimenta con unos 7 a 15 V. No los conectes a una fuente de 24 V.</li>
 </ul>
-<p>El <strong>módulo Bluetooth</strong> debe cumplir dos requisitos: soportar códecs de alta calidad (aptX, aptX HD o AAC) y entregar salida analógica estéreo o salida digital I2S. Los módulos más usados son los basados en <strong>CSR8645</strong> (aptX) y los <strong>AC6925</strong>. Evita los módulos genéricos de un dólar sin código soportado: suelen limitarse a SBC, que suena bien en podcasts pero deja la música plana.</p>
-<p>La conexión es directa: salida L/R del módulo Bluetooth → entrada del amplificador, con un potenciómetro de volumen en medio o usando el control del propio módulo. La fuente de alimentación (24V / 4–5 A para un TPA3116) debe tener margen: un altavoz que pide 50 W pico necesita una fuente que entregue picos de 5 A sin caer de voltaje.</p>
+<p>El <strong>módulo Bluetooth</strong> debe cumplir dos requisitos: soportar códecs de alta calidad (aptX, aptX HD o AAC) y entregar salida analógica estéreo o salida digital I2S. Muchos módulos económicos usan el <strong>CSR8645</strong> (Bluetooth 4.x con SBC, AAC y aptX según Qualcomm, aunque ya no se recomienda para diseños nuevos) o chips Qualcomm más recientes de la serie QCC; otros, muy baratos, solo traen SBC. Revisa en la ficha del módulo qué códecs están habilitados y recuerda que el iPhone usa AAC, no aptX.</p>
+<p>La conexión es directa: salida L/R del módulo Bluetooth → entrada del amplificador, con un potenciómetro de volumen en medio o usando el control del propio módulo. La fuente de alimentación debe tener margen: con 24 V, dos canales a 50 W piden en el peor caso unos (2 × 50 W) / (24 V × 0,9) ≈ 4,6 A. Con música real el consumo medio es mucho menor, pero los picos de graves sí llegan a esa cifra, así que una fuente de 24 V y 4–5 A certificada es una elección razonable. No pases de 26 V con un TPA3116D2.</p>
 </section>
 <section id="crossover">
 <h2>El crossover de 2 vías</h2>
@@ -337,11 +402,13 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
 <p>Con R = 8 Ω y f = 2500 Hz: L ≈ 1,02 mH y C ≈ 3,98 µF (valores comerciales: 1,0 mH y 3,9 µF). El diseño completo, el esquema y el ejemplo numérico están en la <a href="/blog/como-disenar-un-crossover-pasivo-para-altavoces-de-2-vias">guía de diseño de crossover pasivo</a>; los componentes se montan en una placa pequeña dentro de la caja, pegada a la pared trasera con la bobina alejada del imán del woofer para evitar interferencia.</p>
 </section>
 
+<div class="note pack-callout"><strong>¿Quieres saltarte las cuentas?</strong> El <a href="/producto-digital/pack-altavoz-bluetooth">Pack Altavoz Bluetooth Hi-Fi</a> (<span data-price-slug="pack-altavoz-bluetooth">$7.990</span>, descarga inmediata en .zip) trae un planificador en Excel que calcula la caja, el puerto, los cortes del MDF, el crossover y la fuente o batería con los datos de tu woofer, y una guía de 18 páginas.</div>
+
 <section id="construccion">
 <h2>Construcción de la caja en MDF</h2>
 <p>El <strong>MDF de 15–18 mm</strong> es el material por excelencia: denso, barato y sin vetas que resuenen. Las reglas de la buena caja:</p>
 <ol>
-<li><strong>Corte preciso:</strong> si cortas a mano, haz guías rectas; las rendijas de 1 mm en las uniones se convierten en fugas de aire que silban. Un corte a sierra de mesa o un servicio de corte a medida en el corralón evita dolores de cabeza.</li>
+<li><strong>Corte preciso:</strong> si cortas a mano, haz guías rectas; las rendijas de 1 mm en las uniones se convierten en fugas de aire que silban. Un corte a sierra de mesa o un servicio de corte a medida en una barraca o tienda de maderas evita dolores de cabeza.</li>
 <li><strong>Sellado:</strong> pega las uniones con cola blanca y refuerza con tornillos; luego sella el interior con sellante acrílico en todas las esquinas. El altavoz debe ser hermético salvo el puerto (si es bass-reflex).</li>
 <li><strong>Refuerzos:</strong> los paneles grandes vibran. Coloca un travesaño de MDF entre paredes opuestas (por ejemplo, entre baffle y trasera) para romper resonancias de panel.</li>
 <li><strong>Amortiguación interna:</strong> cubre el interior (sin obstruir el cono ni el puerto) con lana acústica, guata o espuma de poliuretano de celda abierta; elimina el "sonido de caja".</li>
@@ -365,9 +432,9 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
 <ul>
 <li><strong>Micrófono:</strong> un micrófono USB de medición (miniDSP UMIK-1 o similares) o el micrófono del celular con una app como <em>Spectroid</em> o <em>AudioTool</em> permiten ver el espectro.</li>
 <li><strong>Señal de prueba:</strong> reproduce barridos senoidales (log-sweep de 20 Hz a 20 kHz) a volumen moderado y observa la curva en la app.</li>
-<li><strong>Qué ajustar:</strong> picos estrechos en la curva = resonancias de caja (refuerza o amortigua); caídas bruscas = puerto mal sintonizado (largo del puerto); desnivel general = desbalance de sensibilidad entre drivers (L-pad).</li>
+<li><strong>Qué ajustar:</strong> mide primero de cerca (a 1–2 cm del cono para los graves y a 1 m en el eje para el resto) para separar el altavoz de la sala. Un nivel de agudos parejo por encima o por debajo de los medios indica desbalance de sensibilidad (se corrige con el L-pad); un hueco profundo cerca del cruce suele ser la polaridad del tweeter; picos y valles estrechos bajo 300 Hz medidos a 1 m casi siempre son la sala, no la caja.</li>
 </ul>
-<p>Una herramienta más avanzada es <strong>REW (Room EQ Wizard)</strong> con un micrófono de medición: genera la respuesta en frecuencia, la impedancia y los retrasos de grupo con precisión de laboratorio, y es gratuita.</p>
+<p>Una herramienta más avanzada es <strong>REW (Room EQ Wizard)</strong> con un micrófono de medición: mide respuesta en frecuencia, distorsión y retardo de grupo, y es gratuita. Para medir impedancia necesita además una interfaz de audio y un pequeño circuito de prueba.</p>
 </section>
 <section id="presupuesto">
 <h2>Presupuesto realista</h2>
@@ -375,18 +442,18 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
 <table>
 <thead><tr><th>Componente</th><th>Opción económica</th><th>Opción recomendada</th></tr></thead>
 <tbody>
-<tr><td>Módulo Bluetooth</td><td>8 USD (SBC)</td><td>25–40 USD (aptX/aptX HD)</td></tr>
-<tr><td>Amplificador clase D</td><td>10 USD (PAM8403)</td><td>25–45 USD (TPA3116D2 2×50W)</td></tr>
+<tr><td>Módulo Bluetooth</td><td>8 USD (solo SBC)</td><td>25–40 USD (AAC y aptX/aptX HD)</td></tr>
+<tr><td>Amplificador clase D</td><td>8–12 USD (placa TPA3116D2 genérica)</td><td>25–45 USD (TPA3116D2 de buena marca o TAS5805M con DSP)</td></tr>
 <tr><td>Woofer 5–6,5"</td><td>15 USD</td><td>25–50 USD con hoja de datos</td></tr>
 <tr><td>Tweeter</td><td>6 USD</td><td>12–30 USD cúpula blanda</td></tr>
 <tr><td>Crossover (componentes)</td><td>10 USD</td><td>20–35 USD polipropileno y bobinas de aire</td></tr>
 <tr><td>MDF 15 mm + herrajes</td><td>10 USD</td><td>15–25 USD</td></tr>
 <tr><td>Fuente 24V</td><td>12 USD</td><td>20–30 USD con margen de corriente</td></tr>
-<tr><td><strong>Total por altavoz</strong></td><td><strong>~70–90 USD</strong></td><td><strong>~130–250 USD</strong></td></tr>
+<tr><td><strong>Total por altavoz (mono)</strong></td><td><strong>~70–90 USD</strong></td><td><strong>~130–250 USD</strong></td></tr>
 </tbody>
 </table>
 </div>
-<p>El total depende sobre todo del módulo Bluetooth y los drivers. El salto de calidad más importante por dólar está en el módulo Bluetooth (SBC → aptX) y en una caja bien construida y amortiguada; el amplificador de 40 USD suena casi idéntico a uno de 15 USD a niveles domésticos.</p>
+<p>Valores referenciales en dólares; en Chile suman envío e impuestos. Para un par estéreo se duplican drivers, crossover y caja, pero el módulo, el amplificador de 2 canales y la fuente se comparten. El salto de calidad más importante por dólar está en los drivers con hoja de datos, la caja bien calculada y amortiguada y un crossover bien ajustado; el cambio de códec se nota menos, y un amplificador de 40 USD suena casi idéntico a uno de 15 USD a niveles domésticos.</p>
 </section>
 <section id="troubleshooting">
 <h2>Problemas comunes y soluciones</h2>
@@ -415,15 +482,15 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Qué tan difícil es construir un altavoz Bluetooth casero?</summary><p>Es un proyecto de fin de semana para alguien con experiencia básica en electrónica y herramientas de carpintería. El nivel de dificultad real está en la caja (corte y sellado) y en el cableado ordenado; la electrónica en sí es conectar cinco bloques. Si es tu primer proyecto, usa un driver full-range (eliminas el crossover) y una caja sellada: baja el riesgo sin sacrificar el resultado.</p></details>
-<details><summary>¿Necesito batería o puedo usar una fuente de pared?</summary><p>Ambas funcionan. Una fuente de 24V/4-5A es más simple y barata, pero ata el altavoz a un enchufe. Con batería Li-ion (por ejemplo, 6 celdas 18650 en 3S2P con BMS, unos 21-25V nominales) el altavoz es portátil; en ese caso elige un amplificador que funcione bien con el voltaje de la batería y ten en cuenta que la autonomía con música a volumen medio ronda las 4-8 horas con 2.000-4.000 mAh efectivos.</p></details>
-<details><summary>¿Cuánto dura la batería de un altavoz Bluetooth casero?</summary><p>Depende del consumo: un amplificador clase D de 2×25 W rms consume alrededor de 1,5-2 A a 24V con música a volumen medio. Con un pack 3S de 5.000 mAh (unos 55 Wh), eso da entre 4 y 7 horas de reproducción realista. A volumen alto el consumo se duplica, así que define el pack según tu uso: uso doméstico con fuente, uso portátil con pack grande.</p></details>
-<details><summary>¿Por qué suena mejor con aptX que con SBC?</summary><p>El códec SBC estándar del Bluetooth funciona en modo conservador en la mayoría de los teléfonos (tasa de bits baja), lo que recorta las frecuencias altas y añade artefactos. aptX y aptX HD transmiten más bits por segundo y preservan mejor la señal original; AAC hace lo propio en iPhones. La diferencia se nota sobre todo en platillos, voces y texturas; en podcasts o música ambiental es casi imperceptible.</p></details>
+<details><summary>¿Necesito batería o puedo usar una fuente de pared?</summary><p>Ambas funcionan. Una fuente de 24V/4-5A es más simple y barata, pero ata el altavoz a un enchufe. Con batería de ion-litio el altavoz es portátil. Ojo con el voltaje: un pack 3S (3 celdas 18650 en serie) da 11,1 V nominales y 12,6 V cargado; para acercarse a los 24 V de un TPA3116D2 se necesita un pack 6S (22,2 V nominales y 25,2 V cargado), siempre con BMS, fusible y un cargador del voltaje correcto. Con 12 V el TPA3116D2 funciona, pero con menos potencia máxima.</p></details>
+<details><summary>¿Cuánto dura la batería de un altavoz Bluetooth casero?</summary><p>Depende del volumen, porque la música tiene picos muy por encima de su nivel medio. A volumen de living, un altavoz de 2 vías suele consumir en promedio unos pocos watts (por ejemplo 4 a 8 W entre amplificador, pérdidas y módulo Bluetooth). Un pack 3S2P de 18650 de 2.500 mAh guarda unos 55 Wh: con 6 W de consumo medio y un 85 % aprovechable da unas 8 horas. A volumen de fiesta el consumo se multiplica y la autonomía cae a un par de horas. Calcula con la fórmula: horas ≈ Wh × 0,85 ÷ consumo medio en W.</p></details>
+<details><summary>¿Suena mejor con aptX o AAC que con SBC?</summary><p>SBC es el códec obligatorio del Bluetooth y su calidad depende de la tasa que negocien el teléfono y el módulo: en buena configuración suena correcto, pero en implementaciones conservadoras puede perder detalle en los agudos. aptX y aptX HD (Android compatibles) y AAC (iPhone y muchos Android) suelen mantener mejor la señal. La diferencia es más sutil que la que aportan la caja y los drivers, y se nota sobre todo en platillos y voces.</p></details>
 <details><summary>¿Puedo convertir un altavoz viejo en Bluetooth?</summary><p>Sí, y es el proyecto más rentable: si el altavoz (la caja y los drivers) está sano, solo necesitas añadir un módulo Bluetooth con salida analógica conectado a la entrada del amplificador existente o reemplazar el amplificador completo por un TPA3116. En altavoces de estantería pasivos necesitarás amplificador interno; en activos, un módulo Bluetooth a la entrada suele bastar. Mide el altavoz antes de gastar: si el woofer tiene la suspensión rota o la bobina suena raspada, no vale la pena.</p></details>
 </div>
 </section>
 
 
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. El código y las conexiones son referenciales y deben adaptarse y probarse con tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente y no contiene enlaces de afiliado. Incluye la oferta de un pack digital de pago elaborado por ukrabot.cl, identificado como tal. El código y las conexiones son referenciales y deben adaptarse y probarse con tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -443,11 +510,13 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
 <li><a href="https://www.ti.com/product/TPA3116D2" target="_blank" rel="noopener noreferrer">Texas Instruments — Hoja de datos del TPA3116D2</a></li>
 <li><a href="https://www.ti.com/lit/an/slaa701/slaa701.pdf" target="_blank" rel="noopener noreferrer">TI — Nota de aplicación sobre clase D y diseño de filtros de salida</a></li>
 <li><a href="https://www.audiosciencereview.com/forum/index.php?threads/all-about-aptx-aptx-hd-and-ldac.21823/" target="_blank" rel="noopener noreferrer">AudioScienceReview — Debate técnico sobre códecs Bluetooth</a></li>
+<li><a href="https://www.ti.com/product/TAS5805M" target="_blank" rel="noopener noreferrer">Texas Instruments — TAS5805M: amplificador clase D con DSP y entrada I2S</a></li>
+<li><a href="https://www.qualcomm.com/audio/products/csr8645" target="_blank" rel="noopener noreferrer">Qualcomm — CSR8645: códecs compatibles y estado del producto</a></li>
 <li><a href="https://www.roomeqwizard.com/" target="_blank" rel="noopener noreferrer">REW — Room EQ Wizard, software de medición acústica</a></li>
 <li><a href="https://en.wikipedia.org/wiki/Thiele/Small" target="_blank" rel="noopener noreferrer">Parámetros Thiele-Small (definición y uso)</a></li>
 <li><a href="https://www.parts-express.com/learn-about-speakers" target="_blank" rel="noopener noreferrer">Parts Express — Artículos de aprendizaje sobre diseño de altavoces</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 3 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -511,6 +580,7 @@ C = 1 / (4 · π · f · R)    // capacitor en paralelo con el woofer y capacito
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=6" defer></script>
 </body>
 </html>
 
