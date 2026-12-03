@@ -34,6 +34,13 @@ h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.9rem
 .btn:disabled{background:#cfc7b6;cursor:not-allowed}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{background:#f1ede3}
+.btn.danger{background:#b2281e}
+.btn.danger:hover{background:#8f1f17}
+.btn.danger.ghost{background:#fff;color:#b2281e;border:1px solid rgba(178,40,30,.35)}
+.btn.danger.ghost:hover{background:#fbeceb}
+td.sel,th.sel{width:36px;padding-right:0}
+.sel input{width:18px;height:18px;cursor:pointer;accent-color:#b2281e}
+.danger-zone{border:1px solid rgba(178,40,30,.25);background:#fdf6f5}
 .msg{padding:10px 14px;border-radius:10px;margin:0 0 14px;font-size:.92rem}
 .msg.err{background:#f6e3e1;color:#7d2620}
 .msg.ok{background:#e4efe4;color:#2c5a36}
@@ -150,7 +157,7 @@ tr.files-row td{background:#fbf9f4;padding:14px 16px}
 
     <section id="tab-orders">
       <h1>Pedidos</h1>
-      <p class="sub">Los pedidos pagados aparecen aquí apenas Flow o Mercado Pago confirman el pago.</p>
+      <p class="sub">Los pedidos pagados aparecen aquí apenas Flow, Mercado Pago o PayPal confirman el pago. Marca la casilla de uno o varios pedidos para eliminarlos.</p>
       <div class="kpis" id="kpis"></div>
       <div class="tools">
         <label class="hidden" for="f-status">Estado</label>
@@ -167,9 +174,11 @@ tr.files-row td{background:#fbf9f4;padding:14px 16px}
         </select>
         <input id="f-q" type="search" placeholder="Buscar por n° de pedido, nombre, correo o comuna" aria-label="Buscar pedidos">
         <button class="btn ghost" id="reload">Actualizar</button>
+        <button class="btn danger hidden" id="del-sel" type="button">Eliminar seleccionados</button>
       </div>
+      <p class="msg hidden" id="orders-msg" role="status"></p>
       <div class="card table-wrap"><table>
-        <thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th class="hide-sm">Destino</th><th class="num">Total</th><th>Estado</th></tr></thead>
+        <thead><tr><th class="sel"><input type="checkbox" id="sel-all" aria-label="Seleccionar todos los pedidos de esta página"></th><th>Pedido</th><th>Fecha</th><th>Cliente</th><th class="hide-sm">Destino</th><th class="num">Total</th><th>Estado</th></tr></thead>
         <tbody id="orders-body"></tbody>
       </table></div>
       <div class="pager" id="pager"></div>
@@ -247,14 +256,6 @@ tr.files-row td{background:#fbf9f4;padding:14px 16px}
         <p class="dim">El recargo es opcional y sirve para cubrir la comisión de PayPal y la diferencia de cambio. Revisa el tipo de cambio con frecuencia: el carrito usa el último que guardes.</p>
         <button class="btn" type="submit">Guardar PayPal</button>
       </form>
-      <form class="card settings" id="ads-form" style="margin-top:20px">
-        <p class="msg hidden" id="ads-msg" role="status"></p>
-        <h3 style="margin-top:0">Publicidad (AdSense)</h3>
-        <div class="field"><label class="switch"><input type="checkbox" id="a-prod"> Anuncios en productos</label><span class="dim">Fichas de producto y catálogo /productos</span></div>
-        <div class="field"><label class="switch"><input type="checkbox" id="a-blog"> Anuncios en tutoriales (blog)</label><span class="dim">Artículos del blog y su índice</span></div>
-        <p class="dim">Al desactivar, se quita el código de AdSense y los espacios de anuncios de esas páginas. El cambio se ve en menos de un minuto. La portada y las páginas informativas no cambian.</p>
-        <button class="btn" type="submit">Guardar publicidad</button>
-      </form>
     </section>
   </main>
 </div>
@@ -320,25 +321,62 @@ $('#f-q').addEventListener('input',function(e){clearTimeout(qTimer);qTimer=setTi
 $('#reload').addEventListener('click',loadOrders);
 function loadOrders(){
   var body=$('#orders-body');
+  selected={};updateSel();
   api('/api/admin/orders?status='+encodeURIComponent(state.status)+'&q='+encodeURIComponent(state.q)+'&page='+state.page).then(function(d){
     state.orders=d.orders;
     var c=d.counts||{},todo=(c.pagado||0)+(c.revisar||0);
     $('#kpis').innerHTML='<div class="card kpi"><b>'+todo+'</b><span>Pagados por preparar'+(c.revisar?' ('+c.revisar+' por revisar)':'')+'</span></div>'+
       '<div class="card kpi"><b>'+(c.preparando||0)+'</b><span>Preparando</span></div>'+
       '<div class="card kpi"><b>'+clp(d.month.amount)+'</b><span>Ventas del mes ('+d.month.orders+' pedidos)</span></div>';
-    if(!d.orders.length){body.innerHTML='<tr><td colspan="6" class="empty">'+(state.status==='activos'&&!state.q?'No hay pedidos por atender. Los pedidos pagados aparecerán aquí.':'No hay pedidos con este filtro.')+'</td></tr>'}
+    if(!d.orders.length){body.innerHTML='<tr><td colspan="7" class="empty">'+(state.status==='activos'&&!state.q?'No hay pedidos por atender. Los pedidos pagados aparecerán aquí.':'No hay pedidos con este filtro.')+'</td></tr>'}
     else body.innerHTML=d.orders.map(function(o){
       var n=o.items.reduce(function(s,i){return s+i.qty},0);
-      return '<tr class="click" tabindex="0" data-code="'+esc(o.code)+'"><td class="code">'+esc(o.code)+'</td><td class="dim">'+esc(date(o.created_at))+'</td>'+
+      return '<tr class="click" tabindex="0" data-code="'+esc(o.code)+'"><td class="sel"><input type="checkbox" data-sel="'+esc(o.code)+'" aria-label="Seleccionar '+esc(o.code)+'"'+(selected[o.code]?' checked':'')+'></td><td class="code">'+esc(o.code)+'</td><td class="dim">'+esc(date(o.created_at))+'</td>'+
       '<td>'+esc(o.customer.nombre)+'<div class="dim">'+n+(n===1?' producto':' productos')+'</div></td><td class="hide-sm">'+(o.zone==='digital'?'Descarga<div class="dim">digital</div>':esc(o.customer.comuna)+'<div class="dim">'+esc(o.zone==='rm'?'RM':o.customer.region)+'</div>')+'</td>'+
       '<td class="num">'+clp(o.total)+'<div class="dim">'+esc(PROV[o.provider]||'Flow')+'</div></td><td>'+pill(o.status)+'</td></tr>'}).join('');
     var pages=Math.max(1,Math.ceil(d.total/d.per));
     $('#pager').innerHTML=pages>1?'<button class="btn ghost" data-p="-1"'+(d.page<=1?' disabled':'')+'>Anterior</button><span>Página '+d.page+' de '+pages+'</span><button class="btn ghost" data-p="1"'+(d.page>=pages?' disabled':'')+'>Siguiente</button>':'<span>'+d.total+(d.total===1?' pedido':' pedidos')+'</span>';
-  }).catch(function(e){if(e.message!=='401')body.innerHTML='<tr><td colspan="6" class="empty">No se pudieron cargar los pedidos: '+esc(e.message)+'</td></tr>'});
+  }).catch(function(e){if(e.message!=='401')body.innerHTML='<tr><td colspan="7" class="empty">No se pudieron cargar los pedidos: '+esc(e.message)+'</td></tr>'});
 }
 $('#pager').addEventListener('click',function(e){var b=e.target.closest('[data-p]');if(b){state.page+=Number(b.dataset.p);loadOrders()}});
-$('#orders-body').addEventListener('click',function(e){var tr=e.target.closest('tr[data-code]');if(tr)openOrder(tr.dataset.code)});
-$('#orders-body').addEventListener('keydown',function(e){var tr=e.target.closest('tr[data-code]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openOrder(tr.dataset.code)}});
+$('#orders-body').addEventListener('click',function(e){
+  var cb=e.target.closest('[data-sel]');
+  if(cb){var o=state.orders.filter(function(x){return x.code===cb.dataset.sel})[0];if(cb.checked&&o)selected[o.code]=o;else delete selected[cb.dataset.sel];updateSel();return}
+  if(e.target.closest('td.sel'))return;
+  var tr=e.target.closest('tr[data-code]');if(tr)openOrder(tr.dataset.code)});
+$('#orders-body').addEventListener('keydown',function(e){if(e.target.closest('[data-sel]'))return;var tr=e.target.closest('tr[data-code]');if(tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openOrder(tr.dataset.code)}});
+
+// ---------------------------------------------------- eliminar pedidos
+var selected={};
+function updateSel(){
+  var n=Object.keys(selected).length,b=$('#del-sel'),all=$('#sel-all');
+  b.classList.toggle('hidden',!n);b.textContent='Eliminar '+(n===1?'1 pedido':n+' pedidos');
+  var boxes=$$('[data-sel]');all.checked=!!boxes.length&&boxes.every(function(x){return x.checked});all.indeterminate=n>0&&!all.checked;
+}
+$('#sel-all').addEventListener('change',function(e){
+  selected={};if(e.target.checked)state.orders.forEach(function(o){selected[o.code]=o});
+  $$('[data-sel]').forEach(function(x){x.checked=e.target.checked});updateSel();
+});
+$('#del-sel').addEventListener('click',function(){deleteOrders(Object.keys(selected).map(function(k){return selected[k]}),$('#orders-msg'))});
+/** Pide confirmación y elimina. Devuelve una promesa que se cumple con true si se eliminó. */
+function deleteOrders(list,box){
+  if(!list.length)return Promise.resolve(false);
+  var paid=list.filter(function(o){return !!o.paid_at}),
+      fresh=list.filter(function(o){return o.status==='pendiente_pago'&&Date.now()-new Date(o.created_at).getTime()<2*3600e3});
+  var what=list.length===1?'el pedido '+list[0].code:list.length+' pedidos';
+  var txt='¿Eliminar '+what+'? Se borra de forma permanente y no se puede deshacer.\n\nNo devuelve el dinero ni repone el stock'+(list.some(function(o){return o.items.some(function(i){return i.digital})})?', y el enlace de descarga del cliente deja de funcionar':'')+'.';
+  if(fresh.length)txt+='\n\nAtención: '+(fresh.length===1?fresh[0].code+' se creó hace menos de 2 horas y sigue esperando el pago':fresh.length+' pedidos se crearon hace menos de 2 horas y siguen esperando el pago')+'. Si el cliente paga después de eliminarlo, el pago no quedará registrado aquí.';
+  if(!confirm(txt))return Promise.resolve(false);
+  if(paid.length){
+    var w=prompt((paid.length===1?paid[0].code+' está pagado':paid.length+' de los pedidos están pagados')+'. Perderás su registro (cliente, productos y pago).\n\nEscribe ELIMINAR para confirmar:');
+    if(w===null||w.trim().toUpperCase()!=='ELIMINAR'){if(w!==null&&box)msg(box,'No se eliminó: no escribiste ELIMINAR.','err');return Promise.resolve(false)}
+  }
+  return api('/api/admin/orders/delete',{method:'POST',body:{codes:list.map(function(o){return o.code})}}).then(function(d){
+    selected={};updateSel();loadOrders();
+    if(box)msg(box,d.deleted.length===1?'Pedido '+d.deleted[0]+' eliminado.':d.deleted.length+' pedidos eliminados.'+(d.missing.length?' '+d.missing.length+' ya no existían.':''),'ok');
+    return true;
+  }).catch(function(err){if(err.message!=='401'&&box)msg(box,err.message,'err');return false});
+}
 
 // ---------------------------------------------------- detalle del pedido
 var lastFocus;
@@ -377,7 +415,8 @@ function renderOrder(o){
     '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Guardar</button>'+(o.flow_token||isMp||(isPp&&o.pp_order)?'<button class="btn ghost" type="button" id="d-sync">Consultar estado en '+prov+'</button>':'')+'</div></form>'+
     (isPp?'<h3>PayPal</h3><div class="card sec"><dl class="kv"><dt>Orden PayPal</dt><dd>'+esc(o.pp_order||'—')+'</dd><dt>Captura</dt><dd>'+esc(o.pp_capture||'—')+'</dd><dt>Estado</dt><dd>'+esc(o.pp_status?(PPST[o.pp_status]||o.pp_status):'—')+'</dd><dt>Monto cobrado</dt><dd>'+(o.usd_total?'US$ '+esc(o.usd_total)+' (dólar a $'+esc(o.fx_rate)+')':'—')+'</dd><dt>Actualizado</dt><dd>'+esc(date(o.updated_at))+'</dd></dl></div>'
     :isMp?'<h3>Mercado Pago</h3><div class="card sec"><dl class="kv"><dt>N° de pago</dt><dd>'+esc(o.mp_payment||'—')+'</dd><dt>Estado del pago</dt><dd>'+esc(o.mp_status?(MPST[o.mp_status]||o.mp_status):'—')+'</dd>'+(o.mp_extra?'<dt>Otros pagos aprobados</dt><dd>'+esc(o.mp_extra)+'</dd>':'')+'<dt>Actualizado</dt><dd>'+esc(date(o.updated_at))+'</dd></dl></div>'
-    :'<h3>Flow</h3><div class="card sec"><dl class="kv"><dt>Orden Flow</dt><dd>'+esc(o.flow_order||'—')+'</dd><dt>Estado Flow</dt><dd>'+esc({1:'1 · pendiente',2:'2 · pagada',3:'3 · rechazada',4:'4 · anulada'}[o.flow_status]||'—')+'</dd><dt>Actualizado</dt><dd>'+esc(date(o.updated_at))+'</dd></dl></div>');
+    :'<h3>Flow</h3><div class="card sec"><dl class="kv"><dt>Orden Flow</dt><dd>'+esc(o.flow_order||'—')+'</dd><dt>Estado Flow</dt><dd>'+esc({1:'1 · pendiente',2:'2 · pagada',3:'3 · rechazada',4:'4 · anulada'}[o.flow_status]||'—')+'</dd><dt>Actualizado</dt><dd>'+esc(date(o.updated_at))+'</dd></dl></div>')+
+    '<h3>Eliminar</h3><div class="card sec danger-zone"><p class="dim" style="margin-top:0">Borra el pedido de forma permanente. Úsalo para pedidos de prueba, duplicados o abandonados. No devuelve dinero ni repone stock.</p><button class="btn danger ghost" type="button" id="d-del">Eliminar pedido</button></div>';
   $('#drawer-bg').classList.remove('hidden');dr.classList.remove('hidden');dr.scrollTop=0;
   $('.x',dr).addEventListener('click',closeDrawer);$('.x',dr).focus();
   if($('#d-copy'))$('#d-copy').addEventListener('click',function(){navigator.clipboard.writeText(addr).then(function(){$('#d-copy').textContent='Copiado'},function(){prompt('Copia los datos:',addr)})});
@@ -388,6 +427,7 @@ function renderOrder(o){
     api('/api/admin/orders/'+encodeURIComponent(o.code),{method:'POST',body:body}).then(function(d){renderOrder(d.order);msg($('#d-msg'),'Cambios guardados.','ok');loadOrders()})
     .catch(function(err){if(err.message!=='401')msg($('#d-msg'),err.message,'err')});
   });
+  $('#d-del').addEventListener('click',function(){deleteOrders([o],$('#d-msg')).then(function(ok){if(ok){closeDrawer();msg($('#orders-msg'),'Pedido '+o.code+' eliminado.','ok')}})});
   var sync=$('#d-sync');if(sync)sync.addEventListener('click',function(){sync.disabled=true;
     api('/api/admin/orders/'+encodeURIComponent(o.code)+'/sync',{method:'POST'}).then(function(d){renderOrder(d.order);msg($('#d-msg'),'Estado actualizado desde '+prov+'.','ok');loadOrders()})
     .catch(function(err){sync.disabled=false;if(err.message!=='401')msg($('#d-msg'),err.message,'err')})});
@@ -488,7 +528,6 @@ $('#promo-form').addEventListener('submit',function(e){
 
 // ---------------------------------------------------- envío
 function loadSettings(){api('/api/admin/settings').then(function(s){$('#s-rm').value=s.ship_rm;$('#s-rg').value=s.ship_regiones;
-  $('#a-prod').checked=s.ads_productos!==0;$('#a-blog').checked=s.ads_blog!==0;
   [['flow','FLOW_API_KEY y FLOW_SECRET_KEY'],['mp','MP_ACCESS_TOKEN']].forEach(function(m){var on=s['pay_'+m[0]]!==0,ok=s.configured&&s.configured[m[0]];
     $('#s-'+m[0]).checked=on;$('#s-'+m[0]+'-st').textContent=ok?(on?'Activo en el carrito':'Desactivado'):'Sin configurar: falta '+m[1]+' en Cloudflare'});
   var ppOk=s.configured&&s.configured.paypal,ppOn=s.pay_pp!==0;
@@ -512,12 +551,6 @@ $('#ship-form').addEventListener('submit',function(e){
   e.preventDefault();
   api('/api/admin/settings',{method:'POST',body:{ship_rm:Number($('#s-rm').value),ship_regiones:Number($('#s-rg').value),pay_flow:$('#s-flow').checked,pay_mp:$('#s-mp').checked}})
   .then(function(){msg($('#ship-msg'),'Ajustes guardados. Ya se aplican en el carrito.','ok');loadSettings()}).catch(function(err){if(err.message!=='401')msg($('#ship-msg'),err.message,'err')});
-});
-$('#ads-form').addEventListener('submit',function(e){
-  e.preventDefault();
-  api('/api/admin/settings',{method:'POST',body:{ads_productos:$('#a-prod').checked,ads_blog:$('#a-blog').checked}})
-  .then(function(s){msg($('#ads-msg'),'Publicidad guardada: productos '+(s.ads_productos?'con':'sin')+' anuncios, blog '+(s.ads_blog?'con':'sin')+' anuncios.','ok')})
-  .catch(function(err){if(err.message!=='401')msg($('#ads-msg'),err.message,'err')});
 });
 })();
 </script>

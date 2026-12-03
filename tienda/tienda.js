@@ -401,9 +401,10 @@
   // Una vez por artículo cada 7 días; nunca si el pack ya está en el carrito o no se puede comprar.
   var PROMO_KEY = 'ukr_promo_v1';
   function mountPromo() {
-    var box = document.querySelector('#pack [data-ukr-buy]');
+    // tarjeta del pack dentro de un artículo; la compra se hace en su página /producto-digital/
+    var box = document.querySelector('[data-ukr-pack]');
     if (!box || !window.fetch) return;
-    var slug = box.getAttribute('data-ukr-buy');
+    var slug = box.getAttribute('data-ukr-pack');
     var seen = {}; try { seen = JSON.parse(store(PROMO_KEY) || '{}') || {}; } catch (e) { seen = {}; }
     if (seen[slug] && Date.now() - seen[slug] < 7 * 864e5) return;
     var test = /[?&]ukr_promo=(\d+)/.exec(location.search);
@@ -412,15 +413,14 @@
       if (!d.promo || !p || !p.available || Cart.qty(slug)) return;
       var need = (test ? Number(test[1]) : d.promo.delay || 60) * 1000, read = 0, last = Date.now(), timer;
       function packOnScreen() {
-        var r = document.getElementById('pack').getBoundingClientRect();
+        var r = box.getBoundingClientRect();
         return r.top < innerHeight && r.bottom > 0;
       }
-      function consentOpen() { var c = document.getElementById('rel-consent'); return !!c && !c.hidden && getComputedStyle(c).display !== 'none'; }
       function tick() {
         var now = Date.now();
         if (document.visibilityState === 'visible') read += Math.min(now - last, 2000);
         last = now;
-        if (read >= need && !consentOpen() && !packOnScreen() && !Cart.qty(slug)) { clearInterval(timer); show(p); }
+        if (read >= need && !packOnScreen() && !Cart.qty(slug)) { clearInterval(timer); show(p); }
       }
       timer = setInterval(tick, 1000);
     }).catch(function () {});
@@ -435,14 +435,13 @@
         '<p class="ukr-promo-t" id="ukr-promo-t">Compra nuestro pack digital</p>' +
         '<p class="ukr-promo-n"><strong>' + esc(name) + '</strong><br>' + esc(what) + '</p>' +
         '<button type="button" class="ukr-promo-buy">Comprar · ' + clp(p.price) + '</button>' +
-        '<a class="ukr-promo-more" href="#pack">Ver qué incluye</a></div>');
+        '<a class="ukr-promo-more" href="' + esc(p.url) + '">Ver qué incluye</a></div>');
       document.body.appendChild(w);
       requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('is-on'); }); });
       function close() { w.classList.remove('is-on'); document.removeEventListener('keydown', esc1); setTimeout(function () { w.remove(); }, 250); }
       function esc1(e) { if (e.key === 'Escape') close(); }
       document.addEventListener('keydown', esc1);
       w.querySelector('.ukr-promo-x').addEventListener('click', close);
-      w.querySelector('.ukr-promo-more').addEventListener('click', close);
       w.querySelector('.ukr-promo-buy').addEventListener('click', function () { Cart.set(slug, 1); location.href = '/carrito'; });
     }
   }

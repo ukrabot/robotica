@@ -210,10 +210,6 @@ HOME = f'''<!-- HOME:START (generado por tools/build_index.py; no editar a mano)
     </div>
   </section>
 
-  <div class="ad-slot" style="margin:34px auto;max-width:1200px;min-height:280px;text-align:center;">
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7032484018692343" data-ad-slot="7434550690" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({{}});</script>
-  </div>
 
   </main>
 <!-- HOME:END -->'''

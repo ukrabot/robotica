@@ -100,13 +100,13 @@ export class Store extends DurableObject {
 
   // ---------------------------------------------------------------- ajustes
   getSettings() {
-    const s = { ship_rm: 3990, ship_regiones: 5990, pay_flow: 1, pay_mp: 1, pay_pp: 1, pp_rate: 0, pp_markup: 0, pp_rate_at: 0, ads_productos: 1, ads_blog: 1, digital_price: 0, pack_popup: 1, pack_popup_secs: 60 };
+    const s = { ship_rm: 3990, ship_regiones: 5990, pay_flow: 1, pay_mp: 1, pay_pp: 1, pp_rate: 0, pp_markup: 0, pp_rate_at: 0, digital_price: 0, pack_popup: 1, pack_popup_secs: 60 };
     for (const r of this.sql.exec('SELECT key, value FROM settings').toArray()) s[r.key] = Number(r.value);
     return s;
   }
   saveSettings(patch) {
     for (const [k, v] of Object.entries(patch)) {
-      if (!['ship_rm', 'ship_regiones', 'pay_flow', 'pay_mp', 'pay_pp', 'pp_rate', 'pp_markup', 'pp_rate_at', 'ads_productos', 'ads_blog', 'digital_price', 'pack_popup', 'pack_popup_secs'].includes(k)) continue;
+      if (!['ship_rm', 'ship_regiones', 'pay_flow', 'pay_mp', 'pay_pp', 'pp_rate', 'pp_markup', 'pp_rate_at', 'digital_price', 'pack_popup', 'pack_popup_secs'].includes(k)) continue;
       this.sql.exec('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', k, String(v));
     }
     return this.getSettings();
@@ -352,6 +352,22 @@ export class Store extends DurableObject {
     fields.push('updated_at = ?'); args.push(now());
     this.sql.exec(`UPDATE orders SET ${fields.join(', ')} WHERE id = ?`, ...args, o.id);
     return { order: this.decode(this.sql.exec('SELECT * FROM orders WHERE id = ?', o.id).toArray()[0]) };
+  }
+
+  /**
+   * Elimina pedidos de forma permanente. No devuelve dinero ni repone stock.
+   * Los códigos no se reutilizan (AUTOINCREMENT), así que un aviso tardío de
+   * Flow, Mercado Pago o PayPal sobre un pedido eliminado simplemente se ignora.
+   */
+  deleteOrders(codes) {
+    return this.ctx.storage.transactionSync(() => {
+      const deleted = [];
+      for (const code of codes) {
+        const r = this.sql.exec('DELETE FROM orders WHERE code = ? RETURNING code', code).toArray()[0];
+        if (r) deleted.push(r.code);
+      }
+      return { deleted, missing: codes.filter(c => !deleted.includes(c)) };
+    });
   }
 
   decode(r) {

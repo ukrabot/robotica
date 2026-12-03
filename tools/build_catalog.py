@@ -40,8 +40,10 @@ for f in sorted(glob.glob('producto/*.html')):
         'img': img.replace('https://www.ukrabot.cl', ''),
         'url': f'/producto/{slug}',
     })
-# productos digitales (descarga inmediata): no tienen ficha en /producto/
-out += json.load(open('tools/digital_products.json', encoding='utf-8'))
+# productos digitales (descarga inmediata): su página está en /producto-digital/
+# el texto largo de cada pack (headline, intro, items, fine) solo se usa en su página
+DROP = {'headline', 'intro', 'items', 'fine', 'cover_alt', 'article_title'}
+out += [{k: v for k, v in p.items() if k not in DROP} for p in json.load(open('tools/digital_products.json', encoding='utf-8'))]
 os.makedirs('worker', exist_ok=True)
 json.dump(out, open('worker/catalog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'worker/catalog.json: {len(out)} productos')

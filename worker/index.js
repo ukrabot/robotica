@@ -11,8 +11,8 @@
 //   /api/order              estado de un pedido (requiere su clave de acceso)
 //   /api/download           descarga de un archivo digital de un pedido pagado
 //   /admin, /api/admin/*    panel de administración (contraseña)
-//   /producto/*, /productos se sirven con el precio y stock vigentes
-//   /blog/*                  artículos; se les quita AdSense si se desactiva en el panel
+//   /producto/*, /producto-digital/*, /productos se sirven con el precio y stock vigentes
+//   /blog/*                  artículos, con el precio vigente de los packs digitales
 //
 // Secretos (Cloudflare > Worker > Settings > Variables and Secrets):
 //   FLOW_API_KEY, FLOW_SECRET_KEY, ADMIN_PASSWORD
@@ -44,20 +44,10 @@ async function cachedFront(env) {
 }
 const PAID_OK = ['pagado', 'preparando', 'enviado', 'entregado'];
 
-// ---------------------------------------------------------------- AdSense
-/** Quita el script de AdSense y los bloques de anuncios de una página HTML. */
-function stripAds(res) {
-  const drop = { element(e) { e.remove(); } };
-  const h = new Headers(res.headers); h.delete('content-length');
-  return new HTMLRewriter()
-    .on('script[src*="googlesyndication.com"]', drop)
-    .on('.ad-slot', drop)
-    .on('ins.adsbygoogle', drop)
-    .transform(new Response(res.body, { status: res.status, statusText: res.statusText, headers: h }));
-}
+// ---------------------------------------------------------------- páginas con precios vigentes
 const isHtml = res => (res.headers.get('content-type') || '').includes('text/html');
 
-async function blogPage(req, env, adsKey = 'ads_blog') {
+async function blogPage(req, env) {
   const res = await env.ASSETS.fetch(req);
   if (!res.ok || !isHtml(res)) return res;
   let front;
@@ -70,7 +60,7 @@ async function blogPage(req, env, adsKey = 'ads_blog') {
       if (BASE[slug]) e.setInnerContent(fmtCLP(merged(slug, front.overrides, front.files, front.settings).price));
     },
   }).transform(out);
-  return !adsKey || front.settings[adsKey] !== 0 ? out : stripAds(out);
+  return out;
 }
 
 // ---------------------------------------------------------------- utilidades
@@ -604,7 +594,7 @@ async function storePage(req, env, url) {
   if (!res.ok || !(res.headers.get('content-type') || '').includes('text/html')) return res;
   let html = await res.text();
   const { overrides, settings, files } = await store(env).storefront();
-  const m = url.pathname.match(/^\/producto\/([a-z0-9-]+?)(?:\.html)?\/?$/);
+  const m = url.pathname.match(/^\/producto(?:-digital)?\/([a-z0-9-]+?)(?:\.html)?\/?$/);
   const slugs = m ? [m[1]] : CATALOG.map(p => p.slug);
   for (const slug of slugs) {
     if (!BASE[slug]) continue;
@@ -628,7 +618,7 @@ async function storePage(req, env, url) {
   }
   const h = new Headers(res.headers); h.delete('content-length'); h.set('cache-control', 'public, max-age=0, must-revalidate');
   const out = new Response(html, { status: res.status, headers: h });
-  return settings.ads_productos === 0 ? stripAds(out) : out;
+  return out;
 }
 
 // ---------------------------------------------------------------- admin
@@ -654,6 +644,14 @@ async function admin(req, env, url) {
 
   if (p === '/orders' && req.method === 'GET') {
     return json(await st.listOrders({ status: url.searchParams.get('status') || '', q: (url.searchParams.get('q') || '').slice(0, 60), page: Number(url.searchParams.get('page')) || 1 }));
+  }
+  if (p === '/orders/delete' && req.method === 'POST') {
+    let b; try { b = await req.json(); } catch { return fail('Solicitud no válida'); }
+    const codes = [...new Set(Array.isArray(b.codes) ? b.codes.map(String) : [])];
+    if (!codes.length) return fail('No hay pedidos seleccionados.');
+    if (codes.length > 200) return fail('Puedes eliminar hasta 200 pedidos a la vez.');
+    if (!codes.every(c => /^UKR-\d+$/.test(c))) return fail('Código de pedido no válido.');
+    return json(await st.deleteOrders(codes));
   }
   let m = p.match(/^\/orders\/(UKR-\d+)$/);
   if (m && req.method === 'GET') { const o = await st.orderByCode(m[1]); return o ? json({ order: o }) : fail('Pedido no encontrado', 404); }
@@ -737,7 +735,7 @@ async function admin(req, env, url) {
       if (![rm, rg].every(v => Number.isInteger(v) && v >= 0 && v <= 200000)) return fail('Las tarifas deben ser números enteros entre $0 y $200.000.');
       patch.ship_rm = rm; patch.ship_regiones = rg;
     }
-    for (const k of ['pay_flow', 'pay_mp', 'pay_pp', 'ads_productos', 'ads_blog', 'pack_popup']) if (b[k] !== undefined) patch[k] = b[k] ? 1 : 0;
+    for (const k of ['pay_flow', 'pay_mp', 'pay_pp', 'pack_popup']) if (b[k] !== undefined) patch[k] = b[k] ? 1 : 0;
     if (b.pp_rate !== undefined) {
       const v = Math.round(Number(b.pp_rate) * 100) / 100;
       if (!(v >= 100 && v <= 10000)) return fail('El tipo de cambio debe estar entre $100 y $10.000 por dólar.');
@@ -798,9 +796,9 @@ export default {
       if (path === '/api/order' && req.method === 'GET') return await orderStatus(req, env);
       if (path === '/api/download' && req.method === 'GET') return await download(req, env);
       if (path.startsWith('/api/')) return fail('No encontrado', 404);
-      if ((path.startsWith('/producto/') || /^\/productos(\.html)?\/?$/.test(path)) && req.method === 'GET') return await storePage(req, env, url);
+      if ((path.startsWith('/producto/') || path.startsWith('/producto-digital/') || /^\/productos(\.html)?\/?$/.test(path)) && req.method === 'GET') return await storePage(req, env, url);
       if ((path === '/blog' || path.startsWith('/blog/')) && req.method === 'GET') return await blogPage(req, env);
-      if (/^\/productos-digitales(\.html)?\/?$/.test(path) && req.method === 'GET') return await blogPage(req, env, null);
+      if (/^\/productos-digitales(\.html)?\/?$/.test(path) && req.method === 'GET') return await blogPage(req, env);
       return env.ASSETS.fetch(req);
     } catch (e) {
       console.error(path, e);

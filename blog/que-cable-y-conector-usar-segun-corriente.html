@@ -284,7 +284,7 @@ p code,li code{
 .site-footer p+p{margin-top:8px}
 
 /* ── AD SLOT ────────────────────────────────────────────── */
-.ad-slot{margin:36px 0;min-height:100px;text-align:center}
+
 
 /* ── RESPONSIVE ─────────────────────────────────────────── */
 @media(max-width:760px){
@@ -311,28 +311,6 @@ p code,li code{
 }
 </style>
 
-<!-- consent default -->
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{
-  'ad_storage':'denied','ad_user_data':'denied',
-  'ad_personalization':'denied','analytics_storage':'denied',
-  'wait_for_update':500
-});
-(function(){
-  try{
-    var c=document.cookie.match(/(?:^|;\s*)rel_consent=([^;]+)/);
-    if(c&&c[1]==='granted'){
-      gtag('consent','update',{
-        'ad_storage':'granted','ad_user_data':'granted',
-        'ad_personalization':'granted','analytics_storage':'granted'
-      });
-    }
-  }catch(e){}
-})();
-</script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7032484018692343" crossorigin="anonymous"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1ZVHF8X35Q"></script>
 <script>
 window.dataLayer=window.dataLayer||[];
@@ -403,11 +381,6 @@ gtag('config','G-1ZVHF8X35Q');
 </div>
 
 <!-- AD 1 -->
-<div class="ad-slot">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7032484018692343"
-       data-ad-slot="7434550690" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
 
 <!-- ── SECCIÓN 1 ── -->
 <section id="cuatro-criterios">
@@ -526,11 +499,6 @@ gtag('config','G-1ZVHF8X35Q');
 </section>
 
 <!-- AD 2 -->
-<div class="ad-slot">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7032484018692343"
-       data-ad-slot="7434550690" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
 
 <!-- ── SECCIÓN 4 ── -->
 <section id="caida-tension">
@@ -629,11 +597,6 @@ donde:
 </section>
 
 <!-- AD 3 -->
-<div class="ad-slot">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7032484018692343"
-       data-ad-slot="7434550690" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
 
 <!-- ── SECCIÓN 7 ── -->
 <section id="conectores">
@@ -767,11 +730,6 @@ donde:
 </section>
 
 <!-- AD 4 -->
-<div class="ad-slot">
-  <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-7032484018692343"
-       data-ad-slot="7434550690" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
-</div>
 
 <!-- ── SECCIÓN 12 — FAQ ── -->
 <section id="faq">
@@ -838,40 +796,8 @@ donde:
   <p>© 2023–2026 Alberto Gallardo. Todos los derechos reservados.</p>
 </footer>
 
-<!-- CONSENT BANNER -->
-<div id="rel-consent" role="dialog" aria-labelledby="consent-title" hidden
-  style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff;border-top:1px solid rgba(30,25,15,.15);box-shadow:0 -8px 32px rgba(30,25,15,.18);padding:20px 24px">
-  <div style="max-width:1050px;margin:auto;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-    <div style="flex:1;min-width:260px">
-      <strong id="consent-title">Usamos cookies</strong>
-      <p style="margin:4px 0 0;color:#57534a;font-size:.85rem">Con tu permiso usamos cookies para analítica y anuncios personalizados. Puedes rechazar y seguir leyendo. <a href="/privacy">Política de Privacidad</a>.</p>
-    </div>
-    <div>
-      <button id="consent-no" type="button" style="padding:10px 18px;border:1px solid #aaa;border-radius:99px;background:#fff;margin-right:8px;cursor:pointer">Rechazar</button>
-      <button id="consent-yes" type="button" style="padding:11px 18px;border:0;border-radius:99px;background:#a97b23;color:#fff;font-weight:700;cursor:pointer">Aceptar todo</button>
-    </div>
-  </div>
-</div>
 
 <script>
-/* ── CONSENT ─────────────────────────────────────────────── */
-(function(){
-  const b=document.getElementById('rel-consent');
-  if(!document.cookie.match(/(?:^|;\s*)rel_consent=/)) b.hidden=false;
-  function set(v){
-    document.cookie='rel_consent='+v+';max-age=15552000;path=/;SameSite=Lax';
-    gtag('consent','update',{
-      'ad_storage':v==='granted'?'granted':'denied',
-      'ad_user_data':v==='granted'?'granted':'denied',
-      'ad_personalization':v==='granted'?'granted':'denied',
-      'analytics_storage':v==='granted'?'granted':'denied'
-    });
-    b.hidden=true;
-  }
-  document.getElementById('consent-yes').onclick=()=>set('granted');
-  document.getElementById('consent-no').onclick=()=>set('denied');
-})();
-
 /* ── NAV TOGGLE ──────────────────────────────────────────── */
 (function(){
   const n=document.getElementById('nav-toggle');

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Genera productos-digitales.html (listado de productos de descarga) con el esqueleto
-de about.html, desde tools/digital_products.json. Sin AdSense: es una página de venta.
+"""Genera productos-digitales.html (listado de productos de descarga) y una página
+propia para cada pack en producto-digital/<slug>.html, con el esqueleto de about.html,
+desde tools/digital_products.json.
 Uso: python3 tools/build_productos_digitales.py"""
 import os, re, json, html
 
@@ -9,7 +10,6 @@ os.chdir(ROOT)
 ab = open('about.html', encoding='utf-8').read()
 css = re.search(r'<style>(.*?)</style>', ab, re.S).group(1)
 tracking = ab[ab.index('</style>') + len('</style>'):ab.index('</head>')]
-tracking = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com[^>]*></script>\s*', '', tracking)
 header = re.search(r'<header class="site-header">.*?</header>', ab, re.S).group(0).replace(' aria-current="page"', '')
 header = header.replace('<a href="/productos-digitales">', '<a href="/productos-digitales" aria-current="page">')
 footer = ab[ab.index('<footer'):]
@@ -29,7 +29,7 @@ for p in products:
     <ul>{inc}</ul>
     <div class="dp-price"><strong data-price-slug="{esc(p['slug'])}">{fmt(p['price'])}</strong><span>Pago único</span></div>
     <div class="ukr-buy" data-ukr-buy="{esc(p['slug'])}" aria-label="Comprar {esc(p['short'])}"></div>
-    <a class="dp-more" href="{esc(p['url'])}">Ver detalles y la guía completa →</a>
+    <p class="dp-links"><a href="{esc(p['url'])}">Ver qué incluye →</a><a href="{esc(p['article'])}">Leer la guía gratuita</a></p>
   </div>
 </article>''')
 
@@ -51,8 +51,9 @@ page_css = '''
 .dp-price{display:flex;align-items:baseline;gap:12px}
 .dp-price strong{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:2rem}
 .dp-price span{color:#57534a;font-size:.9rem}
-.dp-more{display:inline-block;margin-top:14px;color:#2f6fb0;font-weight:600;text-decoration:none}
-.dp-more:hover{text-decoration:underline}
+.dp-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0!important}
+.dp-links a{color:#2f6fb0;font-weight:600;text-decoration:none}
+.dp-links a:hover{text-decoration:underline}
 .dp-steps{max-width:1120px;margin:0 auto;padding:10px 24px 70px}
 .dp-steps h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.7rem;margin:0 0 16px}
 .dp-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
@@ -76,7 +77,7 @@ body = f'''<main id="main">
 <section class="dp-steps" aria-labelledby="dp-steps-t">
   <h2 id="dp-steps-t">Cómo funciona</h2>
   <ol>
-    <li><b>Elige y paga</b><span>Agrega el producto al carrito y paga con Flow o Mercado Pago. Solo te pedimos nombre y correo.</span></li>
+    <li><b>Elige y paga</b><span>Agrega el producto al carrito y paga en línea. Solo te pedimos nombre y correo.</span></li>
     <li><b>Descarga al instante</b><span>Apenas se confirma el pago, la página de tu pedido muestra el botón para descargar.</span></li>
     <li><b>Vuelve cuando quieras</b><span>Guarda el enlace de tu pedido: te permite volver a descargar tus archivos.</span></li>
   </ol>
@@ -91,7 +92,7 @@ page = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ee">
 <title>Productos digitales: planillas y guías descargables | ukrabot.cl</title>
-<meta name="description" content="Planillas Excel y guías en PDF para proyectos de electrónica y conversión a eléctrico en Chile. Pago con Flow o Mercado Pago y descarga inmediata.">
+<meta name="description" content="Planillas Excel y guías en PDF para proyectos de electrónica y conversión a eléctrico en Chile. Pago en línea y descarga inmediata.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/productos-digitales">
 <meta property="og:type" content="website">
@@ -105,7 +106,7 @@ page = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}{page_css}</style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=5">
+<link rel="stylesheet" href="/tienda/tienda.css?v=6">
 {tracking}</head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -114,7 +115,135 @@ page = f'''<!DOCTYPE html>
 
 {body}
 
-<script src="/tienda/tienda.js?v=5" defer></script>
+<script src="/tienda/tienda.js?v=6" defer></script>
 {footer}'''
 open('productos-digitales.html', 'w', encoding='utf-8').write(page)
 print('ok productos-digitales.html', len(page))
+
+
+# ---------------------------------------------------------------- una página por pack
+os.makedirs('producto-digital', exist_ok=True)
+STEPS = body[body.index('<section class="dp-steps"'):body.index('</section>', body.index('<section class="dp-steps"')) + len('</section>')]
+pd_css = page_css + """
+.pd{max-width:1120px;margin:0 auto;padding:22px 24px 70px}
+.pd-crumbs{font-size:.84rem;color:#8b8577;margin:0 0 18px}
+.pd-crumbs a{color:#57534a;text-decoration:none}
+.pd-crumbs a:hover{text-decoration:underline}
+.pd-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}
+.pd-media img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(30,25,15,.1);box-shadow:0 18px 40px rgba(30,25,15,.08)}
+.pd-buy h1{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.08;margin:12px 0 8px}
+.pd-sub{font-size:1.12rem;color:#1e1b15;margin:0 0 12px}
+.pd-buy>p{color:#57534a}
+.pd-buy .dp-price{margin:18px 0 12px}
+.pd-trust{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:6px;color:#57534a;font-size:.92rem}
+.pd-trust li:before{content:"\\2713";color:#3f7a4b;font-weight:700;margin-right:8px}
+.pd-sec{margin:48px 0 0;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:20px;padding:30px}
+.pd-sec h2,.pd-plain h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.8rem;margin:0 0 12px}
+.pd-sec>p{color:#57534a}
+.pd-list{margin:16px 0 0;padding-left:20px}
+.pd-list li{margin-bottom:10px;color:#57534a}
+.pd-list strong{color:#1e1b15}
+.pd-guide{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;align-items:center;text-decoration:none;color:inherit}
+.pd-guide img{width:100%;height:auto;border-radius:12px;display:block}
+.pd-guide b{display:block;font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:1.35rem;line-height:1.2;color:#1e1b15}
+.pd-guide span{display:inline-block;margin-top:8px;color:#2f6fb0;font-weight:600}
+.pd-guide:hover span{text-decoration:underline}
+.pd-plain{margin:48px 0 0}
+.pd-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pd-more a{display:block;background:#fff;border:1px solid rgba(30,25,15,.1);border-radius:16px;overflow:hidden;text-decoration:none;color:#1e1b15}
+.pd-more img{display:block;width:100%;height:auto}
+.pd-more span{display:block;padding:12px 14px;font-weight:600;font-size:.95rem;line-height:1.35}
+.pd-more a:hover span{color:#2f6fb0}
+main.pd .dp-steps{padding:48px 0 0}
+@media (max-width:860px){.pd-top{grid-template-columns:1fr;gap:22px}.pd-sec{padding:22px}.pd-guide{grid-template-columns:1fr}.pd-more{grid-template-columns:1fr}}
+"""
+SITE = 'https://www.ukrabot.cl'
+hdr = header
+for k, p in enumerate(products):
+    slug = p['slug']; url = SITE + p['url']
+    name, _, rest = p['name'].partition(':')
+    name, rest = name.strip(), rest.strip()
+    head = p['headline'].split(':', 1)
+    sub = head[1].strip() if len(head) > 1 else ''
+    sub = sub[:1].upper() + sub[1:]
+    intro = re.sub(r'^Todo lo de esta guía', f'Todo lo de la guía <a href="{esc(p["article"])}">«{esc(p["article_title"])}»</a>', p['intro'])
+    others = [products[(k + i) % len(products)] for i in (1, 2, 3)]
+    more = ''.join(f'<a href="{esc(o["url"])}"><img src="{esc(o["img"])}" alt="" width="600" height="400" loading="lazy"><span>{esc(o["short"])}</span></a>' for o in others)
+    art_slug = p['article'].rsplit('/', 1)[1]
+    thumb = f'/blog/thumbs/{art_slug}.webp' if os.path.exists(f'blog/thumbs/{art_slug}.webp') else p['img']
+    cover = p.get('cover', p['img'])
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Product", "name": name, "description": p['desc'], "image": [SITE + cover], "sku": slug,
+         "brand": {"@type": "Brand", "name": "ukrabot.cl"}, "category": "Producto digital descargable",
+         "offers": {"@type": "Offer", "price": str(p['price']), "priceCurrency": "CLP", "availability": "https://schema.org/InStock", "url": url,
+                    "seller": {"@type": "Organization", "name": "ukrabot.cl"}}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "Productos digitales", "item": SITE + "/productos-digitales"},
+            {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]}
+    items = ''.join(f'<li>{i}</li>' for i in p['items'])
+    pbody = f'''<main id="main" class="pd">
+<nav class="pd-crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/productos-digitales">Productos digitales</a> › <span>{esc(name)}</span></nav>
+<section class="pd-top">
+  <div class="pd-media"><img src="{esc(cover)}" alt="{esc(p['cover_alt'])}" width="1200" height="800"></div>
+  <div class="pd-buy">
+    <span class="dp-tag">Pack digital · descarga inmediata</span>
+    <h1>{esc(name)}</h1>
+    <p class="pd-sub">{sub}</p>
+    <p>{esc(p['desc'])}</p>
+    <div class="dp-price"><strong data-price-slug="{esc(slug)}">{fmt(p['price'])}</strong><span>Pago único · archivo .zip</span></div>
+    <div class="ukr-buy" data-ukr-buy="{esc(slug)}" aria-label="Comprar {esc(p['short'])}"></div>
+    <ul class="pd-trust"><li>Pago único, sin suscripción</li><li>Descarga apenas se confirma el pago</li><li>Vuelve a descargar cuando quieras desde el enlace de tu pedido</li></ul>
+  </div>
+</section>
+<section class="pd-sec" aria-labelledby="pd-inc">
+  <h2 id="pd-inc">Qué incluye</h2>
+  <p>{intro}</p>
+  <ul class="pd-list">{items}</ul>
+  <p class="dp-fine">{p['fine']}</p>
+</section>
+<section class="pd-sec" aria-labelledby="pd-g">
+  <h2 id="pd-g">Basado en una guía gratuita</h2>
+  <a class="pd-guide" href="{esc(p['article'])}"><img src="{esc(thumb)}" alt="" width="600" height="338" loading="lazy"><div><b>{esc(p['article_title'])}</b><span>Leer la guía en el blog →</span></div></a>
+</section>
+{STEPS}
+<section class="pd-plain" aria-labelledby="pd-o">
+  <h2 id="pd-o">Otros packs digitales</h2>
+  <div class="pd-more">{more}</div>
+</section>
+</main>'''
+    pg = f'''<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>{esc(name)}: {esc(rest)} | ukrabot.cl</title>
+<meta name="description" content="{esc(p['desc'])}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="product">
+<meta property="og:title" content="{esc(name)} | ukrabot.cl">
+<meta property="og:description" content="{esc(p['desc'])}">
+<meta property="og:image" content="{SITE}{esc(cover)}">
+<meta property="og:url" content="{url}">
+<meta property="og:locale" content="es_CL">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>{css}{pd_css}</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=6">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+{tracking}</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+{hdr}
+
+{pbody}
+
+<script src="/tienda/tienda.js?v=6" defer></script>
+{footer}'''
+    open(f'producto-digital/{slug}.html', 'w', encoding='utf-8').write(pg)
+print('ok', len(products), 'páginas en producto-digital/')

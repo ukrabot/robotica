@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Genera carrito.html y pedido.html con el esqueleto de about.html (sin AdSense, noindex).
+"""Genera carrito.html y pedido.html con el esqueleto de about.html (noindex).
 Uso: python3 tools/build_tienda_pages.py"""
 import os, re
 
@@ -8,7 +8,6 @@ os.chdir(ROOT)
 ab = open('about.html', encoding='utf-8').read()
 css = re.search(r'<style>(.*?)</style>', ab, re.S).group(1)
 tracking = ab[ab.index('</style>') + len('</style>'):ab.index('</head>')]
-tracking = re.sub(r'<script async src="https://pagead2\.googlesyndication\.com[^>]*></script>\s*', '', tracking)
 header = re.search(r'<header class="site-header">.*?</header>', ab, re.S).group(0).replace(' aria-current="page"', '')
 footer = ab[ab.index('<footer'):]
 
@@ -34,7 +33,7 @@ for fn, (title, desc, body) in PAGES.items():
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>{css}</style>
-<link rel="stylesheet" href="/tienda/tienda.css?v=5">
+<link rel="stylesheet" href="/tienda/tienda.css?v=6">
 {tracking}</head>
 <body>
 <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -43,7 +42,7 @@ for fn, (title, desc, body) in PAGES.items():
 
 {body}
 
-<script src="/tienda/tienda.js?v=5" defer></script>
+<script src="/tienda/tienda.js?v=6" defer></script>
 {footer}'''
     open(fn, 'w', encoding='utf-8').write(page)
     print('ok', fn, len(page))
