@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Programación por Bloques con mBlock y Scratch para Arduino">
 <meta property="og:description" content="Instalación, conexión de Arduino, modo en vivo vs. carga, primer programa con bloques, sensores, motores, código generado y transición a texto.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/programacion_bloques_hero.jpg">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/programacion-bloques-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/programacion-por-bloques-con-mblock-y-scratch-para-arduino">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
@@ -21,14 +21,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Programación por Bloques con mBlock y Scratch para Arduino">
 <meta name="twitter:description" content="Del primer bloque al primer sketch: mBlock y Scratch para programar Arduino sin escribir código, con el camino hacia el texto.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/programacion_bloques_hero.jpg">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/programacion-bloques-hero.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Programación por Bloques con mBlock y Scratch para Arduino",
-  "description":"Guía completa de programación por bloques para Arduino usando mBlock y Scratch: qué es y por qué conviene empezar con bloques, comparativa entre mBlock, Scratch, MakeCode y Snap4Arduino, instalación y conexión de la placa, diferencia entre el modo en vivo y la carga del programa, primer programa paso a paso, lectura de sensores y control de motores con bloques, cómo inspeccionar el código generado y el camino de transición hacia la programación textual en el Arduino IDE.",
+  "description":"Guía completa de programación por bloques para Arduino usando mBlock y Scratch: qué es y por qué conviene empezar con bloques, comparativa entre mBlock, Scratch, MakeCode, Snap4Arduino, Tinkercad Circuits y ArduinoBlocks, instalación y conexión de la placa, diferencia entre el modo en vivo y la carga del programa, primer programa paso a paso, lectura de sensores y control de motores con bloques, cómo inspeccionar el código generado y el camino de transición hacia la programación textual en el Arduino IDE.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -43,12 +43,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-08-13",
-  "dateModified":"2026-08-13",
+  "dateModified":"2026-12-04",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/programacion-por-bloques-con-mblock-y-scratch-para-arduino"},
-  "image":"https://www.ukrabot.cl/blog/programacion_bloques_hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/programacion-bloques-hero.jpg",
   "proficiencyLevel":"Principiante",
   "dependencies":"Placa Arduino Uno o compatible, cable USB de datos, computador con mBlock instalado, protoboard, LEDs, resistencias y sensores opcionales",
-  "wordCount":"2600",
+  "wordCount":2793,
   "inLanguage":"es-CL"
 }
 </script>
@@ -67,15 +67,50 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Qué es la programación por bloques y por qué se usa para enseñar Arduino?","acceptedAnswer":{"@type":"Answer","text":"La programación por bloques es una forma de programar en la que las instrucciones son piezas visuales que se arrastran y encajan entre sí, como un rompecabezas, en lugar de escribirse como texto. Se usa para enseñar Arduino porque elimina la barrera de la sintaxis: los errores de tipeo, los paréntesis mal cerrados y los puntos y coma olvidados desaparecen, y el estudiante se concentra en la lógica del programa (secuencias, bucles, condicionales) antes de enfrentarse al código escrito. Una vez que la lógica está clara, el paso al código textual es mucho más natural."}},
-    {"@type":"Question","name":"¿Cuál es la diferencia entre mBlock y Scratch?","acceptedAnswer":{"@type":"Answer","text":"Scratch es el entorno de programación por bloques desarrollado por el MIT, pensado originalmente para animaciones y juegos; puede conectarse a hardware mediante extensiones, pero no incluye de fábrica todo el soporte para Arduino. mBlock es un entorno derivado de Scratch desarrollado por Makeblock que mantiene la misma lógica visual pero está especializado en hardware: incluye bloques nativos para Arduino, sensores y motores, permite cargar el programa directamente a la placa y ofrece un modo en vivo para controlar el hardware en tiempo real, además de mostrar el código generado en Python o Arduino para facilitar la transición al texto."}},
-    {"@type":"Question","name":"¿Qué diferencia hay entre el modo en vivo y cargar el programa en Arduino?","acceptedAnswer":{"@type":"Answer","text":"En el modo en vivo (live mode), el programa se ejecuta en el computador y la placa Arduino actúa como una extensión que recibe las órdenes por USB: los cambios en los bloques se reflejan de inmediato sin recargar nada, lo que lo hace ideal para experimentar y depurar rápido. Al cargar (upload) el programa, este se compila y se graba en la memoria del Arduino, que lo ejecuta de forma autónoma aunque se desconecte del computador. El modo en vivo es excelente para aprender; la carga es lo que se usa para un proyecto final que debe funcionar solo."}},
-    {"@type":"Question","name":"¿Puedo ver el código real que generan mis bloques?","acceptedAnswer":{"@type":"Answer","text":"Sí, y es una de las funciones más valiosas de mBlock para el aprendizaje: el entorno puede mostrar el código equivalente generado a partir de los bloques, en Python o en el lenguaje de Arduino. Comparar un bloque como 'encender LED' con la línea digitalWrite que lo implementa permite a los estudiantes entender la relación entre la lógica visual y el código textual, y es el puente ideal para dar el salto al Arduino IDE. Este contraste deliberado entre bloques y texto es una estrategia docente muy efectiva para la transición."}},
-    {"@type":"Question","name":"¿Qué limitaciones tiene programar Arduino solo con bloques?","acceptedAnswer":{"@type":"Answer","text":"La programación por bloques es ideal para aprender lógica, pero tiene limitaciones frente al código textual: los programas complejos con muchas variables y funciones resultan más difíciles de organizar visualmente, algunas funciones avanzadas del microcontrolador no tienen bloque equivalente, y el control fino sobre la memoria o el temporizado preciso es menor. Por eso la recomendación es usar bloques como punto de partida y pasar al código textual cuando el estudiante domine secuencias, bucles y condicionales, un camino que herramientas como mBlock facilitan al mostrar el código generado."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Qué es la programación por bloques y por qué se usa para enseñar Arduino?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La programación por bloques es una forma de programar en la que las instrucciones son piezas visuales que se arrastran y encajan entre sí, como un rompecabezas, en lugar de escribirse como texto. Se usa para enseñar Arduino porque elimina la barrera de la sintaxis: los errores de tipeo, los paréntesis mal cerrados y los puntos y coma olvidados desaparecen, y el estudiante se concentra en la lógica del programa (secuencias, bucles, condicionales) antes de enfrentarse al código escrito. Una vez que la lógica está clara, el paso al código textual es mucho más natural."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuál es la diferencia entre mBlock y Scratch?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Scratch es el entorno de programación por bloques desarrollado por el MIT, pensado originalmente para animaciones y juegos; sus extensiones oficiales conectan placas como micro:bit y LEGO, pero no Arduino. mBlock es un entorno basado en Scratch 3, desarrollado por Makeblock, que mantiene la misma lógica visual pero está especializado en hardware: incluye bloques para Arduino Uno, Nano, Mega y otras placas, permite cargar el programa directamente a la placa y ofrece un modo en vivo para controlar el hardware en tiempo real. Con Arduino muestra el código generado en Arduino C, lo que facilita la transición al texto."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué diferencia hay entre el modo en vivo y cargar el programa en Arduino?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En el modo en vivo (live mode), el programa se ejecuta en el computador y la placa Arduino actúa como una extensión que recibe las órdenes por USB: los cambios en los bloques se reflejan de inmediato sin recargar nada, lo que lo hace ideal para experimentar y depurar rápido. Al cargar (upload) el programa, este se compila y se graba en la memoria del Arduino, que lo ejecuta de forma autónoma aunque se desconecte del computador. El modo en vivo es excelente para aprender, pero es más lento y algunos bloques solo funcionan en uno de los dos modos (en la Arduino Uno, el sensor ultrasónico solo al cargar); la carga es lo que se usa para un proyecto final que debe funcionar solo."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo ver el código real que generan mis bloques?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, y es una de las funciones más valiosas de mBlock para el aprendizaje: en el modo Cargar, el entorno muestra el código Arduino C generado a partir de los bloques (con otras placas de Makeblock, también Python). El código de mBlock tiene su propio estilo, por ejemplo el bucle «por siempre» como while(1) dentro de setup(), pero hace lo mismo que el programa escrito a mano. Comparar un bloque como «fijar salida del pin digital en alto» con la línea digitalWrite que lo implementa permite a los estudiantes entender la relación entre la lógica visual y el código textual, y es el puente ideal para dar el salto al Arduino IDE. Este contraste deliberado entre bloques y texto es una estrategia docente muy efectiva para la transición."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué limitaciones tiene programar Arduino solo con bloques?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La programación por bloques es ideal para aprender lógica, pero tiene limitaciones frente al código textual: los programas complejos con muchas variables y funciones resultan más difíciles de organizar visualmente, muchas bibliotecas de sensores y funciones avanzadas no tienen bloque equivalente, y el control fino sobre la memoria o la ejecución de varias tareas a la vez con millis() es menor. Por eso la recomendación es usar bloques como punto de partida y pasar al código textual cuando el estudiante domine secuencias, bucles y condicionales, un camino que herramientas como mBlock facilitan al mostrar el código generado."
+   }
+  }
+ ]
 }
 </script>
 
@@ -217,6 +252,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -239,9 +294,9 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="programacion_bloques_hero.jpg" alt="Pantalla de computador mostrando programación por bloques de colores estilo Scratch junto a una placa Arduino Uno conectada por USB" fetchpriority="high">
+  <img src="programacion-bloques-hero.jpg" alt="Ilustración: editor de bloques con el programa de parpadeo en el pin 8 y su código Arduino C, junto a una placa compatible con Arduino Uno conectada por USB y un LED encendido en la protoboard" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Robótica educativa y docencia · Actualizado el <time datetime="2026-08-13">13 de agosto de 2026</time></div>
+    <div class="eyebrow">Robótica educativa y docencia · Actualizado el <time datetime="2026-12-04">4 de diciembre de 2026</time></div>
     <h1>Programación por Bloques con mBlock y Scratch para Arduino</h1>
     <p>Del primer bloque al primer sketch: cómo instalar mBlock, conectar tu Arduino, entender el modo en vivo frente a la carga, programar sensores y motores sin escribir código, y usar el código generado como puente hacia la programación textual.</p>
     <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 12 min de lectura</p>
@@ -252,15 +307,15 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="programacion_bloques_mblock.jpg" alt="Notebook con el software mBlock mostrando bloques de programación apilados y un robot mBot conectado por USB" loading="lazy">
-  <div class="caption">mBlock hereda la lógica visual de Scratch y la orienta al hardware: cada bloque que arrastras se traduce en instrucciones reales para la placa.</div>
+  <img src="programacion-bloques-codigo.jpg" alt="Diagrama: cada bloque del parpadeo del LED en el pin 8 conectado con su línea equivalente en Arduino C" loading="lazy" width="1600" height="900">
+  <div class="caption">Cada bloque corresponde a una instrucción de Arduino C. mBlock escribe el código con su propio estilo (el «por siempre» como <code>while(1)</code> dentro de <code>setup()</code>), pero el resultado en la placa es el mismo.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
     <li><a href="#que-es">Qué es la programación por bloques y por qué empezar con ella</a></li>
-    <li><a href="#comparativa">mBlock, Scratch, MakeCode y Snap4Arduino</a></li>
+    <li><a href="#comparativa">mBlock, Scratch y las demás alternativas</a></li>
     <li><a href="#instalacion">Instalar mBlock y conectar tu Arduino</a></li>
     <li><a href="#vivo-vs-carga">Modo en vivo vs. cargar el programa</a></li>
     <li><a href="#primer-programa">Primer programa: LED parpadeante paso a paso</a></li>
@@ -272,6 +327,18 @@ details p{padding-top:10px;margin-bottom:0}
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
+
+<aside id="pack" class="pack-link" data-ukr-pack="pack-programacion-bloques" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-programacion-bloques" tabindex="-1" aria-hidden="true"><img src="/blog/pack-programacion-bloques.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-programacion-bloques">Pack Programación por Bloques: un taller de 8 sesiones con mBlock y Arduino, listo para el aula</a></h2>
+    <p>Un taller de 8 sesiones listo para el aula: del primer LED a un juego de reflejos con servo, con los bloques de cada paso, fichas para tus estudiantes, rúbrica con nota de 1,0 a 7,0 y el código Arduino C equivalente.</p>
+    <ul><li>Guía docente en PDF de 18 páginas: preparar los computadores, el kit y su cableado, las 8 sesiones con bloques, desafíos y cierre, del bloque al código, evaluación y problemas frecuentes</li><li>8 fichas imprimibles para el estudiante, una por sesión</li><li>Planificador en Excel con 9 hojas: plan del taller, materiales y presupuesto, resistencia del LED, calculadoras, mapa de pines, rúbrica con nota 1,0–7,0, avance por equipo y checklist</li><li>Código Arduino C de las 8 sesiones (.ino), diagrama del cableado y chuleta de bloques a código</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-programacion-bloques">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-programacion-bloques">Ver el pack completo</a>
+  </div>
+</aside>
 
 
 <section id="que-es">
@@ -287,29 +354,31 @@ details p{padding-top:10px;margin-bottom:0}
 </section>
 
 <section id="comparativa">
-<h2>mBlock, Scratch, MakeCode y Snap4Arduino</h2>
+<h2>mBlock, Scratch y las demás alternativas</h2>
 <div class="table-wrap">
 <table>
 <caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Comparativa de los entornos de bloques más usados para programar Arduino y hardware educativo.</caption>
 <thead><tr><th>Entorno</th><th>Soporte Arduino</th><th>Modo en vivo</th><th>Ver código generado</th><th>Ideal para</th></tr></thead>
 <tbody>
-<tr><td>mBlock (Makeblock)</td><td>Nativo y completo</td><td>Sí</td><td>Sí (Python / Arduino)</td><td>Arduino y robots mBot en el aula</td></tr>
-<tr><td>Scratch 3 + extensión</td><td>Mediante extensión de hardware</td><td>Sí</td><td>No</td><td>Introducción general y animaciones</td></tr>
-<tr><td>MakeCode (Microsoft)</td><td>No directo (micro:bit, otras placas)</td><td>Simulador en navegador</td><td>Sí (Python / JS)</td><td>micro:bit y placas soportadas</td></tr>
-<tr><td>Snap4Arduino</td><td>Sí</td><td>Sí</td><td>No</td><td>Alternativa web ligera</td></tr>
+<tr><td>mBlock 5 (Makeblock)</td><td>Sí: Uno, Nano, Mega 2560, Leonardo y otras</td><td>Sí (algunos bloques solo funcionan en un modo)</td><td>Sí, Arduino C (Python en otras placas de Makeblock)</td><td>Arduino y robots mBot en el aula</td></tr>
+<tr><td>Scratch 3 (MIT)</td><td>No de forma oficial (sus extensiones son para micro:bit, LEGO y otros)</td><td>Con las extensiones oficiales</td><td>No</td><td>Introducción general, animaciones y juegos</td></tr>
+<tr><td>MakeCode (Microsoft)</td><td>No (micro:bit, Circuit Playground y otras placas)</td><td>Simulador en el navegador</td><td>Sí (JavaScript y Python)</td><td>micro:bit</td></tr>
+<tr><td>Snap4Arduino</td><td>Sí, con el firmware StandardFirmata cargado</td><td>Sí (es su modo principal)</td><td>Parcial: traduce scripts simples a sketches</td><td>Control en vivo y proyectos con Snap!</td></tr>
+<tr><td>Tinkercad Circuits (Autodesk)</td><td>Arduino Uno simulado</td><td>Simulación en el navegador</td><td>Sí (vista «Bloques + texto»)</td><td>Probar circuitos sin hardware</td></tr>
+<tr><td>ArduinoBlocks</td><td>Sí (web, carga con ArduinoBlocks Connector)</td><td>No</td><td>Sí</td><td>Aulas que trabajan en el navegador</td></tr>
 </tbody>
 </table>
 </div>
-<p>Para un taller centrado en Arduino, <strong>mBlock es la opción más completa</strong>: soporte nativo de la placa, modo en vivo, carga a la placa y visualización del código generado en un solo entorno. Scratch original es mejor si el objetivo es introducir conceptos de programación en general antes de tocar hardware; MakeCode brilla con micro:bit.</p>
+<p>Para un taller centrado en Arduino, <strong>mBlock es la opción más completa</strong>: soporte de la placa, modo en vivo, carga a la placa y visualización del código generado en un solo entorno. El Scratch del MIT no programa Arduino por sí solo; es mejor para introducir conceptos de programación antes de tocar hardware. MakeCode brilla con micro:bit, y <strong>Tinkercad Circuits</strong> es un excelente complemento: permite armar el circuito y probar el programa en un simulador antes de conectar la placa real.</p>
 </section>
 
 <section id="instalacion">
 <h2>Instalar mBlock y conectar tu Arduino</h2>
 <ol>
-<li><strong>Descarga mBlock:</strong> desde el sitio oficial de Makeblock, en la versión para tu sistema operativo (Windows, macOS o Linux). La versión web también funciona para empezar sin instalar nada.</li>
-<li><strong>Instala el controlador:</strong> si tu placa es una Arduino compatible con chip CH340 (muy común), instala el driver correspondiente para que el computador la reconozca en el puerto.</li>
+<li><strong>Descarga mBlock 5:</strong> desde el sitio oficial de Makeblock (mblock.cc). Hay versión de escritorio para Windows y macOS, y una versión web que se abre en el navegador (sirve también en Chromebook). Para conectar la placa a la versión web hay que instalar el complemento <strong>mLink</strong>.</li>
+<li><strong>Instala el controlador:</strong> si tu placa es una compatible con chip USB CH340 (muy común en las placas económicas), instala su driver para que el computador la reconozca en un puerto serie. Las Arduino originales usan el driver que instala el propio software.</li>
 <li><strong>Conecta la placa:</strong> usa un <strong>cable USB de datos</strong> (no solo de carga) y conecta la placa al computador.</li>
-<li><strong>Agrega el dispositivo:</strong> en mBlock, selecciona el dispositivo Arduino Uno (o el modelo de tu placa) en la sección de dispositivos, y confirma que el entorno detecta el puerto serie.</li>
+<li><strong>Agrega el dispositivo:</strong> en la pestaña Dispositivos, pulsa «+», elige Arduino Uno (o el modelo de tu placa), luego <strong>Conectar</strong> y selecciona el puerto (COM en Windows, /dev/cu… en macOS).</li>
 </ol>
 <div class="warning"><strong>Cable equivocado, placa invisible:</strong> el síntoma más común al empezar es que la placa no aparece en el puerto. Casi siempre se debe a un cable USB que solo transmite energía y no datos. Si la placa enciende pero el entorno no la detecta, cambia el cable antes de tocar nada más.</div>
 </section>
@@ -318,9 +387,10 @@ details p{padding-top:10px;margin-bottom:0}
 <h2>Modo en vivo vs. cargar el programa</h2>
 <p>mBlock ofrece dos formas de ejecutar un programa, y entender la diferencia evita la confusión típica del primer día:</p>
 <ul>
-<li><strong>Modo en vivo (live):</strong> el programa se ejecuta en el computador y la placa actúa como una extensión que recibe las órdenes por USB. Los cambios se reflejan de inmediato, sin recargar. Ideal para experimentar y depurar.</li>
+<li><strong>Modo en vivo (live):</strong> el programa se ejecuta en el computador y la placa actúa como una extensión que recibe las órdenes por USB. Los cambios se reflejan de inmediato, sin recargar, y el programa puede interactuar con los personajes del escenario. Ideal para experimentar y depurar.</li>
 <li><strong>Carga (upload):</strong> el programa se compila y se graba en la memoria del Arduino, que lo ejecuta de forma autónoma aunque desconectes el cable. Es lo que se usa para el proyecto final.</li>
 </ul>
+<p>Dos detalles que confunden en clase: las órdenes en vivo viajan una a una por el cable, así que este modo es <strong>lento para reacciones rápidas</strong> (un siguelíneas, por ejemplo), y <strong>no todos los bloques funcionan en ambos modos</strong>. En la Arduino Uno, según la ayuda de bloques de Makeblock, el bloque del sensor ultrasónico y el de interrupciones son solo para el modo Cargar, y el de tocar una nota es solo para el modo en vivo. Si un bloque aparece deshabilitado, cambia de modo.</p>
 <p>La regla práctica en el aula: <strong>experimenta en vivo, entrega cargado</strong>. Durante la exploración el modo en vivo permite probar rápido; al cerrar el proyecto, cada equipo carga su programa para que el robot funcione de forma independiente.</p>
 </section>
 
@@ -328,12 +398,12 @@ details p{padding-top:10px;margin-bottom:0}
 <h2>Primer programa: LED parpadeante paso a paso</h2>
 <p>El equivalente en bloques del clásico Blink es el punto de partida ideal. Conecta un LED al pin 8 con su resistencia de 220 Ω en serie (si necesitas repasar el porqué, revisa la <a href="/blog/semaforo-con-leds-y-arduino-para-principiantes">guía del semáforo con LEDs</a>). Luego arma este programa en mBlock:</p>
 <ol>
-<li>Arrastra un bloque de evento <strong>al presionar bandera</strong> (o el equivalente de inicio del dispositivo).</li>
+<li>Arrastra el bloque de evento <strong>cuando Arduino Uno se inicia</strong> (en inglés, <em>when Arduino Uno starts up</em>). Es el que funciona al cargar el programa; la <strong>bandera verde</strong> solo inicia el programa en el modo en vivo.</li>
 <li>Agrega un bloque <strong>por siempre</strong> (bucle infinito) dentro del evento.</li>
-<li>Dentro del bucle, coloca: <strong>fijar pin digital 8 en ALTO</strong>, luego <strong>esperar 1 segundo</strong>, luego <strong>fijar pin digital 8 en BAJO</strong> y otro <strong>esperar 1 segundo</strong>.</li>
-<li>Ejecuta en modo en vivo para verificar, y luego carga el programa a la placa.</li>
+<li>Dentro del bucle, coloca: <strong>fijar salida del pin digital 8 en alto</strong>, luego <strong>esperar 1 segundo</strong>, luego <strong>fijar salida del pin digital 8 en bajo</strong> y otro <strong>esperar 1 segundo</strong>.</li>
+<li>Pasa al modo <strong>Cargar</strong> y pulsa <strong>Subir</strong>. Para probar en vivo, usa la bandera verde como inicio en lugar del bloque de la placa.</li>
 </ol>
-<p>El mismo programa, visto como código Arduino, se ve así — y es exactamente el código que mBlock genera por ti:</p>
+<p>El mismo programa, escrito como se haría en el Arduino IDE, se ve así:</p>
 <pre><code>void setup() {
   pinMode(8, OUTPUT);      // configura el pin 8 como salida
 }
@@ -344,6 +414,7 @@ void loop() {
   digitalWrite(8, LOW);    // apaga el LED
   delay(1000);             // espera 1 segundo
 }</code></pre>
+<p>mBlock genera un código equivalente, aunque no idéntico: pone el bucle «por siempre» como <code>while(1)</code> dentro de <code>setup()</code> y usa una función propia, <code>_delay()</code>, que recibe segundos. El resultado en la placa es el mismo. Si no tienes LED a mano, cambia el 8 por el 13: la mayoría de las placas Uno traen un LED conectado a ese pin.</p>
 <p>Desafíos progresivos: cambiar los tiempos de espera, agregar un segundo LED, y luego incorporar un condicional <strong>si/entonces</strong> para encender el LED solo cuando se presione un botón.</p>
 </section>
 
@@ -351,38 +422,54 @@ void loop() {
 <section id="sensores">
 <h2>Leer sensores con bloques</h2>
 <p>Una vez dominado el LED, la lectura de sensores sigue el mismo patrón: conectar el sensor, arrastrar el bloque de lectura correspondiente y usar el valor dentro de un condicional. El sensor ultrasónico HC-SR04 es un excelente segundo paso porque su lógica es intuitiva: "si la distancia es menor que 20 cm, enciende el LED".</p>
-<pre><code>// Equivalente en codigo del bloque "si distancia &lt; 20, encender LED":
+<pre><code>// Equivalente en Arduino C de: "si distancia &lt; 20 cm, encender LED"
+const int TRIG = 9, ECHO = 10, LED = 8;
+
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  pinMode(LED, OUTPUT);
+}
 
 void loop() {
-  long distancia = leerDistanciaUltrasonico(TRIG, ECHO); // bloque de lectura
+  // bloque "leer sensor ultrasónico": pulso de 10 µs y medir el eco
+  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH); delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long us = pulseIn(ECHO, HIGH, 30000);   // 0 si no hay eco
+  float distancia = us / 58.0;            // microsegundos a cm
 
-  if (distancia < 20) {      // bloque "si ... entonces"
-    digitalWrite(8, HIGH);   // bloque "fijar pin en ALTO"
+  if (us &gt; 0 &amp;&amp; distancia &lt; 20) {     // bloque "si ... entonces ... si no"
+    digitalWrite(LED, HIGH);
   } else {
-    digitalWrite(8, LOW);
+    digitalWrite(LED, LOW);
   }
+  delay(60);                              // pausa entre mediciones
 }</code></pre>
+<p>En mBlock, el bloque del sensor ultrasónico de la Arduino Uno funciona en el <strong>modo Cargar</strong>; en el modo en vivo aparece deshabilitado. El HC-SR04 se alimenta con 5 V.</p>
 <p>Este mismo patrón —leer, comparar, actuar— se repite con sensores de línea, de luz, de temperatura o botones, y es la base de proyectos como el <a href="/blog/radar-con-sensor-ultrasonico-y-processing">radar con sensor ultrasónico</a> que ya tenemos publicado en este sitio.</p>
 </section>
 
 <section id="motores">
 <h2>Controlar motores y servos</h2>
-<p>Para dar movimiento al proyecto, mBlock incluye bloques específicos para servomotores y motores DC. Con un <strong>servo SG90</strong> (conectado a un pin PWM) el bloque "fijar ángulo del servo en 90" basta para posicionarlo; con motores DC se usan bloques de velocidad y dirección que, internamente, manejan el driver correspondiente.</p>
+<p>Para dar movimiento al proyecto, la Arduino Uno en mBlock trae un bloque de servo y bloques de pines digitales y PWM. Con un <strong>servo SG90</strong> el bloque «fijar ángulo del servo» (0–180°) basta para posicionarlo. Los <strong>motores DC</strong> nunca se conectan directo a un pin: necesitan un driver (L298N, TB6612FNG o similar); la dirección se fija con dos pines digitales y la velocidad con un pin PWM.</p>
 <ul>
 <li><strong>Servo:</strong> bloque de ángulo (0–180°) para brazos, pinzas o mecanismos de barrido.</li>
-<li><strong>Motores DC:</strong> bloques de encendido, velocidad y dirección, ideales para robots móviles tipo mBot.</li>
+<li><strong>Motores DC:</strong> con driver, bloques de pin digital (dirección) y de PWM de 0 a 255 (velocidad). En el mBot hay bloques directos de «avanzar» y «girar».</li>
 <li><strong>Combinación sensores + motores:</strong> "si el sensor de línea detecta negro, girar a la derecha" es el bloque de un siguelíneas completo.</li>
 </ul>
-<p>Para un robot mBot, todos los motores y sensores ya vienen integrados y mBlock los reconoce automáticamente al seleccionar el dispositivo; en una placa suelta, hay que cablear cada componente y usar los bloques genéricos de pin.</p>
+<p>Para un robot mBot, motores y sensores vienen integrados y mBlock ofrece sus bloques al elegir ese dispositivo; en una placa suelta hay que cablear cada componente y usar los bloques genéricos de pin. Para un siguelíneas, usa el modo Cargar: en vivo la respuesta es demasiado lenta.</p>
 </section>
+
+<div class="note pack-callout"><strong>¿Vas a enseñar esto en clases?</strong> El <a href="/producto-digital/pack-programacion-bloques">Pack Programación por Bloques</a> (<span data-price-slug="pack-programacion-bloques">$7.990</span>, descarga inmediata en .zip) trae un taller de 8 sesiones con mBlock y Arduino: guía docente de 18 páginas, fichas para tus estudiantes, rúbrica con nota de 1,0 a 7,0 y el código Arduino C de cada sesión.</div>
 
 <section id="codigo-generado">
 <h2>Ver el código generado: el puente al texto</h2>
-<p>La función más valiosa de mBlock para la docencia es la posibilidad de <strong>ver el código que generan los bloques</strong>, en Python o en lenguaje Arduino. Esta vista convierte cada bloque en una lección de programación textual sin esfuerzo adicional:</p>
+<p>La función más valiosa de mBlock para la docencia es la posibilidad de <strong>ver el código que generan los bloques</strong>. Con una placa Arduino, en el modo Cargar, el código es <strong>Arduino C</strong>; Python aparece con otras placas de Makeblock (como CyberPi) y en el editor de Python para los personajes. Esta vista convierte cada bloque en una lección de programación textual sin esfuerzo adicional:</p>
 <ol>
 <li>Arma el programa con bloques como de costumbre.</li>
-<li>Abre la vista de código del entorno.</li>
-<li>Compara bloque por bloque: el bloque "esperar 1 segundo" corresponde a <code>delay(1000)</code>, el bloque "fijar pin en ALTO" a <code>digitalWrite(8, HIGH)</code>, y el bloque "por siempre" a <code>loop()</code>.</li>
+<li>En el modo Cargar, abre el panel de código (el ícono <strong>&lt;/&gt;</strong> al costado del área de bloques).</li>
+<li>Compara bloque por bloque: «esperar 1 segundo» corresponde a <code>delay(1000)</code>, «fijar salida del pin digital 8 en alto» a <code>digitalWrite(8, HIGH)</code> y «por siempre» a un bucle sin fin: en el Arduino IDE es <code>loop()</code>; mBlock lo escribe como <code>while(1)</code>.</li>
 </ol>
 <p>Este contraste deliberado entre bloques y texto es una estrategia docente muy efectiva: los estudiantes descubren que ya saben programar "en serio" y que el código textual es simplemente otra forma de expresar la misma lógica que ya dominan. Es el momento ideal para presentarles el <a href="/blog/primeros-pasos-con-arduino-uno-de-cero-a-tu-primer-sketch">Arduino IDE y los primeros pasos con código real</a>.</p>
 </section>
@@ -412,7 +499,7 @@ void loop() {
 <li>Domina secuencias, bucles, condicionales y variables sin ayuda.</li>
 <li>Pregunta "qué pasa por debajo" o quiere reutilizar código encontrado en internet (que casi siempre está en texto).</li>
 <li>Sus programas crecen tanto que el lienzo de bloques se vuelve difícil de organizar.</li>
-<li>Necesita funciones avanzadas sin bloque equivalente (interrupciones, control fino de temporización con <code>millis()</code>).</li>
+<li>Necesita algo que los bloques no resuelven bien: bibliotecas de sensores sin extensión, varias tareas a la vez con <code>millis()</code>, arreglos o funciones con parámetros.</li>
 </ul>
 <p>La transición ideal es la que ya describimos: usar la vista de código de mBlock para tender el puente, y luego pasar al <a href="/blog/primeros-pasos-con-arduino-uno-de-cero-a-tu-primer-sketch">Arduino IDE</a> con la confianza de que la lógica ya está aprendida. Los conceptos de esta <a href="/blog/semaforo-con-leds-y-arduino-para-principiantes">guía del semáforo</a> (máquina de estados, <code>millis()</code> no bloqueante) son el siguiente escalón natural.</p>
 </section>
@@ -427,10 +514,10 @@ void loop() {
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Qué es la programación por bloques y por qué se usa para enseñar Arduino?</summary><p>La programación por bloques es una forma de programar en la que las instrucciones son piezas visuales que se arrastran y encajan entre sí, como un rompecabezas, en lugar de escribirse como texto. Se usa para enseñar Arduino porque elimina la barrera de la sintaxis: los errores de tipeo, los paréntesis mal cerrados y los puntos y coma olvidados desaparecen, y el estudiante se concentra en la lógica del programa (secuencias, bucles, condicionales) antes de enfrentarse al código escrito. Una vez que la lógica está clara, el paso al código textual es mucho más natural.</p></details>
-<details><summary>¿Cuál es la diferencia entre mBlock y Scratch?</summary><p>Scratch es el entorno de programación por bloques desarrollado por el MIT, pensado originalmente para animaciones y juegos; puede conectarse a hardware mediante extensiones, pero no incluye de fábrica todo el soporte para Arduino. mBlock es un entorno derivado de Scratch desarrollado por Makeblock que mantiene la misma lógica visual pero está especializado en hardware: incluye bloques nativos para Arduino, sensores y motores, permite cargar el programa directamente a la placa y ofrece un modo en vivo para controlar el hardware en tiempo real, además de mostrar el código generado en Python o Arduino para facilitar la transición al texto.</p></details>
-<details><summary>¿Qué diferencia hay entre el modo en vivo y cargar el programa en Arduino?</summary><p>En el modo en vivo (live mode), el programa se ejecuta en el computador y la placa Arduino actúa como una extensión que recibe las órdenes por USB: los cambios en los bloques se reflejan de inmediato sin recargar nada, lo que lo hace ideal para experimentar y depurar rápido. Al cargar (upload) el programa, este se compila y se graba en la memoria del Arduino, que lo ejecuta de forma autónoma aunque se desconecte del computador. El modo en vivo es excelente para aprender; la carga es lo que se usa para un proyecto final que debe funcionar solo.</p></details>
-<details><summary>¿Puedo ver el código real que generan mis bloques?</summary><p>Sí, y es una de las funciones más valiosas de mBlock para el aprendizaje: el entorno puede mostrar el código equivalente generado a partir de los bloques, en Python o en el lenguaje de Arduino. Comparar un bloque como "encender LED" con la línea digitalWrite que lo implementa permite a los estudiantes entender la relación entre la lógica visual y el código textual, y es el puente ideal para dar el salto al Arduino IDE. Este contraste deliberado entre bloques y texto es una estrategia docente muy efectiva para la transición.</p></details>
-<details><summary>¿Qué limitaciones tiene programar Arduino solo con bloques?</summary><p>La programación por bloques es ideal para aprender lógica, pero tiene limitaciones frente al código textual: los programas complejos con muchas variables y funciones resultan más difíciles de organizar visualmente, algunas funciones avanzadas del microcontrolador no tienen bloque equivalente, y el control fino sobre la memoria o el temporizado preciso es menor. Por eso la recomendación es usar bloques como punto de partida y pasar al código textual cuando el estudiante domine secuencias, bucles y condicionales, un camino que herramientas como mBlock facilitan al mostrar el código generado.</p></details>
+<details><summary>¿Cuál es la diferencia entre mBlock y Scratch?</summary><p>Scratch es el entorno de programación por bloques desarrollado por el MIT, pensado originalmente para animaciones y juegos; sus extensiones oficiales conectan placas como micro:bit y LEGO, pero no Arduino. mBlock es un entorno basado en Scratch 3, desarrollado por Makeblock, que mantiene la misma lógica visual pero está especializado en hardware: incluye bloques para Arduino Uno, Nano, Mega y otras placas, permite cargar el programa directamente a la placa y ofrece un modo en vivo para controlar el hardware en tiempo real. Con Arduino muestra el código generado en Arduino C, lo que facilita la transición al texto.</p></details>
+<details><summary>¿Qué diferencia hay entre el modo en vivo y cargar el programa en Arduino?</summary><p>En el modo en vivo (live mode), el programa se ejecuta en el computador y la placa Arduino actúa como una extensión que recibe las órdenes por USB: los cambios en los bloques se reflejan de inmediato sin recargar nada, lo que lo hace ideal para experimentar y depurar rápido. Al cargar (upload) el programa, este se compila y se graba en la memoria del Arduino, que lo ejecuta de forma autónoma aunque se desconecte del computador. El modo en vivo es excelente para aprender, pero es más lento y algunos bloques solo funcionan en uno de los dos modos (en la Arduino Uno, el sensor ultrasónico solo al cargar); la carga es lo que se usa para un proyecto final que debe funcionar solo.</p></details>
+<details><summary>¿Puedo ver el código real que generan mis bloques?</summary><p>Sí, y es una de las funciones más valiosas de mBlock para el aprendizaje: en el modo Cargar, el entorno muestra el código Arduino C generado a partir de los bloques (con otras placas de Makeblock, también Python). El código de mBlock tiene su propio estilo, por ejemplo el bucle «por siempre» como while(1) dentro de setup(), pero hace lo mismo que el programa escrito a mano. Comparar un bloque como «fijar salida del pin digital en alto» con la línea digitalWrite que lo implementa permite a los estudiantes entender la relación entre la lógica visual y el código textual, y es el puente ideal para dar el salto al Arduino IDE. Este contraste deliberado entre bloques y texto es una estrategia docente muy efectiva para la transición.</p></details>
+<details><summary>¿Qué limitaciones tiene programar Arduino solo con bloques?</summary><p>La programación por bloques es ideal para aprender lógica, pero tiene limitaciones frente al código textual: los programas complejos con muchas variables y funciones resultan más difíciles de organizar visualmente, muchas bibliotecas de sensores y funciones avanzadas no tienen bloque equivalente, y el control fino sobre la memoria o la ejecución de varias tareas a la vez con millis() es menor. Por eso la recomendación es usar bloques como punto de partida y pasar al código textual cuando el estudiante domine secuencias, bucles y condicionales, un camino que herramientas como mBlock facilitan al mostrar el código generado.</p></details>
 </div>
 </section>
 
@@ -452,12 +539,18 @@ void loop() {
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
 <p style="font-size:.9rem;color:#57534a;">Documentación oficial de los entornos mencionados; los pasos exactos pueden variar según la versión del software.</p>
 <ul>
-<li><a href="https://www.mblock.cc/" target="_blank" rel="noopener noreferrer">mBlock — Documentación oficial de Makeblock</a></li>
-<li><a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch — Entorno oficial del MIT</a></li>
+<li><a href="https://www.mblock.cc/" target="_blank" rel="noopener noreferrer">mBlock — sitio oficial de Makeblock</a></li>
+<li><a href="https://support.makeblock.com/hc/en-us/articles/14778939402135" target="_blank" rel="noopener noreferrer">Makeblock — historial de versiones de mBlock 5 (placas Arduino compatibles)</a></li>
+<li><a href="https://geekdaxue.co/read/makeblock-help-center-en@block-help/arduino_uno" target="_blank" rel="noopener noreferrer">Ayuda de bloques de mBlock 5 para Arduino Uno (bloques de cada modo)</a></li>
+<li><a href="https://forum.makeblock.com/t/arduino-forever-code-generated-in-setup-no-code-in-loop/15196" target="_blank" rel="noopener noreferrer">Foro de Makeblock — por qué el código generado usa while(1) en setup()</a></li>
+<li><a href="https://scratch.mit.edu/" target="_blank" rel="noopener noreferrer">Scratch — entorno oficial del MIT</a></li>
 <li><a href="https://makecode.microbit.org/" target="_blank" rel="noopener noreferrer">MakeCode — Microsoft, para micro:bit</a></li>
-<li><a href="https://www.arduino.cc/reference/en/" target="_blank" rel="noopener noreferrer">Arduino Reference — Referencia de funciones del lenguaje</a></li>
+<li><a href="https://www.s4a.cat/snap" target="_blank" rel="noopener noreferrer">Snap4Arduino — Citilab (StandardFirmata y traducción a sketches)</a></li>
+<li><a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener noreferrer">Tinkercad Circuits — Autodesk</a></li>
+<li><a href="https://www.arduinoblocks.com/" target="_blank" rel="noopener noreferrer">ArduinoBlocks</a></li>
+<li><a href="https://www.arduino.cc/reference/en/" target="_blank" rel="noopener noreferrer">Arduino Reference — referencia de funciones del lenguaje</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 13 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 4 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -521,5 +614,6 @@ void loop() {
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
