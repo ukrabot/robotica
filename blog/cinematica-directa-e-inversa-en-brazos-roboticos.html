@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cinemática Directa e Inversa en Brazos Robóticos">
 <meta property="og:description" content="Denavit-Hartenberg, matrices homogéneas, soluciones múltiples y singularidades: la cinemática explicada con código funcional.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/cinematica_brazo_hero.jpg">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/cinematica-brazo-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/cinematica-directa-e-inversa-en-brazos-roboticos">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cinemática Directa e Inversa en Brazos Robóticos">
 <meta name="twitter:description" content="Cinemática directa e inversa de brazos robóticos: teoría, parámetros DH, singularidades y ejemplos en Python.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/cinematica_brazo_hero.jpg">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/cinematica-brazo-hero.jpg">
 
 <script type="application/ld+json">
 {
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-04",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/cinematica-directa-e-inversa-en-brazos-roboticos"
   },
-  "image": "https://www.ukrabot.cl/blog/cinematica_brazo_hero.jpg",
+  "image": "https://www.ukrabot.cl/blog/cinematica-brazo-hero.jpg",
   "proficiencyLevel": "Avanzado",
   "dependencies": "Conocimientos de trigonometría y álgebra matricial, Python con NumPy para los ejemplos, brazo robótico articulado real o simulado",
-  "wordCount": "3400",
+  "wordCount": 2641,
   "inLanguage": "es-CL"
 }
 </script>
@@ -91,58 +91,58 @@
 
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Por qué la cinemática inversa puede tener varias soluciones?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Porque distintas configuraciones articulares alcanzan la misma pose del extremo. En un brazo planar de dos eslabones existen dos soluciones, llamadas codo arriba y codo abajo, que sitúan el extremo exactamente en el mismo punto. En un brazo antropomórfico de seis ejes con muñeca esférica hay hasta ocho: dos configuraciones de hombro, dos de codo y dos de muñeca. El controlador debe elegir una, normalmente la más cercana a la posición actual para minimizar el movimiento, descartando las que producen colisión o exceden los límites articulares."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué es una singularidad y por qué es peligrosa?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Una singularidad es una configuración en la que el brazo pierde grados de libertad instantáneos: hay direcciones en las que el extremo no puede moverse aunque las articulaciones giren. Matemáticamente ocurre cuando el determinante del jacobiano se anula. El peligro está en su vecindad: para lograr una velocidad pequeña del extremo se requieren velocidades articulares enormes, y un controlador que no lo detecte ordenará movimientos violentos. Por eso se vigila el índice de manipulabilidad o el número de condición del jacobiano y se replanifica la trayectoria antes de entrar en esa zona."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Debo usar Denavit-Hartenberg clásica o modificada?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Ambas son correctas y describen la misma geometría; lo importante es no mezclarlas. La convención clásica es la más extendida en la literatura académica clásica y en los cursos introductorios. La modificada, propuesta por Craig, coloca el sistema de referencia en el extremo proximal del eslabón y resulta más intuitiva para cadenas ramificadas, además de ser la que usan varias bibliotecas modernas. Cuando tomes parámetros de una fuente externa, verifica siempre qué convención emplea: usar la matriz equivocada con parámetros de la otra produce resultados erróneos difíciles de diagnosticar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuándo conviene la solución numérica frente a la analítica?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "La solución analítica es preferible siempre que exista: es más rápida, exacta y entrega todas las configuraciones posibles. Los métodos numéricos son necesarios cuando la geometría no admite forma cerrada, como en brazos sin muñeca esférica, manipuladores redundantes de siete o más grados de libertad, o cuando se quieren incorporar restricciones adicionales como evitación de obstáculos u optimización de postura. También son útiles como recurso general cuando se trabaja con muchos robots distintos y no se quiere derivar una solución específica para cada uno."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué precisión real puedo esperar en un brazo impreso en 3D?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Con eslabones impresos en 3D, servos estándar y sin calibración, la repetibilidad típica se sitúa entre 1 y 5 milímetros, y la precisión absoluta puede ser considerablemente peor. Los factores dominantes son la holgura de los engranajes del servo, la flexión de las piezas plásticas bajo carga y las tolerancias de montaje. Mejorar esto exige reductores con menos holgura, eslabones más rígidos, encoders en la articulación en lugar de en el motor, y una calibración cinemática que ajuste los parámetros del modelo a la geometría real medida del brazo construido."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Sirve la misma cinemática para un robot delta o SCARA?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los principios son los mismos pero las ecuaciones son completamente distintas. Un SCARA es esencialmente un brazo planar de dos eslabones más un eje vertical y una rotación, y su cinemática inversa es sencilla y cerrada. Un robot delta es una cadena cinemática paralela, no serie, y en él la relación se invierte respecto de lo habitual: su cinemática inversa es directa de calcular mientras que la directa requiere resolver la intersección de tres esferas. La convención Denavit-Hartenberg está pensada para cadenas serie y no se aplica a mecanismos paralelos."
-      }
-    }
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Por qué la cinemática inversa puede tener varias soluciones?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Porque distintas configuraciones articulares alcanzan la misma pose del extremo. En un brazo planar de dos eslabones existen dos soluciones, llamadas codo arriba y codo abajo, que sitúan el extremo exactamente en el mismo punto. En un brazo antropomórfico de seis ejes con muñeca esférica hay hasta ocho: dos configuraciones de hombro, dos de codo y dos de muñeca. El controlador debe elegir una, normalmente la más cercana a la posición actual para minimizar el movimiento, descartando las que producen colisión o exceden los límites articulares."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué es una singularidad y por qué es peligrosa?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Una singularidad es una configuración en la que el brazo pierde grados de libertad instantáneos: hay direcciones en las que el extremo no puede moverse aunque las articulaciones giren. Matemáticamente ocurre cuando el determinante del jacobiano se anula. El peligro está en su vecindad: para lograr una velocidad pequeña del extremo se requieren velocidades articulares enormes, y un controlador que no lo detecte ordenará movimientos violentos. Por eso se vigila el índice de manipulabilidad o el número de condición del jacobiano y se replanifica la trayectoria antes de entrar en esa zona."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Debo usar Denavit-Hartenberg clásica o modificada?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Ambas son correctas y describen la misma geometría; lo importante es no mezclarlas. La convención clásica es la más extendida en la literatura académica clásica y en los cursos introductorios. La modificada, propuesta por Craig, coloca el sistema de referencia en el extremo proximal del eslabón y resulta más intuitiva para cadenas ramificadas, además de ser la que usan varias bibliotecas modernas. Cuando tomes parámetros de una fuente externa, verifica siempre qué convención emplea: usar la matriz equivocada con parámetros de la otra produce resultados erróneos difíciles de diagnosticar."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuándo conviene la solución numérica frente a la analítica?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La solución analítica es preferible siempre que exista: es más rápida, exacta y entrega todas las configuraciones posibles. Los métodos numéricos son necesarios cuando la geometría no admite forma cerrada, como en brazos sin muñeca esférica, manipuladores redundantes de siete o más grados de libertad, o cuando se quieren incorporar restricciones adicionales como evitación de obstáculos u optimización de postura. También son útiles como recurso general cuando se trabaja con muchos robots distintos y no se quiere derivar una solución específica para cada uno."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué precisión real puedo esperar en un brazo impreso en 3D?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Con eslabones impresos en 3D, servos estándar y sin calibración, la repetibilidad típica se sitúa entre 1 y 5 milímetros, y la precisión absoluta puede ser considerablemente peor. Los factores dominantes son la holgura de los engranajes del servo, la flexión de las piezas plásticas bajo carga y las tolerancias de montaje. Mejorar esto exige reductores con menos holgura, eslabones más rígidos, encoders en la articulación en lugar de en el motor, y una calibración cinemática que ajuste los parámetros del modelo a la geometría real medida del brazo construido."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Sirve la misma cinemática para un robot delta o SCARA?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Los principios son los mismos pero las ecuaciones son completamente distintas. Un SCARA es esencialmente un brazo planar de dos eslabones más un eje vertical y una rotación, y su cinemática inversa es sencilla y cerrada. Un robot delta es una cadena cinemática paralela, no serie, y en él la relación se invierte respecto de lo habitual: su cinemática inversa es directa de calcular mientras que la directa requiere resolver la intersección de tres esferas. La convención Denavit-Hartenberg está pensada para cadenas serie y no se aplica a mecanismos paralelos."
+   }
+  }
+ ]
 }
 </script>
 
@@ -285,6 +285,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -307,12 +327,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="cinematica_brazo_hero.jpg" alt="Brazo robótico articulado de seis ejes en un laboratorio, con líneas de trayectoria superpuestas que ilustran el cálculo de posición" fetchpriority="high">
+  <img src="cinematica-brazo-hero.jpg" alt="Ilustración de un brazo robótico de seis ejes con los sistemas de coordenadas de cada articulación, la trayectoria del extremo y la tabla de parámetros Denavit-Hartenberg" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Brazos robóticos · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Brazos robóticos · Actualizado el <time datetime="2026-12-04">4 de diciembre de 2026</time></div>
     <h1>Cinemática Directa e Inversa en Brazos Robóticos</h1>
     <p>La directa siempre tiene solución. La inversa puede tener ocho, una o ninguna. Entender por qué es lo que separa mover un brazo de controlarlo.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 20 min de lectura</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 11 min de lectura</p>
   </div>
 </header>
 
@@ -320,8 +340,8 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="cinematica_brazo_esquema.svg" alt="Diagrama de un brazo planar de dos eslabones mostrando los ángulos articulares, las longitudes, la posición del extremo y las dos soluciones de codo arriba y codo abajo" loading="lazy">
-  <div class="caption">Codo arriba y codo abajo: dos configuraciones articulares distintas que alcanzan exactamente el mismo punto.</div>
+  <img src="cinematica-brazo-codo-arriba-abajo.jpg" alt="Diagrama a escala de un brazo planar de dos eslabones de 200 y 150 mm alcanzando el punto (250, 100) con las dos soluciones: codo arriba con q2 = −80,4° y codo abajo con q2 = +80,4°" loading="lazy" width="1600" height="900">
+  <div class="caption">Codo arriba y codo abajo, dibujados a escala con los números del código de esta guía: dos configuraciones articulares distintas que alcanzan exactamente el mismo punto.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -340,6 +360,18 @@ details p{padding-top:10px;margin-bottom:0}
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
+
+<aside id="pack" class="pack-link" data-ukr-pack="pack-cinematica-brazos" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-cinematica-brazos" tabindex="-1" aria-hidden="true"><img src="/blog/pack-cinematica-brazos.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-cinematica-brazos">Pack Cinemática de Brazos Robóticos: la teoría de la guía, convertida en herramientas que calculan y comprueban</a></h2>
+    <p>Resuelve y comprueba la cinemática directa e inversa de tu brazo: de 2 y 3 eslabones a las 8 soluciones de uno de 6 ejes, con jacobiano, singularidades, trayectorias suaves y un brazo de 3 servos listo para Arduino.</p>
+    <ul><li>Calculadora en Excel con 10 hojas: inversa de 2 y 3 eslabones con gráfico, directa Denavit-Hartenberg de 6 ejes, las 8 soluciones de la inversa con límites articulares, singularidades, espacio de trabajo, trayectoria quíntica, servos y pasos, error en el extremo y checklist</li><li>Código Python con pruebas automáticas: directa, inversa analítica de 2, 3 y 6 ejes, jacobiano geométrico, inversa numérica amortiguada, manipulabilidad, trayectorias y gráficos</li><li>Programa Arduino para un brazo de 3 servos que recibe coordenadas x, y, z por el monitor serie</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-cinematica-brazos">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-cinematica-brazos">Ver el pack completo</a>
+  </div>
+</aside>
 
 
 <section id="conceptos">
@@ -417,6 +449,7 @@ Traslación de distancia d a lo largo de Z:
        └  0         0            0           1    ┘</code></pre>
 <div class="note"><strong>Cuidado con las dos convenciones.</strong> Existen la DH clásica (Denavit-Hartenberg estándar) y la DH modificada (de Craig), que colocan los sistemas de referencia de forma distinta y producen matrices diferentes. Ambas son correctas, pero <strong>no se pueden mezclar</strong>. Cuando tomes parámetros de una hoja de datos o de un artículo, verifica siempre cuál se está usando: es una fuente clásica de errores que llevan horas de depuración.</div>
 <h3>Ejemplo: tabla DH de un brazo antropomórfico de 6 ejes</h3>
+<p>Son los parámetros de un robot real, el <strong>ABB IRB 120</strong> (alcance de 580 mm), tal como los publica la biblioteca académica ARTE. Con todas las articulaciones en cero, el extremo queda en (374, 0, 630) mm: es la primera prueba que debe pasar tu implementación.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>i</th><th>θᵢ</th><th>dᵢ (mm)</th><th>aᵢ (mm)</th><th>αᵢ</th></tr></thead>
@@ -426,10 +459,11 @@ Traslación de distancia d a lo largo de Z:
 <tr><td>3</td><td>q₃</td><td>0</td><td>70</td><td>−90°</td></tr>
 <tr><td>4</td><td>q₄</td><td>302</td><td>0</td><td>90°</td></tr>
 <tr><td>5</td><td>q₅</td><td>0</td><td>0</td><td>−90°</td></tr>
-<tr><td>6</td><td>q₆</td><td>72</td><td>0</td><td>0°</td></tr>
+<tr><td>6</td><td>q₆ + 180°</td><td>72</td><td>0</td><td>0°</td></tr>
 </tbody>
 </table>
 </div>
+<p class="small" style="font-size:.85rem;color:#57534a">El desfase de 180° en q₆ solo gira la brida para que coincida con la del robot real: no cambia la posición del extremo.</p>
 </section>
 <section id="directa">
 <h2>Cinemática directa en código</h2>
@@ -465,13 +499,16 @@ TABLA = [
     (0.0,            0.0,  70.0, -np.pi/2),
     (0.0,          302.0,   0.0,  np.pi/2),
     (0.0,            0.0,   0.0, -np.pi/2),
-    (0.0,           72.0,   0.0,       0.0),
+    (np.pi,         72.0,   0.0,       0.0),
 ]
+
+# Prueba: con todas las articulaciones en cero, el IRB 120 queda en (374, 0, 630)
+print(np.round(cinematica_directa(np.zeros(6), TABLA)[:3, 3], 2))   # [374.   0. 630.]
 
 q = np.deg2rad([0, -30, 45, 0, 60, 0])
 T = cinematica_directa(q, TABLA)
 
-print("Posición del extremo (mm):", np.round(T[:3, 3], 2))
+print("Posición del extremo (mm):", np.round(T[:3, 3], 2))      # [193.46   0.   443.73]
 print("Matriz de orientación:\n", np.round(T[:3, :3], 4))</code></pre>
 <p>Esta función es la base de todo lo demás: se usa para verificar soluciones de cinemática inversa, para simular trayectorias y para calcular la matriz jacobiana por diferencias finitas cuando no se dispone de una expresión analítica.</p>
 </section>
@@ -490,8 +527,10 @@ Por el teorema del coseno:
 Existe solución solo si  |cos(q2)| ≤ 1, es decir:
   |L1 − L2| ≤ r ≤ L1 + L2
 
-Dos soluciones (codo arriba y codo abajo):
+Dos soluciones:
   q2 = ± acos( (r² − L1² − L2²) / (2·L1·L2) )
+  Con la base en el origen y el eje Y hacia arriba:
+    q2 negativo → codo arriba    q2 positivo → codo abajo
 
 Y para q1:
   q1 = atan2(y, x) − atan2( L2·sen(q2), L1 + L2·cos(q2) )</code></pre>
@@ -499,7 +538,8 @@ Y para q1:
 
 def ci_planar_2dof(x, y, L1, L2, codo_arriba=True):
     """Cinemática inversa de un brazo planar de 2 GDL.
-    Devuelve (q1, q2) en radianes o None si es inalcanzable."""
+    Devuelve (q1, q2) en radianes o None si es inalcanzable.
+    q2 negativo deja el codo sobre la línea base-objetivo (codo arriba)."""
     r2 = x*x + y*y
     r  = np.sqrt(r2)
 
@@ -511,7 +551,7 @@ def ci_planar_2dof(x, y, L1, L2, codo_arriba=True):
     c2 = np.clip(c2, -1.0, 1.0)      # protege contra error numérico
 
     q2 = np.arccos(c2)
-    if not codo_arriba:
+    if codo_arriba:
         q2 = -q2
 
     q1 = np.arctan2(y, x) - np.arctan2(L2*np.sin(q2), L1 + L2*np.cos(q2))
@@ -530,7 +570,10 @@ for arriba in (True, False):
     x = L1*np.cos(q1) + L2*np.cos(q1 + q2)
     y = L1*np.sin(q1) + L2*np.sin(q1 + q2)
     print(f"codo_arriba={arriba}: q1={np.degrees(q1):7.2f}°  "
-          f"q2={np.degrees(q2):7.2f}°  → ({x:.2f}, {y:.2f})")</code></pre>
+          f"q2={np.degrees(q2):7.2f}°  → ({x:.2f}, {y:.2f})")
+
+# codo_arriba=True : q1=  55.12°  q2= -80.41°  → (250.00, 100.00)
+# codo_arriba=False: q1= -11.52°  q2=  80.41°  → (250.00, 100.00)</code></pre>
 <div class="note"><strong>Usa siempre <code>atan2(y, x)</code> y nunca <code>atan(y/x)</code>.</strong> La función de dos argumentos considera los signos de ambos y devuelve el ángulo en el cuadrante correcto en todo el rango de 360 grados, además de manejar el caso x = 0 sin división por cero. Es uno de los errores más frecuentes al implementar cinemática por primera vez.</div>
 </section>
 <section id="desacoplo">
@@ -564,6 +607,8 @@ Después:
 </div>
 <p>La gestión del recorrido de cables es un problema real que condiciona la elección de configuración; el artículo sobre <a href="/blog/gestion-de-cables-para-brazos-roboticos">gestión de cables para brazos robóticos</a> desarrolla las soluciones mecánicas habituales.</p>
 </section>
+<div class="note pack-callout"><strong>¿Quieres probar estas fórmulas con tu brazo?</strong> El <a href="/producto-digital/pack-cinematica-brazos">Pack Cinemática de Brazos Robóticos</a> (<span data-price-slug="pack-cinematica-brazos">$7.990</span>, descarga inmediata en .zip) trae una calculadora en Excel con las 8 soluciones de un brazo de 6 ejes, código Python con pruebas, un brazo de 3 servos para Arduino y una guía de 18 páginas.</div>
+
 <section id="numerica">
 <h2>Solución numérica con el jacobiano</h2>
 <p>Cuando el brazo no tiene una geometría que permita solución cerrada —muñeca no esférica, siete grados de libertad, cinemáticas exóticas— se recurre a métodos iterativos. La herramienta es la <strong>matriz jacobiana</strong>, que relaciona velocidades articulares con velocidades del extremo:</p>
@@ -581,7 +626,7 @@ con J⁺ la pseudoinversa de J y Δx el error de pose.</code></pre>
 <pre><code>import numpy as np
 
 def jacobiano_numerico(q, tabla_dh, h=1e-6):
-    """Jacobiano de posición y orientación por diferencias finitas."""
+    """Jacobiano de posición (3×n) por diferencias finitas."""
     n = len(q)
     T0 = cinematica_directa(q, tabla_dh)
     p0 = T0[:3, 3]
@@ -594,10 +639,11 @@ def jacobiano_numerico(q, tabla_dh, h=1e-6):
     return J
 
 def ci_numerica(objetivo, q_inicial, tabla_dh,
-                tol=1e-3, max_iter=200, lam=0.05):
-    """Cinemática inversa por mínimos cuadrados amortiguados.
-    lam es el factor de amortiguación que estabiliza cerca
-    de las singularidades."""
+                tol=1e-3, max_iter=200, lam=5.0):
+    """Cinemática inversa de posición por mínimos cuadrados amortiguados.
+    lam es el factor de amortiguación que estabiliza cerca de las
+    singularidades. Tiene las unidades de J (mm/rad): entre 1 y 20 es
+    un buen rango; con valores como 0,05 casi no amortigua."""
     q = np.array(q_inicial, dtype=float)
 
     for it in range(max_iter):
@@ -631,7 +677,13 @@ q_sol, iteraciones, ok = ci_numerica(objetivo, q0, TABLA)
 
 print("Convergió:", ok, "en", iteraciones, "iteraciones")
 print("Ángulos (grados):", np.round(np.degrees(q_sol), 2))
-print("Posición lograda:", np.round(cinematica_directa(q_sol, TABLA)[:3, 3], 2))</code></pre>
+print("Posición lograda:", np.round(cinematica_directa(q_sol, TABLA)[:3, 3], 2))
+
+# Convergió: True en 16 iteraciones
+# Ángulos (grados): [13.68 29.01 14.11  3.46 36.45  0.  ]
+# Posición lograda: [400. 100. 300.]
+# Solo se pidió posición: con 6 articulaciones sobran 3 grados de libertad,
+# y la orientación final queda donde la deje el método.</code></pre>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Método</th><th>Velocidad</th><th>Robustez</th><th>Soluciones múltiples</th><th>Uso recomendado</th></tr></thead>
@@ -690,7 +742,7 @@ def condicion(q, tabla_dh):
 <thead><tr><th>Fuente de error</th><th>Magnitud típica</th><th>Mitigación</th></tr></thead>
 <tbody>
 <tr><td>Tolerancias de fabricación</td><td>0,1 a 1 mm</td><td>Calibración cinemática con medición externa</td></tr>
-<tr><td>Holgura en reductores</td><td>0,05° a 1°</td><td>Reductores de precisión; aproximación siempre en el mismo sentido</td></tr>
+<tr><td>Holgura en reductores</td><td>0,01° (reductor de precisión) a 2° (servo de hobby)</td><td>Reductores de precisión; aproximación siempre en el mismo sentido</td></tr>
 <tr><td>Flexión bajo carga</td><td>0,1 a 2 mm</td><td>Modelo de rigidez; compensación por software</td></tr>
 <tr><td>Resolución del encoder</td><td>0,01° a 0,1°</td><td>Encoders absolutos de mayor resolución</td></tr>
 <tr><td>Deriva térmica</td><td>0,05 mm/°C</td><td>Precalentamiento; compensación por temperatura</td></tr>
@@ -705,7 +757,8 @@ def condicion(q, tabla_dh):
 <li><strong>MoveIt</strong> (ROS 2): planificación de movimiento completa con evitación de colisiones. Integra varios solucionadores de cinemática inversa.</li>
 <li><strong>IKFast</strong> (OpenRAVE): genera código C++ de solución analítica a partir de la descripción del robot. Extremadamente rápido.</li>
 <li><strong>Pinocchio</strong>: biblioteca de dinámica y cinemática de alto rendimiento usada en robótica de investigación.</li>
-<li><strong>KDL</strong> (Orocos): solucionadores numéricos clásicos, integrados en ROS.</li>
+<li><strong>KDL</strong> (Orocos): solucionadores numéricos clásicos; es el solucionador por defecto de MoveIt.</li>
+<li><strong>TRAC-IK</strong>: combina el método de KDL con optimización y converge en más casos; muy usado como reemplazo en MoveIt.</li>
 </ul>
 <p>Implementar la cinemática a mano tiene un valor didáctico enorme y es la forma de entender qué ocurre por dentro. Para un sistema en producción, usa una biblioteca probada: el manejo de casos límite, singularidades y precisión numérica que incorporan representa años de trabajo. Si tu proyecto se orienta a ROS 2, la guía de <a href="/blog/sistemas-ros-2-hardware-compatible-para-tus-proyectos-de-robotica">hardware compatible con ROS 2</a> cubre la parte física.</p>
 </section>
@@ -749,12 +802,14 @@ def condicion(q, tabla_dh):
 <ul>
 <li><a href="https://petercorke.github.io/robotics-toolbox-python/" target="_blank" rel="noopener noreferrer">Peter Corke — Robotics Toolbox for Python, documentación</a></li>
 <li><a href="https://asmedigitalcollection.asme.org/appliedmechanics/article/22/2/215/1110245" target="_blank" rel="noopener noreferrer">Denavit y Hartenberg — Artículo original sobre notación cinemática (1955)</a></li>
+<li><a href="https://arvc.umh.es/arte/doc/arte3.2.0/robots/ABB/IRB120/parameters.html" target="_blank" rel="noopener noreferrer">ARTE (UMH) — Parámetros DH y límites del ABB IRB 120</a></li>
+<li><a href="https://library.e.abb.com/public/7994e7a9604e4b8c98a92dd90be271e1/IRB%20120_Datasheet_US%20Letter.pdf" target="_blank" rel="noopener noreferrer">ABB — Hoja de datos del IRB 120 (alcance y rangos de trabajo)</a></li>
 <li><a href="https://moveit.picknik.ai/main/index.html" target="_blank" rel="noopener noreferrer">MoveIt 2 — Marco de planificación de movimiento para ROS 2</a></li>
 <li><a href="https://www.orocos.org/kdl.html" target="_blank" rel="noopener noreferrer">Orocos KDL — Biblioteca de cinemática y dinámica</a></li>
 <li><a href="https://stack-of-tasks.github.io/pinocchio/" target="_blank" rel="noopener noreferrer">Pinocchio — Biblioteca de dinámica de cuerpos rígidos</a></li>
 <li><a href="https://journals.sagepub.com/doi/10.1177/027836498500400201" target="_blank" rel="noopener noreferrer">Yoshikawa — Medida de manipulabilidad de mecanismos robóticos</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 4 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -818,6 +873,7 @@ def condicion(q, tabla_dh):
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
