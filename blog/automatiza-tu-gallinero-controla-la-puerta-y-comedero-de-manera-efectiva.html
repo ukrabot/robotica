@@ -13,7 +13,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Automatiza tu Gallinero: Controla la Puerta y el Comedero de Forma Efectiva">
 <meta property="og:description" content="Sensor de luz vs RTC con hora solar, elección de actuador, máquina de estados, protección contra depredadores, alimentación solar y código completo con Arduino/ESP32 para automatizar tu gallinero.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/gallinero_automatico_hero.jpg">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/gallinero-automatico-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/automatiza-tu-gallinero-controla-la-puerta-y-comedero-de-manera-efectiva">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Automatiza tu Gallinero con Arduino: Puerta y Comedero">
 <meta name="twitter:description" content="Guía técnica completa: sensor de luz, RTC, actuadores, protección contra depredadores, energía solar y código no bloqueante para tu gallinero automático.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/gallinero_automatico_hero.jpg">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/gallinero-automatico-hero.jpg">
 
 <script type="application/ld+json">
 {
@@ -43,12 +43,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-10-23",
-  "dateModified":"2026-10-23",
+  "dateModified":"2026-12-07",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/automatiza-tu-gallinero-controla-la-puerta-y-comedero-de-manera-efectiva"},
-  "image":"https://www.ukrabot.cl/blog/gallinero_automatico_hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/gallinero-automatico-hero.jpg",
   "proficiencyLevel":"Intermedio",
-  "dependencies":"Arduino Uno/Nano o ESP32, módulo RTC DS3231, motor DC con caja reductora o actuador lineal de 12V, driver de motor tipo L298N o similar, fotorresistor LDR, sensores fin de carrera (2 unidades), servo SG90 o motor DC pequeño para el comedero, batería de 12V con panel solar y controlador de carga (opcional para instalaciones sin electricidad), caja estanca IP65, cables y conectores resistentes a la intemperie",
-  "wordCount":"3400",
+  "dependencies":"Arduino Uno/Nano o ESP32, módulo RTC DS3231, motor DC con caja reductora o actuador lineal de 12V, puente H (TB6612FNG, DRV8871 o L298N), fotorresistor LDR, sensores fin de carrera (2 unidades), servo SG90 o motor DC pequeño para el comedero, batería de 12V con panel solar y controlador de carga (opcional para instalaciones sin electricidad), caja estanca IP65, cables y conectores resistentes a la intemperie",
+  "wordCount":"5364",
   "inLanguage":"es-CL"
 }
 </script>
@@ -67,16 +67,58 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Es mejor usar un sensor de luz (LDR) o un reloj RTC para abrir la puerta del gallinero?","acceptedAnswer":{"@type":"Answer","text":"Cada enfoque tiene una debilidad distinta que conviene compensar combinándolos. Un sensor de luz (LDR) reacciona a la luminosidad real del ambiente, lo que es ideal en teoría porque las gallinas se guían naturalmente por la luz, pero es vulnerable a falsos positivos: una noche de luna llena muy intensa, la luz de un poste cercano, o una tormenta que oscurece el cielo a media tarde pueden activar la puerta en el momento incorrecto. Un reloj de tiempo real (RTC) con cálculo de hora de amanecer/atardecer es mucho más predecible y no se deja engañar por luces artificiales, pero no se adapta a cambios súbitos de clima, como un eclipse parcial o una tormenta severa a mediodía. La solución más robusta usada en proyectos serios es combinar ambos: el RTC define una ventana de tiempo razonable alrededor del amanecer y el atardecer, y dentro de esa ventana, el sensor LDR confirma la condición real de luz antes de accionar el motor."}},
-    {"@type":"Question","name":"¿Cómo evito que la puerta automática aplaste a una gallina que esté cruzando en el momento equivocado?","acceptedAnswer":{"@type":"Answer","text":"La protección más efectiva combina varias capas de seguridad en el software y el hardware. En el software, se debe monitorear el consumo de corriente del motor mediante un sensor de corriente (como el módulo ACS712): un aumento súbito de corriente durante el movimiento de la puerta indica que algo está bloqueando su recorrido, y el sistema debe detener inmediatamente el motor e idealmente revertir el movimiento. En el hardware, es recomendable diseñar la puerta con un mecanismo de cierre relativamente lento (varios segundos, no un cierre brusco e instantáneo) y, si es posible, con un borde de contacto blando en la parte inferior. Ninguna de estas medidas sustituye una supervisión periódica del sistema, especialmente durante las primeras semanas de uso."}},
-    {"@type":"Question","name":"¿Cuánto tiempo dura la batería de un gallinero automático alimentado por panel solar?","acceptedAnswer":{"@type":"Answer","text":"Depende del tamaño de la batería, la eficiencia del panel solar, y la frecuencia de uso de los actuadores, pero como referencia orientativa: un sistema con microcontrolador de bajo consumo en modo de reposo profundo (deep sleep) entre operaciones, alimentado por una batería de plomo-ácido sellada de 12V y 7Ah junto con un panel solar de 10-20W, típicamente mantiene el sistema funcionando de forma autónoma de manera indefinida en la mayoría de las ubicaciones con exposición solar razonable, ya que el consumo real de energía se concentra en dos breves períodos diarios de accionamiento del motor, mientras el resto del día el sistema permanece en un estado de consumo mínimo."}},
-    {"@type":"Question","name":"¿Qué pasa si se corta la energía o falla el sistema y la puerta queda abierta toda la noche?","acceptedAnswer":{"@type":"Answer","text":"Es el escenario de falla más peligroso del proyecto, ya que expone a las gallinas a depredadores nocturnos durante horas. Se recomienda implementar múltiples salvaguardas: una función de watchdog timer por software que reinicie el microcontrolador si detecta que el programa se congeló, una batería de respaldo dimensionada con margen suficiente para varios días sin sol directo, y, para quienes buscan la máxima tranquilidad, un mecanismo de cierre manual de emergencia accesible desde el exterior del gallinero que no dependa de ningún componente electrónico. Algunos proyectos avanzados añaden también notificaciones remotas (vía ESP32 y una app o Telegram) que alertan al dueño si la puerta no completó su ciclo de cierre esperado."}},
-    {"@type":"Question","name":"¿El comedero automático puede sobrealimentar a las gallinas o desperdiciar alimento?</span>","acceptedAnswer":{"@type":"Answer","text":"Sí, si no se dimensiona correctamente la cantidad dispensada por ciclo y la frecuencia de las dispensaciones. Un dispensador basado en un servo o motor que gira una compuerta calibrada por tiempo (por ejemplo, 2 segundos de apertura) debe probarse empíricamente pesando el alimento resultante, ya que la cantidad real depende de la granulometría del alimento, la humedad ambiental y el diseño específico de la tolva. Se recomienda comenzar con dispensaciones pequeñas y frecuentes (por ejemplo, tres veces al día) en vez de una sola dispensación grande, tanto para reducir el desperdicio por derrame como para minimizar el atractivo del comedero para roedores y aves silvestres que podrían acudir a una gran cantidad de alimento expuesto de una sola vez."}},
-    {"@type":"Question","name":"¿Necesito saber programar para automatizar mi gallinero, o existen kits comerciales listos para usar?</span>","acceptedAnswer":{"@type":"Answer","text":"Existen kits comerciales de puertas automáticas para gallinero (algunos con sensor de luz integrado y motor ya ensamblado) que no requieren ningún conocimiento de programación y son una opción perfectamente válida para quien solo busca resolver el problema sin construir nada. La ventaja de un proyecto DIY con Arduino o ESP32, como el que describe esta guía, es la posibilidad de personalizar completamente el comportamiento (ventanas horarias, integración con el comedero, notificaciones remotas, registro de datos), a un costo generalmente menor que los kits comerciales de gama media-alta, a cambio de requerir conocimientos básicos de programación y electrónica que esta misma guía ayuda a desarrollar."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Es mejor usar un sensor de luz (LDR) o un reloj RTC para abrir la puerta del gallinero?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cada enfoque tiene una debilidad distinta que conviene compensar combinándolos. Un sensor de luz (LDR) reacciona a la luminosidad real del ambiente, lo que es ideal en teoría porque las gallinas se guían naturalmente por la luz, pero es vulnerable a falsos positivos: una noche de luna llena muy intensa, la luz de un poste cercano, o una tormenta que oscurece el cielo a media tarde pueden activar la puerta en el momento incorrecto. Un reloj de tiempo real (RTC) con cálculo de hora de amanecer/atardecer es mucho más predecible y no se deja engañar por luces artificiales, pero no se adapta a cambios súbitos de clima, como un eclipse parcial o una tormenta severa a mediodía. La solución más robusta usada en proyectos serios es combinar ambos: el RTC define una ventana de tiempo razonable alrededor del amanecer y el atardecer, y dentro de esa ventana, el sensor LDR confirma la condición real de luz antes de accionar el motor."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cómo evito que la puerta automática aplaste a una gallina que esté cruzando en el momento equivocado?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La protección más efectiva combina varias capas de seguridad en el software y el hardware. En el software, se debe monitorear el consumo de corriente del motor mediante un sensor de corriente (como el módulo ACS712): un aumento súbito de corriente durante el movimiento de la puerta indica que algo está bloqueando su recorrido, y el sistema debe detener el motor, volver a abrir la puerta por completo y reintentar el cierre unos minutos después. Esto solo funciona si la puerta es empujada hacia abajo (por ejemplo, con un husillo): si baja por su propio peso colgada de un cordón, la corriente cae al topar con el ave, y hace falta un borde sensible o una barrera infrarroja. En el hardware, es recomendable diseñar la puerta con un mecanismo de cierre relativamente lento (varios segundos, no un cierre brusco e instantáneo) y, si es posible, con un borde de contacto blando en la parte inferior. Ninguna de estas medidas sustituye una supervisión periódica del sistema, especialmente durante las primeras semanas de uso."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Cuánto tiempo dura la batería de un gallinero automático alimentado por panel solar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende sobre todo de lo que queda encendido las 24 horas, no del motor, que trabaja menos de un minuto al día. Con un Arduino Uno, un L298N y un ACS712 siempre activos, el consumo ronda los 40 mA a 12 V, cerca de 1 Ah por día. Una batería de plomo-ácido de 7 Ah, usando solo la mitad para no acortar su vida, da unos 3 días sin sol. Un panel de 20 W repone ese consumo con holgura en la zona central incluso en invierno. En Aysén y Magallanes, en junio, apenas empata: ahí conviene un panel de 30–50 W, una batería mayor o bajar el consumo con una placa sin LED, un driver con modo de reposo o un ESP32 en deep sleep. La autonomía es indefinida solo si el panel repone el consumo diario en el peor mes del año."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué pasa si se corta la energía o falla el sistema y la puerta queda abierta toda la noche?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Es el escenario de falla más peligroso del proyecto, ya que expone a las gallinas a depredadores nocturnos durante horas. Se recomienda implementar múltiples salvaguardas: una función de watchdog timer por software que reinicie el microcontrolador si detecta que el programa se congeló, una batería de respaldo dimensionada con margen suficiente para varios días sin sol directo, y, para quienes buscan la máxima tranquilidad, un mecanismo de cierre manual de emergencia accesible desde el exterior del gallinero que no dependa de ningún componente electrónico. Algunos proyectos avanzados añaden también notificaciones remotas (vía ESP32 y una app o Telegram) que alertan al dueño si la puerta no completó su ciclo de cierre esperado."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿El comedero automático puede sobrealimentar a las gallinas o desperdiciar alimento?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sí, si no se dimensiona correctamente la cantidad dispensada por ciclo y la frecuencia de las dispensaciones. Un dispensador basado en un servo o motor que gira una compuerta calibrada por tiempo (por ejemplo, 2 segundos de apertura) debe probarse empíricamente pesando el alimento resultante, ya que la cantidad real depende de la granulometría del alimento, la humedad ambiental y el diseño específico de la tolva. Se recomienda comenzar con dispensaciones pequeñas y frecuentes (por ejemplo, tres veces al día) en vez de una sola dispensación grande, tanto para reducir el desperdicio por derrame como para minimizar el atractivo del comedero para roedores y aves silvestres que podrían acudir a una gran cantidad de alimento expuesto de una sola vez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Necesito saber programar para automatizar mi gallinero, o existen kits comerciales listos para usar?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Existen kits comerciales de puertas automáticas para gallinero (algunos con sensor de luz integrado y motor ya ensamblado) que no requieren ningún conocimiento de programación y son una opción perfectamente válida para quien solo busca resolver el problema sin construir nada. La ventaja de un proyecto DIY con Arduino o ESP32, como el que describe esta guía, es la posibilidad de personalizar completamente el comportamiento (ventanas horarias, integración con el comedero, notificaciones remotas, registro de datos), a un costo generalmente menor que los kits comerciales de gama media-alta, a cambio de requerir conocimientos básicos de programación y electrónica que esta misma guía ayuda a desarrollar."
+   }
+  }
+ ]
 }
 </script>
 
@@ -218,6 +260,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -240,12 +302,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="gallinero_automatico_hero.jpg" alt="Gallinero doméstico con puerta corrediza automática accionada por motor y panel solar, junto a un comedero automático dispensador conectado a Arduino" fetchpriority="high">
+  <img src="gallinero-automatico-hero.jpg" alt="Ilustración de un gallinero al atardecer con puerta guillotina movida por husillo, fines de carrera, panel solar en el techo, caja de control y comedero automático, mientras las gallinas vuelven a entrar" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Automatización y agricultura urbana · Actualizado el <time datetime="2026-10-23">23 de octubre de 2026</time></div>
+    <div class="eyebrow">Automatización y agricultura urbana · Actualizado el <time datetime="2026-12-07">7 de diciembre de 2026</time></div>
     <h1>Automatiza tu Gallinero: Controla la Puerta y el Comedero de Forma Efectiva</h1>
     <p>Sensor de luz vs reloj de tiempo real, elección del actuador correcto, detección de obstrucciones para proteger a las gallinas, dispensador automático de alimento, energía solar para gallineros sin electricidad, y código completo con Arduino o ESP32.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 16 min de lectura</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 23 min de lectura</p>
   </div>
 </header>
 
@@ -254,7 +316,7 @@ details p{padding-top:10px;margin-bottom:0}
 
 <div class="article-img">
   <img src="puerta_gallinero_motor_husillo.jpg" alt="Esquema de una puerta guillotina para gallinero movida por un motor DC de 12 V con husillo, con fines de carrera superior e inferior y caja de control con Arduino, driver L298N, sensor de corriente ACS712 y batería" loading="lazy" width="1600" height="900">
-  <div class="caption">La confiabilidad de un gallinero automático se juega, más que en el código, en el diseño mecánico de su puerta: un buen sistema de fin de carrera vale tanto como un buen sensor.</div>
+  <div class="caption">La confiabilidad de un gallinero automático se juega, más que en el código, en el diseño mecánico de su puerta: un buen sistema de fin de carrera vale tanto como un buen sensor. Si la corriente sube al cerrar, el motor se detiene y la puerta vuelve a abrirse del todo.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -276,11 +338,22 @@ details p{padding-top:10px;margin-bottom:0}
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-gallinero-automatico" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-gallinero-automatico" tabindex="-1" aria-hidden="true"><img src="/blog/pack-gallinero-automatico.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-gallinero-automatico">Pack Gallinero Automático: la guía del artículo, convertida en un sistema que cierra de noche aunque algo falle</a></h2>
+    <p>Automatiza la puerta y el comedero de tu gallinero con horarios solares calculados para tu ciudad y el cambio de hora de Chile, una puerta que vuelve a abrir si topa con una gallina, un comedero calibrado en gramos y una batería que alcanza en invierno.</p>
+    <ul><li>Planificador en Excel con 9 hojas: amanecer, atardecer y crepúsculo de los 365 días para 15 ciudades de Chile o tus coordenadas, tabla lista para el código, puerta y husillo, umbral del ACS712, balance de batería y panel, comedero, presupuesto, registro de calibración y checklist</li><li>Programa Arduino completo para Uno o Nano: cálculo solar diario, cambio de hora, detección de obstrucciones con reapertura y reintentos, recuperación tras un corte, botón, alarma, watchdog y comedero sin delay()</li><li>Sketch de calibración, las versiones cortas del artículo ya corregidas y un script en Python para generar los horarios del año</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-gallinero-automatico">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-gallinero-automatico">Ver el pack completo</a>
+  </div>
+</aside>
 
 
 <section id="por-que-automatizar">
 <h2>Por qué automatizar la puerta y el comedero del gallinero</h2>
-<p>Quien cría gallinas, ya sea en un pequeño patio urbano o en un terreno rural, conoce bien la rutina que impone: la puerta del gallinero debe abrirse cada mañana apenas amanece para que las aves puedan salir a alimentarse y moverse, y debe cerrarse sin falta cada noche, generalmente entre 15 y 30 minutos después del atardecer, cuando las gallinas ya regresaron por instinto a su percha. Olvidar cerrar la puerta una sola noche es, con demasiada frecuencia, la diferencia entre una mañana tranquila y una tragedia causada por zorros, comadrejas, perros vagabundos o aves rapaces nocturnas, dependiendo de la fauna local de cada región.</p>
+<p>Quien cría gallinas, ya sea en un pequeño patio urbano o en un terreno rural, conoce bien la rutina que impone: la puerta del gallinero debe abrirse cada mañana apenas amanece para que las aves puedan salir a alimentarse y moverse, y debe cerrarse sin falta cada noche, generalmente entre 15 y 30 minutos después del atardecer, cuando las gallinas ya regresaron por instinto a su percha. Olvidar cerrar la puerta una sola noche es, con demasiada frecuencia, la diferencia entre una mañana tranquila y una tragedia. En Chile los responsables habituales son perros sueltos, zorros (culpeo y chilla), quiques, ratas que atacan pollitos y huevos, y rapaces nocturnas como la lechuza, según la zona.</p>
 <p>Esta rigidez horaria diaria, que no da tregua ni en vacaciones ni en días de mal clima, es exactamente el tipo de problema que un microcontrolador resuelve de forma natural: una tarea repetitiva, con reglas claras, sensible al tiempo, y con una consecuencia real y medible si se ejecuta mal. Sumar a esto un <strong>comedero automático</strong> con dispensación programada no solo añade comodidad para el dueño, sino que ayuda a mantener una alimentación más regular y controlada, reduciendo el desperdicio de alimento expuesto que atrae roedores y aves silvestres competidoras.</p>
 <p>A diferencia de proyectos de interior como un semáforo de LEDs o un piano electrónico, un gallinero automático introduce desafíos propios de la <strong>automatización de exterior</strong>: exposición a la intemperie, necesidad de energía autónoma en ubicaciones sin acceso a electricidad, y —el más importante de todos— la seguridad física de un ser vivo que puede quedar atrapado en el mecanismo si el diseño no contempla las protecciones adecuadas.</p>
 </section>
@@ -294,13 +367,29 @@ details p{padding-top:10px;margin-bottom:0}
 <thead><tr><th>Estrategia</th><th>Ventaja</th><th>Debilidad principal</th></tr></thead>
 <tbody>
 <tr><td>Sensor de luz (LDR/fotorresistor)</td><td>Reacciona a la luminosidad real del entorno, igual que la gallina</td><td>Falsos positivos por luna llena, luces artificiales cercanas o tormentas diurnas</td></tr>
-<tr><td>Reloj RTC con hora fija</td><td>Totalmente predecible, no se deja engañar por luz artificial</td><td>No se adapta a cambios de estación sin recalcular horarios manualmente</td></tr>
+<tr><td>Reloj RTC con hora fija</td><td>Totalmente predecible, no se deja engañar por luz artificial</td><td>No se adapta a la estación ni a la latitud: en Punta Arenas el sol sale cerca de las 10:00 en junio y se pone pasadas las 22:00 en diciembre</td></tr>
 <tr><td>RTC con cálculo de hora solar (amanecer/atardecer)</td><td>Se ajusta automáticamente a la época del año según latitud/longitud</td><td>Requiere cálculo astronómico adicional en el código</td></tr>
 <tr><td><strong>Combinación RTC + LDR (recomendado)</strong></td><td>El RTC acota una ventana horaria razonable; el LDR confirma la condición real de luz dentro de esa ventana</td><td>Mayor complejidad de código, pero mucho más robusto en la práctica</td></tr>
 </tbody>
 </table>
 </div>
-<div class="note"><strong>Enfoque recomendado para esta guía:</strong> usar un módulo RTC (como el DS3231, por su alta precisión y bajísima deriva) para definir una ventana horaria amplia alrededor del amanecer y el atardecer esperados para la estación del año (por ejemplo, entre las 6:00 y las 9:00 para la apertura), y dentro de esa ventana, usar el sensor LDR para determinar el momento exacto de accionar el motor. Esto evita que una luz de patio vecina abra la puerta a las 2 de la madrugada, y evita también que un día nublado retrase la apertura más allá de un margen razonable.</div>
+<div class="note"><strong>Enfoque recomendado para esta guía:</strong> usar un módulo RTC (como el DS3231, por su alta precisión y bajísima deriva) para definir una ventana horaria amplia alrededor del amanecer y el atardecer <em>calculados</em> para la fecha (por ejemplo, desde 20 minutos antes del amanecer hasta una hora después), y dentro de esa ventana usar el sensor LDR para decidir el momento exacto, exigiendo que la luz o la oscuridad se mantengan algunos minutos seguidos. Al final de cada ventana el reloj manda: si el LDR falla o el día está muy oscuro, la puerta se abre o se cierra igual. Esto evita que una luz de patio vecina abra la puerta a las 2 de la madrugada, y evita también que un día nublado retrase la apertura más allá de un margen razonable.</div>
+<h3>Por qué una ventana horaria fija no sirve en Chile</h3>
+<p>Chile cubre 35 grados de latitud, y la hora del amanecer y del atardecer cambia mucho de norte a sur y de invierno a verano. Una ventana como «abrir entre 6 y 10, cerrar entre 18 y 23» funciona en Santiago, pero en Punta Arenas deja la puerta cerrada en las mañanas de junio y, en diciembre, puede no cerrarla nunca, porque a las 23:00 todavía queda luz.</p>
+<div class="table-wrap">
+<table>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Hora legal de 2026, calculada con el algoritmo de la NOAA (diferencias de 1–2 minutos con las tablas oficiales). El crepúsculo civil termina cuando el Sol baja 6° bajo el horizonte: después de esa hora ya está oscuro y las gallinas están en la percha.</caption>
+<thead><tr><th>Ciudad</th><th>21 de junio: amanecer / atardecer</th><th>21 de junio: fin del crepúsculo</th><th>21 de diciembre: amanecer / atardecer</th><th>21 de diciembre: fin del crepúsculo</th></tr></thead>
+<tbody>
+<tr><td>Arica</td><td>7:12 / 18:14</td><td>18:37</td><td>7:02 / 20:17</td><td>20:41</td></tr>
+<tr><td>Santiago</td><td>7:46 / 17:42</td><td>18:10</td><td>6:30 / 20:52</td><td>21:21</td></tr>
+<tr><td>Puerto Montt</td><td>8:18 / 17:29</td><td>18:00</td><td>6:14 / 21:25</td><td>21:59</td></tr>
+<tr><td>Coyhaique</td><td>9:29 / 18:11</td><td>18:45</td><td>5:55 / 21:37</td><td>22:15</td></tr>
+<tr><td>Punta Arenas</td><td>9:59 / 17:31</td><td>18:14</td><td>5:13 / 22:11</td><td>23:03</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warning"><strong>Cuidado con el cambio de hora.</strong> El Chile continental usa UTC−4 en invierno y UTC−3 en verano: en 2026 los relojes se adelantaron a las 24:00 del sábado 5 de septiembre y vuelven a atrasarse el primer sábado de abril de 2027. Aysén y Magallanes se quedan en UTC−3 todo el año. El DS3231 no cambia de hora solo, así que lo más seguro es guardar en él la hora estándar (o UTC) y aplicar el desfase en el programa; de lo contrario, la puerta y el comedero quedan corridos una hora durante medio año.</div>
 </section>
 
 <section id="materiales">
@@ -313,17 +402,19 @@ details p{padding-top:10px;margin-bottom:0}
 <tr><td>Arduino Uno/Nano o ESP32</td><td>ESP32 recomendado si se planea conectividad Wi-Fi para notificaciones</td><td>$6.000 – $15.000</td></tr>
 <tr><td>Módulo RTC DS3231</td><td>Con batería CR2032 de respaldo, alta precisión</td><td>$3.000 – $6.000</td></tr>
 <tr><td>Motor DC con caja reductora o actuador lineal 12V</td><td>Torque suficiente para el peso de la puerta elegida</td><td>$8.000 – $25.000</td></tr>
-<tr><td>Driver de motor (L298N o similar)</td><td>Puente H doble, soporta inversión de giro</td><td>$3.000 – $6.000</td></tr>
+<tr><td>Puente H: TB6612FNG, DRV8871 o L298N</td><td>Permite invertir el giro. El L298N pierde cerca de 2 V y gasta decenas de mA en reposo; para motores de menos de ~1,2 A rinde más un TB6612FNG (o un DRV8871 hasta ~3 A)</td><td>$2.500 – $6.000</td></tr>
 <tr><td>Fotorresistor LDR + resistencia 10kΩ</td><td>Para el divisor de voltaje del sensor de luz</td><td>$500 – $1.500</td></tr>
 <tr><td>Sensores fin de carrera (2 unidades)</td><td>Microswitch tipo palanca, uso general</td><td>$1.500 – $4.000</td></tr>
-<tr><td>Módulo sensor de corriente ACS712</td><td>Rango 5A o 20A según el motor</td><td>$2.500 – $5.000</td></tr>
+<tr><td>Módulo sensor de corriente ACS712</td><td>Versión de 5 A (185 mV/A) para motores pequeños, de 20 A (100 mV/A) si el motor consume más. Con ESP32 hace falta un divisor de voltaje, o usar un INA219</td><td>$2.500 – $5.000</td></tr>
 <tr><td>Servo SG90 o motor DC pequeño para comedero</td><td>Para accionar la compuerta dispensadora</td><td>$2.000 – $6.000</td></tr>
-<tr><td>Batería 12V sellada (AGM/gel) + panel solar</td><td>7-12Ah, panel de 10-20W (opcional, para ubicaciones sin electricidad)</td><td>$25.000 – $55.000</td></tr>
+<tr><td>Convertidor reductor (buck) 12 V → 5 V</td><td>LM2596 o MP1584: alimenta la placa desde la batería con mucha menos pérdida que el regulador lineal del Arduino</td><td>$1.500 – $3.500</td></tr>
+<tr><td>Fuente de 12 V y 2 A</td><td>Solo si hay red eléctrica cerca; si no, la reemplaza el kit solar</td><td>$5.000 – $9.000</td></tr>
+<tr><td>Batería 12V sellada (AGM/gel) + panel solar</td><td>7-12 Ah y panel de 20 W (más en Aysén y Magallanes; ver la sección de energía). Solo para ubicaciones sin electricidad</td><td>$25.000 – $55.000</td></tr>
 <tr><td>Controlador de carga solar PWM/MPPT básico</td><td>Protege la batería de sobrecarga</td><td>$5.000 – $12.000</td></tr>
 <tr><td>Caja estanca IP65 para electrónica</td><td>Protección contra polvo y humedad</td><td>$5.000 – $12.000</td></tr>
 <tr><td>Cables, prensaestopas, conectores resistentes a intemperie</td><td>Consumibles varios</td><td>$4.000 – $8.000</td></tr>
-<tr><td><strong>Total aproximado (sin energía solar)</strong></td><td>&nbsp;</td><td><strong>$40.000 – $90.000</strong></td></tr>
-<tr><td><strong>Total aproximado (con energía solar)</strong></td><td>&nbsp;</td><td><strong>$70.000 – $150.000</strong></td></tr>
+<tr><td><strong>Total aproximado (con fuente de red)</strong></td><td>Todo menos batería, panel y controlador</td><td><strong>$41.500 – $101.000</strong></td></tr>
+<tr><td><strong>Total aproximado (con energía solar)</strong></td><td>Todo menos la fuente de red</td><td><strong>$66.500 – $159.000</strong></td></tr>
 </tbody>
 </table>
 </div>
@@ -344,47 +435,54 @@ details p{padding-top:10px;margin-bottom:0}
 </tbody>
 </table>
 </div>
-<div class="note"><strong>Recomendación práctica:</strong> para la mayoría de los gallineros domésticos con puerta corrediza tipo guillotina (la más común y sencilla de construir), un motor DC de 12V con caja reductora, combinado con un husillo o un sistema de cordón y polea, ofrece la mejor relación entre costo, disponibilidad de repuestos y facilidad de control mediante un driver tipo L298N.</div>
+<div class="note"><strong>Recomendación práctica:</strong> para la mayoría de los gallineros domésticos con puerta corrediza tipo guillotina (la más común y sencilla de construir), un motor DC de 12V con caja reductora, combinado con un husillo o un sistema de cordón y polea, ofrece la mejor relación entre costo, disponibilidad de repuestos y facilidad de control mediante un puente H (TB6612FNG, DRV8871 o el clásico L298N).</div>
+<div class="note"><strong>Husillo o cordón: no es solo cuestión de precio.</strong> Un husillo empuja la puerta hacia abajo y, si es de paso fino (una varilla roscada M8 o un T8 de 2 mm de avance), además es autoblocante: un zorro no puede levantarla desde afuera. Los T8 de 8 mm de avance son más rápidos, pero no bloquean. Si la puerta topa con una gallina, el motor se esfuerza y la corriente sube, que es justo lo que detecta el ACS712. Con cordón y polea la puerta baja por su propio peso: al topar con algo el cordón se afloja y la corriente <em>baja</em>, de modo que la detección por sobrecorriente no funciona al cerrar. En ese caso hace falta otra protección, por ejemplo un borde sensible o una barrera infrarroja en el umbral, y un pestillo que impida levantar la puerta.</div>
 </section>
 
 <section id="circuito">
 <h2>Circuito y conexión de hardware</h2>
-<pre><code>Esquema conceptual de conexion (Arduino/ESP32 + L298N + motor de puerta):
+<pre><code>Esquema de conexion (Arduino Uno/Nano + puente H + motor de puerta)
 
-Arduino 5V/3.3V ---- VCC logica del L298N
-Arduino GND ---------- GND comun (Arduino + L298N + fuente de motor)
-Arduino Pin D8 ------- IN1 del L298N
-Arduino Pin D9 ------- IN2 del L298N
-Arduino Pin D10 ------ ENA del L298N (PWM, control de velocidad)
+Puente H (L298N; con TB6612FNG: PWMA, AIN1, AIN2 y STBY a 5V)
+Arduino 5V ------------ VCC logica del driver (el L298N necesita 5 V, no 3,3 V)
+Arduino GND ----------- GND comun (Arduino + driver + bateria del motor)
+Arduino D7 ------------ IN1
+Arduino D8 ------------ IN2
+Arduino D5 ------------ ENA (PWM; D9 y D10 quedan sin PWM si se usa la libreria Servo)
+Driver OUT1 ----------- ACS712 IP+ ; ACS712 IP- ---- terminal 1 del motor
+Driver OUT2 ----------- terminal 2 del motor
+Driver +12V ----------- positivo de la bateria o fuente de 12 V
 
-L298N OUT1/OUT2 ------ Terminales del motor DC de la puerta
-L298N +12V ----------- Positivo de la bateria/fuente de 12V
+Sensor de luz (LDR):
+Arduino 5V --- LDR --- A0 --- resistencia 10k --- GND
 
-Sensor LDR:
-Arduino 5V --- LDR --- Pin analogico A0 --- Resistencia 10k --- GND
-
-Fines de carrera:
-Pin D2 (INPUT_PULLUP) --- Fin de carrera SUPERIOR --- GND
-Pin D3 (INPUT_PULLUP) --- Fin de carrera INFERIOR --- GND
+Fines de carrera (contacto NA a GND):
+D2 (INPUT_PULLUP) --- fin de carrera SUPERIOR --- GND
+D3 (INPUT_PULLUP) --- fin de carrera INFERIOR --- GND
 
 Sensor de corriente ACS712:
-Arduino 5V --- VCC del ACS712
-Arduino GND -- GND del ACS712
-Arduino Pin A1 --- Salida analogica del ACS712 (en serie con el motor)
+Arduino 5V --- VCC ; GND --- GND ; OUT --- A1
+(sus bornes IP+/IP- van en serie con UN cable del motor: la corriente
+ cambia de signo al invertir el giro, por eso el codigo usa valor absoluto)
 
 Modulo RTC DS3231 (I2C):
-Arduino SDA (A4 en Uno) --- SDA del DS3231
-Arduino SCL (A5 en Uno) --- SCL del DS3231</code></pre>
-<div class="warning"><strong>Aislamiento eléctrico obligatorio:</strong> el motor de la puerta debe alimentarse desde una fuente o batería separada de 12V, nunca directamente desde el pin 5V del Arduino, ya que la corriente de arranque de un motor DC puede superar ampliamente lo que el regulador de la placa puede entregar, dañándola de forma permanente. El driver L298N actúa precisamente como intermediario que aísla la lógica de control (5V, baja corriente) de la etapa de potencia del motor (12V, mayor corriente).</div>
+SDA --- A4 (Uno/Nano) ; SCL --- A5
+
+Comedero: senal del servo --- D9 ; servo 5V desde el convertidor buck, no desde la placa</code></pre>
+<div class="warning"><strong>Aislamiento eléctrico obligatorio:</strong> el motor de la puerta debe alimentarse desde una fuente o batería separada de 12V, nunca directamente desde el pin 5V del Arduino, ya que la corriente de arranque de un motor DC puede superar ampliamente lo que el regulador de la placa puede entregar, dañándola de forma permanente. El puente H actúa precisamente como intermediario entre la lógica de control (5V, baja corriente) y la etapa de potencia del motor (12V, mayor corriente); las tierras sí deben quedar unidas.</div>
+<div class="note"><strong>Si usas un ESP32:</strong> sus entradas analógicas aceptan hasta ~3,1 V, y el ACS712 se alimenta con 5 V y entrega 2,5 V sin corriente, más 0,185 V por amperio. Con 5 A llega a ~3,4 V. Pon un divisor (por ejemplo 10 kΩ y 20 kΩ, que deja la salida en dos tercios) y recalibra el cero, o cambia el ACS712 por un INA219, que mide por I²C con mejor resolución. El L298N sí acepta las señales de 3,3 V del ESP32 en IN1, IN2 y ENA.</div>
 </section>
 
+<div class="note pack-callout"><strong>¿Quieres los horarios de tu ciudad y el programa completo?</strong> El <a href="/producto-digital/pack-gallinero-automatico">Pack Gallinero Automático</a> trae un planificador en Excel con el sol de los 365 días y el cambio de hora, el sketch con reapertura ante obstrucciones y recuperación tras cortes, el comedero calibrado y una guía de 18 páginas, por <span data-price-slug="pack-gallinero-automatico">$7.990</span>.</div>
 <section id="seguridad-obstruccion">
 <h2>Seguridad crítica: detección de obstrucción y protección de las gallinas</h2>
 <p>Esta es, sin lugar a dudas, la sección más importante de todo el proyecto. Una puerta automática mal diseñada puede convertirse en un riesgo real para las propias aves que se supone debe proteger, si no incorpora mecanismos que detecten y respondan ante una obstrucción durante el cierre.</p>
 <ul>
-<li><strong>Sensor de corriente en el motor (ACS712):</strong> cuando la puerta encuentra un obstáculo (una gallina rezagada, una rama, hielo acumulado en invierno), el motor debe hacer más fuerza para seguir moviéndose, lo que se traduce en un aumento medible de la corriente consumida. Monitorear esta corriente en tiempo real permite detectar la obstrucción y detener el motor de inmediato, antes de que la fuerza aplicada cause daño.</li>
+<li><strong>Sensor de corriente en el motor (ACS712):</strong> cuando la puerta encuentra un obstáculo (una gallina rezagada, una rama, hielo acumulado en invierno), el motor debe hacer más fuerza para seguir moviéndose, lo que se traduce en un aumento medible de la corriente consumida. Monitorear esta corriente en tiempo real permite detectar la obstrucción y detener el motor de inmediato, antes de que la fuerza aplicada cause daño. Tres detalles evitan falsas alarmas y alarmas que nunca llegan: <strong>calibrar el cero</strong> del sensor al encender (rara vez es 2,500 V exactos), usar el <strong>valor absoluto</strong> de la corriente (cambia de signo con el sentido de giro) e <strong>ignorar el primer medio segundo</strong> de cada movimiento, cuando el motor arranca y consume varias veces su corriente normal.</li>
+<li><strong>Qué hacer ante una obstrucción al cerrar:</strong> detener el motor no basta, porque una puerta a medio cerrar deja entrar a un zorro y puede seguir apretando a la gallina. Lo correcto es <strong>volver a abrir del todo</strong>, esperar unos minutos, reintentar el cierre y, tras varios intentos fallidos, dejar la puerta abierta y dar una alerta.</li>
 <li><strong>Fines de carrera en ambos extremos:</strong> además de indicar cuándo la puerta llegó completamente abierta o cerrada (evitando forzar el motor contra un tope mecánico), sirven como referencia de posición confiable independiente del conteo de tiempo del motor.</li>
 <li><strong>Velocidad de cierre moderada:</strong> diseñar el sistema de transmisión (relación de reducción del motor, diámetro de la polea) para que el cierre tome varios segundos en vez de ser instantáneo, dando tiempo a que cualquier ave rezagada reaccione y se aparte.</li>
+<li><strong>Recuperación tras un corte de energía:</strong> si al encender ningún fin de carrera está activo, la puerta quedó a medio camino. El programa debe llevarla a la posición que corresponde a la hora: abierta de día y cerrada de noche.</li>
 <li><strong>Retraso de cierre con verificación:</strong> antes de iniciar el cierre nocturno, es recomendable esperar unos minutos adicionales después del horario calculado, dando margen a que todas las gallinas hayan efectivamente ingresado a dormir.</li>
 </ul>
 <div class="warning"><strong>Ninguna automatización reemplaza la supervisión humana periódica.</strong> Especialmente durante las primeras semanas de funcionamiento, se recomienda verificar personalmente que el ciclo de apertura y cierre se completó correctamente y que ninguna ave quedó atrapada o fuera del gallinero. Un sistema de notificación remota (cubierto en la sección de mejoras) ayuda considerablemente a mantener esta supervisión sin necesidad de estar físicamente presente.</div>
@@ -392,143 +490,155 @@ Arduino SCL (A5 en Uno) --- SCL del DS3231</code></pre>
 
 <section id="codigo-puerta">
 <h2>Código: control de la puerta con máquina de estados</h2>
-<p>El siguiente código integra el RTC, el sensor de luz, los fines de carrera y la detección de corriente en una máquina de estados no bloqueante, siguiendo el mismo patrón robusto usado en proyectos de temporización crítica.</p>
+<p>El siguiente código integra el RTC, el sensor de luz, los fines de carrera y la detección de corriente en una máquina de estados no bloqueante. Usa una tabla mensual de amanecer y atardecer (la de Santiago, en hora estándar), confirma la luz durante tres minutos, vuelve a abrir y reintenta ante una obstrucción, decide la posición al encender y activa el <em>watchdog</em> para reiniciar la placa si el programa se cuelga. Compila para Arduino Uno y Nano con la librería RTClib de Adafruit.</p>
 <pre><code>#include &lt;Wire.h&gt;
 #include &lt;RTClib.h&gt;
+#include &lt;avr/wdt.h&gt;
 
-RTC_DS3231 rtc;
+RTC_DS3231 rtc;   // guarda HORA ESTANDAR (UTC-4 todo el ano en Chile continental)
 
-const int PIN_MOTOR_IN1 = 8;
-const int PIN_MOTOR_IN2 = 9;
-const int PIN_MOTOR_ENA = 10;
-const int PIN_LDR       = A0;
-const int PIN_CORRIENTE = A1;
-const int PIN_FIN_SUP   = 2;
-const int PIN_FIN_INF   = 3;
+// ENA en D5: si sumas el servo del comedero, la libreria Servo anula el PWM de D9 y D10
+const uint8_t PIN_ENA = 5, PIN_IN1 = 7, PIN_IN2 = 8;
+const uint8_t PIN_LDR = A0, PIN_CORRIENTE = A1;
+const uint8_t PIN_FIN_SUP = 2, PIN_FIN_INF = 3;
 
-const int UMBRAL_LUZ_ABRIR  = 400; // ajustar segun calibracion del LDR
+const int UMBRAL_LUZ_ABRIR  = 400;              // calibrar con tu LDR
 const int UMBRAL_LUZ_CERRAR = 150;
-const float UMBRAL_CORRIENTE_BLOQUEO = 2.2; // amperios, ajustar segun el motor
+const unsigned long LUZ_SOSTENIDA_MS = 180000;  // la condicion debe durar 3 min
+const float SENSIBILIDAD_V_A = 0.185;           // ACS712-05B (20A: 0.100, 30A: 0.066)
+const float UMBRAL_CORRIENTE = 0.40;            // 1,5-2 veces la corriente normal de marcha
+const unsigned long BLANKING_MS = 500;          // ignora el pico de arranque del motor
+const unsigned long TIMEOUT_MOVIMIENTO = 45000; // recorrido medido + 40 % (30 s -&gt; 45 s)
+const unsigned long ESPERA_REINTENTO = 240000;  // 4 min antes de volver a intentar cerrar
+const uint8_t MAX_REINTENTOS = 4;
 
-enum EstadoPuerta { CERRADA, ABRIENDO, ABIERTA, CERRANDO, BLOQUEADA };
-EstadoPuerta estadoPuerta = CERRADA;
+// Amanecer y atardecer del dia 15 de cada mes en Santiago, hora estandar UTC-4,
+// en minutos desde medianoche. Recalcula para tu ciudad (algoritmo NOAA).
+const int AMANECER[12]  = {349, 379, 402, 425, 447, 465, 465, 441, 402, 361, 332, 327};
+const int ATARDECER[12] = {1196, 1175, 1141, 1100, 1071, 1062, 1073, 1094, 1114, 1135, 1163, 1188};
 
-unsigned long tiempoInicioMovimiento = 0;
-const unsigned long TIMEOUT_MOVIMIENTO = 20000; // 20s maximo antes de asumir fallo
+enum Estado { CERRADA, ABRIENDO, ABIERTA, CERRANDO, ESPERA, FALLA };
+Estado estado = CERRADA;
+unsigned long tMovimiento = 0, tEspera = 0, tLuz = 0, tOscuro = 0;
+bool reabriendo = false;
+uint8_t reintentos = 0;
+int ceroADC = 512;
+float corrienteFiltrada = 0;
 
-void detenerMotor() {
-  digitalWrite(PIN_MOTOR_IN1, LOW);
-  digitalWrite(PIN_MOTOR_IN2, LOW);
-  analogWrite(PIN_MOTOR_ENA, 0);
+void motor(int dir) {  // 1 sube, -1 baja, 0 para
+  digitalWrite(PIN_IN1, dir &gt; 0);
+  digitalWrite(PIN_IN2, dir &lt; 0);
+  analogWrite(PIN_ENA, dir ? 200 : 0);
 }
 
-void moverMotorArriba() {
-  digitalWrite(PIN_MOTOR_IN1, HIGH);
-  digitalWrite(PIN_MOTOR_IN2, LOW);
-  analogWrite(PIN_MOTOR_ENA, 180);
+float corrienteMotor() {
+  long suma = 0;
+  for (int i = 0; i &lt; 16; i++) suma += analogRead(PIN_CORRIENTE);
+  float volt = (suma / 16.0 - ceroADC) * 5.0 / 1023.0;
+  return fabs(volt / SENSIBILIDAD_V_A);  // abs: el signo cambia con el sentido de giro
 }
 
-void moverMotorAbajo() {
-  digitalWrite(PIN_MOTOR_IN1, LOW);
-  digitalWrite(PIN_MOTOR_IN2, HIGH);
-  analogWrite(PIN_MOTOR_ENA, 180);
+void mover(bool subir) {
+  motor(subir ? 1 : -1);
+  tMovimiento = millis();
+  corrienteFiltrada = 0;
+  estado = subir ? ABRIENDO : CERRANDO;
 }
 
-float leerCorrienteMotor() {
-  int lectura = analogRead(PIN_CORRIENTE);
-  float voltaje = (lectura / 1023.0) * 5.0;
-  return (voltaje - 2.5) / 0.185; // formula tipica para ACS712 de 5A
-}
-
-bool dentroDeVentanaHoraria(DateTime ahora, int horaIni, int horaFin) {
-  int h = ahora.hour();
-  return (h &gt;= horaIni &amp;&amp; h &lt; horaFin);
+// Devuelve true mientras el movimiento sigue en curso
+bool vigilar(bool subiendo) {
+  unsigned long t = millis() - tMovimiento;
+  if (digitalRead(subiendo ? PIN_FIN_SUP : PIN_FIN_INF) == LOW) {
+    motor(0);
+    estado = subiendo ? ABIERTA : CERRADA;
+    return false;
+  }
+  if (t &gt; TIMEOUT_MOVIMIENTO) { motor(0); estado = FALLA; return false; }
+  if (t &lt; BLANKING_MS) return true;
+  corrienteFiltrada = corrienteFiltrada * 0.7 + corrienteMotor() * 0.3;
+  if (corrienteFiltrada &gt; UMBRAL_CORRIENTE) {
+    motor(0);
+    if (subiendo) { estado = FALLA; return false; }  // no puede ni abrir: revisar
+    reintentos++;           // obstruccion al cerrar: abrir DEL TODO y reintentar
+    reabriendo = true;
+    delay(150);
+    mover(true);
+    return false;
+  }
+  return true;
 }
 
 void setup() {
+  MCUSR = 0;
+  wdt_disable();
   Serial.begin(9600);
-  pinMode(PIN_MOTOR_IN1, OUTPUT);
-  pinMode(PIN_MOTOR_IN2, OUTPUT);
-  pinMode(PIN_MOTOR_ENA, OUTPUT);
-  pinMode(PIN_FIN_SUP, INPUT_PULLUP);
-  pinMode(PIN_FIN_INF, INPUT_PULLUP);
-
+  pinMode(PIN_IN1, OUTPUT); pinMode(PIN_IN2, OUTPUT); pinMode(PIN_ENA, OUTPUT);
+  pinMode(PIN_FIN_SUP, INPUT_PULLUP); pinMode(PIN_FIN_INF, INPUT_PULLUP);
+  motor(0);
   if (!rtc.begin()) {
     Serial.println("Error: RTC no detectado");
     while (1) delay(1000);
   }
+  // Cero del ACS712 con el motor detenido (no siempre es exactamente 2,5 V)
+  delay(200);
+  long suma = 0;
+  for (int i = 0; i &lt; 256; i++) suma += analogRead(PIN_CORRIENTE);
+  ceroADC = suma / 256;
 
-  // Si el estado inicial de los fines de carrera indica puerta cerrada, mantener CERRADA
-  if (digitalRead(PIN_FIN_SUP) == LOW) estadoPuerta = ABIERTA;
+  // Arranque: si ningun fin de carrera esta activo, llevar la puerta a la posicion
+  // que corresponde a la hora (abierta de dia, cerrada de noche)
+  DateTime a = rtc.now();
+  int m = a.hour() * 60 + a.minute(), mes = a.month() - 1;
+  if (digitalRead(PIN_FIN_SUP) == LOW) estado = ABIERTA;
+  else if (digitalRead(PIN_FIN_INF) == LOW) estado = CERRADA;
+  else mover(m &gt;= AMANECER[mes] + 60 &amp;&amp; m &lt; ATARDECER[mes]);
+  wdt_enable(WDTO_8S);   // reinicia la placa si el programa se cuelga
 }
 
 void loop() {
+  wdt_reset();
   DateTime ahora = rtc.now();
+  int m = ahora.hour() * 60 + ahora.minute();
+  int amanecer = AMANECER[ahora.month() - 1], atardecer = ATARDECER[ahora.month() - 1];
+
+  // Luz u oscuridad SOSTENIDA (un foco o un relampago no bastan)
   int luz = analogRead(PIN_LDR);
-  float corriente = leerCorrienteMotor();
+  if (luz &lt;= UMBRAL_LUZ_ABRIR) tLuz = millis();
+  if (luz &gt;= UMBRAL_LUZ_CERRAR) tOscuro = millis();
+  bool hayLuz = millis() - tLuz &gt; LUZ_SOSTENIDA_MS;
+  bool hayOscuro = millis() - tOscuro &gt; LUZ_SOSTENIDA_MS;
 
-  switch (estadoPuerta) {
+  bool ventanaApertura = m &gt;= amanecer - 20 &amp;&amp; m &lt; atardecer;
+  bool aperturaForzada = m &gt;= amanecer + 60 &amp;&amp; m &lt; atardecer;  // respaldo si el LDR falla
+  bool ventanaCierre = m &gt;= atardecer + 15;
+  bool cierreForzado = m &gt;= atardecer + 45 || m &lt; amanecer - 20; // ~fin del crepusculo civil
 
+  switch (estado) {
     case CERRADA:
-      // Ventana horaria de manana + confirmacion de luz real
-      if (dentroDeVentanaHoraria(ahora, 6, 10) &amp;&amp; luz &gt; UMBRAL_LUZ_ABRIR) {
-        moverMotorArriba();
-        tiempoInicioMovimiento = millis();
-        estadoPuerta = ABRIENDO;
-      }
+      if ((ventanaApertura &amp;&amp; hayLuz) || aperturaForzada) mover(true);
       break;
-
     case ABRIENDO:
-      if (corriente &gt; UMBRAL_CORRIENTE_BLOQUEO) {
-        detenerMotor();
-        estadoPuerta = BLOQUEADA;
-        break;
-      }
-      if (digitalRead(PIN_FIN_SUP) == LOW) {
-        detenerMotor();
-        estadoPuerta = ABIERTA;
-      } else if (millis() - tiempoInicioMovimiento &gt; TIMEOUT_MOVIMIENTO) {
-        detenerMotor();
-        estadoPuerta = BLOQUEADA; // no llego al fin de carrera a tiempo
+      if (!vigilar(true) &amp;&amp; estado == ABIERTA &amp;&amp; reabriendo) {
+        if (reintentos &gt; MAX_REINTENTOS) estado = FALLA;   // queda ABIERTA: alertar
+        else { tEspera = millis(); estado = ESPERA; }
       }
       break;
-
     case ABIERTA:
-      // Ventana horaria de tarde/noche + confirmacion de oscuridad real
-      if (dentroDeVentanaHoraria(ahora, 18, 23) &amp;&amp; luz &lt; UMBRAL_LUZ_CERRAR) {
-        moverMotorAbajo();
-        tiempoInicioMovimiento = millis();
-        estadoPuerta = CERRANDO;
-      }
+      if ((ventanaCierre &amp;&amp; hayOscuro) || cierreForzado) { reabriendo = false; reintentos = 0; mover(false); }
       break;
-
     case CERRANDO:
-      if (corriente &gt; UMBRAL_CORRIENTE_BLOQUEO) {
-        detenerMotor();
-        moverMotorArriba(); // revertir levemente por seguridad ante obstruccion
-        delay(500);
-        detenerMotor();
-        estadoPuerta = BLOQUEADA;
-        break;
-      }
-      if (digitalRead(PIN_FIN_INF) == LOW) {
-        detenerMotor();
-        estadoPuerta = CERRADA;
-      } else if (millis() - tiempoInicioMovimiento &gt; TIMEOUT_MOVIMIENTO) {
-        detenerMotor();
-        estadoPuerta = BLOQUEADA;
-      }
+      vigilar(false);
+      if (estado == CERRADA) { reabriendo = false; reintentos = 0; }
       break;
-
-    case BLOQUEADA:
-      // Estado de seguridad: requiere reinicio manual o revision
-      detenerMotor();
-      Serial.println("ALERTA: puerta bloqueada, revisar mecanismo");
-      delay(5000);
+    case ESPERA:
+      if (millis() - tEspera &gt; ESPERA_REINTENTO) mover(false);
+      break;
+    case FALLA:
+      motor(0);   // alerta: zumbador, LED o mensaje (ver Mejoras). Rearme manual.
       break;
   }
 }</code></pre>
-<div class="note"><strong>Sobre los umbrales del código:</strong> tanto <code>UMBRAL_LUZ_ABRIR</code>/<code>UMBRAL_LUZ_CERRAR</code> como <code>UMBRAL_CORRIENTE_BLOQUEO</code> deben calibrarse empíricamente en tu instalación específica, observando los valores reales que reporta el sensor en condiciones normales de operación antes de fijar los umbrales definitivos.</div>
+<div class="note"><strong>Sobre los umbrales del código:</strong> tanto <code>UMBRAL_LUZ_ABRIR</code>/<code>UMBRAL_LUZ_CERRAR</code> como <code>UMBRAL_CORRIENTE</code> y <code>TIMEOUT_MOVIMIENTO</code> deben calibrarse en tu instalación: mide la lectura del LDR al amanecer y al anochecer, la corriente normal de marcha (sin el pico de arranque) y el tiempo de un recorrido completo, y fija el umbral de corriente en 1,5 a 2 veces la de marcha. La tabla mensual está calculada para Santiago: en otra ciudad, recalcúlala o usa el cálculo solar directo en la placa. Ojo con el Arduino Nano con <em>bootloader</em> antiguo: el <em>watchdog</em> lo deja reiniciándose en bucle; elige el bootloader nuevo (Optiboot) al cargar.</div>
 </section>
 
 
@@ -540,10 +650,11 @@ void loop() {
 <caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Consideraciones de diseño para el mecanismo dispensador.</caption>
 <thead><tr><th>Aspecto</th><th>Recomendación</th></tr></thead>
 <tbody>
+<tr><td>Ración diaria</td><td>Una gallina ponedora come del orden de 100–125 g de alimento al día, según raza, tamaño y temperatura. Seis gallinas son unos 0,7 kg diarios</td></tr>
 <tr><td>Frecuencia de dispensación</td><td>2-3 veces al día en cantidades moderadas, mejor que una sola dispensación grande</td></tr>
 <tr><td>Ángulo de la tolva</td><td>Al menos 45-60° respecto a la horizontal, para evitar que el alimento se compacte y no fluya</td></tr>
 <tr><td>Protección contra humedad</td><td>Tapa superior de la tolva obligatoria; el alimento húmedo se apelmaza y bloquea la compuerta</td></tr>
-<tr><td>Calibración de cantidad</td><td>Determinar empíricamente el tiempo de apertura necesario pesando el alimento dispensado en pruebas repetidas</td></tr>
+<tr><td>Calibración de cantidad</td><td>Medir cuántos gramos caen por segundo (promedio de varias pruebas pesadas) y dividir la ración por ese caudal para obtener el tiempo de apertura</td></tr>
 <tr><td>Protección contra roedores</td><td>Bandeja de recepción con acceso limitado, evitar dejar grandes cantidades expuestas por largos periodos</td></tr>
 </tbody>
 </table>
@@ -552,65 +663,67 @@ void loop() {
 
 <section id="codigo-comedero">
 <h2>Código: dispensador de alimento programado</h2>
-<pre><code>#include &lt;Servo.h&gt;
+<p>El dispensador no debe usar <code>delay()</code>: si este código se une al de la puerta, durante esos segundos nadie vigilaría la corriente del motor. Esta versión abre, cuenta el tiempo con <code>millis()</code>, cierra y desconecta el servo para que no vibre ni consuma. Va en D9 porque la librería Servo ya ocupa el temporizador de D9 y D10 en el Uno.</p>
+<pre><code>#include &lt;Wire.h&gt;
 #include &lt;RTClib.h&gt;
-#include &lt;Wire.h&gt;
+#include &lt;Servo.h&gt;
 
 RTC_DS3231 rtc;
 Servo servoComedero;
 
-const int PIN_SERVO = 6;
+const int PIN_SERVO = 9;   // D9: el PWM de D9/D10 ya lo ocupa la libreria Servo
 const int ANGULO_CERRADO = 0;
 const int ANGULO_ABIERTO = 70;
-const unsigned long DURACION_APERTURA_MS = 2500; // calibrar segun cantidad deseada
+const unsigned long DURACION_APERTURA_MS = 2500;  // calibrar pesando lo que cae
 
-// Horarios de dispensacion (hora, minuto)
-const int horariosComida[3][2] = {
-  {7, 30},
-  {13, 0},
-  {18, 0}
-};
-bool yaDispensadoHoy[3] = {false, false, false};
-int ultimoDiaRevisado = -1;
+// Horarios (hora, minuto) en la misma hora que guarda el RTC
+const int horariosComida[3][2] = { {7, 30}, {13, 0}, {18, 0} };
+int diaDispensado[3] = {-1, -1, -1};
 
-void dispensarAlimento() {
+uint8_t paso = 0;          // 0 reposo, 1 compuerta abierta, 2 cerrando
+unsigned long tPaso = 0;
+
+void dispensar() {
+  servoComedero.attach(PIN_SERVO);
   servoComedero.write(ANGULO_ABIERTO);
-  delay(DURACION_APERTURA_MS); // aceptable aqui por ser una accion corta y aislada
-  servoComedero.write(ANGULO_CERRADO);
+  tPaso = millis();
+  paso = 1;
 }
 
 void setup() {
   Serial.begin(9600);
-  servoComedero.attach(PIN_SERVO);
-  servoComedero.write(ANGULO_CERRADO);
-
   if (!rtc.begin()) {
     Serial.println("Error: RTC no detectado");
     while (1) delay(1000);
   }
+  // No repetir raciones cuya hora ya paso si la placa se reinicia
+  DateTime a = rtc.now();
+  for (int i = 0; i &lt; 3; i++)
+    if (a.hour() * 60 + a.minute() &gt; horariosComida[i][0] * 60 + horariosComida[i][1] + 1) diaDispensado[i] = a.day();
 }
 
 void loop() {
   DateTime ahora = rtc.now();
+  int m = ahora.hour() * 60 + ahora.minute();
 
-  // Reiniciar las banderas de dispensacion al cambiar de dia
-  if (ahora.day() != ultimoDiaRevisado) {
-    for (int i = 0; i &lt; 3; i++) yaDispensadoHoy[i] = false;
-    ultimoDiaRevisado = ahora.day();
-  }
-
-  for (int i = 0; i &lt; 3; i++) {
-    if (!yaDispensadoHoy[i] &amp;&amp;
-        ahora.hour() == horariosComida[i][0] &amp;&amp;
-        ahora.minute() == horariosComida[i][1]) {
-      dispensarAlimento();
-      yaDispensadoHoy[i] = true;
-      Serial.print("Alimento dispensado, horario: ");
-      Serial.println(i);
+  if (paso == 0) {
+    for (int i = 0; i &lt; 3; i++) {
+      int h = horariosComida[i][0] * 60 + horariosComida[i][1];
+      if (diaDispensado[i] != ahora.day() &amp;&amp; m &gt;= h &amp;&amp; m &lt;= h + 1) {
+        diaDispensado[i] = ahora.day();
+        dispensar();
+        Serial.print("Alimento dispensado, horario ");
+        Serial.println(i);
+      }
     }
+  } else if (paso == 1 &amp;&amp; millis() - tPaso &gt;= DURACION_APERTURA_MS) {
+    servoComedero.write(ANGULO_CERRADO);   // sin delay(): la puerta sigue vigilada
+    tPaso = millis();
+    paso = 2;
+  } else if (paso == 2 &amp;&amp; millis() - tPaso &gt;= 600) {
+    servoComedero.detach();                 // sin pulsos el servo no vibra ni consume
+    paso = 0;
   }
-
-  delay(1000); // revision cada segundo es suficiente para este proposito
 }</code></pre>
 </section>
 
@@ -622,13 +735,16 @@ void loop() {
 <caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Dimensionamiento orientativo de un sistema solar básico para este proyecto.</caption>
 <thead><tr><th>Componente</th><th>Especificación orientativa</th><th>Función</th></tr></thead>
 <tbody>
-<tr><td>Batería</td><td>Plomo-ácido sellada (AGM/gel) 12V, 7-12Ah</td><td>Almacena energía para varios días sin sol directo</td></tr>
-<tr><td>Panel solar</td><td>10-20W, policristalino o monocristalino</td><td>Recarga la batería durante el día</td></tr>
+<tr><td>Batería</td><td>Plomo-ácido sellada (AGM/gel) 12V, 7-12Ah</td><td>Para no acortar su vida conviene usar solo la mitad: 7 Ah dan unos 3,5 Ah útiles</td></tr>
+<tr><td>Panel solar</td><td>20 W en la mayor parte del país; 30-50 W en Aysén y Magallanes</td><td>Recarga la batería durante el día</td></tr>
 <tr><td>Controlador de carga</td><td>PWM básico o MPPT (más eficiente)</td><td>Evita sobrecarga y descarga profunda de la batería</td></tr>
 <tr><td>Regulador de voltaje para el microcontrolador</td><td>Módulo buck 12V a 5V</td><td>Alimenta el Arduino/ESP32 de forma estable desde la batería de 12V</td></tr>
 </tbody>
 </table>
 </div>
+<h3>Cuánto consume de verdad</h3>
+<p>El motor trabaja unos 30 segundos al día y casi no pesa en el balance. Lo que agota la batería es lo que queda encendido las 24 horas. Un Arduino Uno consume unos 45–50 mA (algunas mediciones llegan a 80 mA), el ACS712 unos 10 mA y el L298N varios mA más, aun sin mover el motor, además de los LED de los módulos. A través de un convertidor buck eso equivale a unos <strong>40 mA desde la batería de 12 V, cerca de 1 Ah por día</strong>. Una batería de 7 Ah, usando la mitad, alcanza para unos <strong>3 días sin sol</strong>, no para una autonomía indefinida.</p>
+<p>El panel debe reponer ese amperio-hora diario en el peor mes. En la zona central, un panel de 20 W lo hace con holgura incluso en junio. En Magallanes, en invierno, apenas empata: allí conviene un panel de 30–50 W, una batería mayor o, mejor aún, bajar el consumo. Un Pro Mini sin LED de encendido gasta pocos mA, el TB6612FNG tiene un modo de reposo de microamperios, y un ESP32 puede dormir entre revisiones.</p>
 <div class="note"><strong>Optimización de consumo con ESP32:</strong> si se usa un ESP32 en vez de un Arduino Uno, es posible aprovechar sus modos de <em>deep sleep</em> para reducir drásticamente el consumo entre verificaciones periódicas, despertando el microcontrolador solo cada pocos minutos para revisar la hora y el sensor de luz, en vez de mantenerlo activo permanentemente. Esto extiende considerablemente la autonomía del sistema en instalaciones alimentadas exclusivamente por batería y panel solar.</div>
 </section>
 
@@ -653,6 +769,10 @@ void loop() {
 <tr><td>La puerta abre o cierra a horas incorrectas</td><td>RTC descalibrado, zona horaria mal configurada, umbral de luz mal calibrado</td><td>Verificar hora del RTC contra un reloj confiable, recalibrar umbrales del LDR</td></tr>
 <tr><td>El motor se detiene siempre antes de llegar al fin de carrera</td><td>Umbral de corriente de bloqueo demasiado bajo, fricción excesiva en el mecanismo</td><td>Recalibrar el umbral de corriente, lubricar o ajustar la guía mecánica de la puerta</td></tr>
 <tr><td>El sistema queda en estado BLOQUEADA sin razón aparente</td><td>Timeout de movimiento demasiado ajustado para la velocidad real del motor</td><td>Aumentar TIMEOUT_MOVIMIENTO según el tiempo real medido del recorrido completo</td></tr>
+<tr><td>La puerta queda BLOQUEADA o en FALLA apenas arranca el motor</td><td>El pico de arranque del motor supera el umbral de corriente</td><td>Ignorar el primer medio segundo de cada movimiento y promediar varias lecturas</td></tr>
+<tr><td>Detecta obstrucciones al subir, pero nunca al bajar</td><td>La corriente medida es negativa en un sentido de giro, o la puerta baja por gravedad con cordón</td><td>Usar el valor absoluto de la corriente; con cordón y polea, agregar un borde sensible o una barrera infrarroja</td></tr>
+<tr><td>Desde septiembre abre y cierra una hora corrida</td><td>El RTC guarda la hora legal y no aplica el cambio de horario</td><td>Guardar hora estándar o UTC en el DS3231 y aplicar el desfase de la zona en el programa</td></tr>
+<tr><td>Con ESP32 la corriente medida se satura o es errática</td><td>La salida de 5 V del ACS712 supera el rango del ADC de 3,3 V</td><td>Divisor de voltaje y recalibración del cero, o cambiar a un INA219 por I²C</td></tr>
 <tr><td>El comedero dispensa cantidades inconsistentes</td><td>Alimento humedecido y apelmazado, ángulo de la tolva insuficiente</td><td>Verificar sellado de la tapa superior, aumentar el ángulo de inclinación de la tolva</td></tr>
 <tr><td>El sistema se reinicia solo de forma intermitente</td><td>Caída de voltaje al activar el motor, batería insuficientemente dimensionada</td><td>Separar la alimentación lógica de la de potencia, verificar capacidad de la batería/fuente</td></tr>
 <tr><td>La batería no dura lo esperado en instalación solar</td><td>Panel subdimensionado, controlador de carga defectuoso, consumo en reposo alto</td><td>Recalcular dimensionamiento solar, usar modos de bajo consumo si se usa ESP32</td></tr>
@@ -668,7 +788,7 @@ void loop() {
 <li><strong>Cámara de verificación:</strong> una pequeña cámara ESP32-CAM apuntando hacia la puerta permite confirmar visualmente, de forma remota, que el cierre nocturno se realizó correctamente y que ninguna gallina quedó fuera.</li>
 <li><strong>Registro de datos (logging) en tarjeta SD:</strong> guardar un historial de horarios de apertura/cierre, lecturas de luz y eventos de dispensación de alimento, útil para detectar patrones o anomalías a lo largo del tiempo.</li>
 <li><strong>Sensor de temperatura y humedad interior:</strong> agregar un DHT22 dentro del gallinero para monitorear condiciones ambientales, relevante especialmente en climas con inviernos rigurosos.</li>
-<li><strong>Cálculo automático de hora solar por coordenadas GPS:</strong> implementar el algoritmo de cálculo de amanecer/atardecer basado en latitud y longitud, eliminando la necesidad de ajustar manualmente las ventanas horarias según la estación del año.</li>
+<li><strong>Cálculo de hora solar en la propia placa:</strong> en vez de la tabla mensual, implementar el algoritmo de amanecer y atardecer de la NOAA con la latitud y longitud del gallinero. Así cada día se usa su propia hora, sin redondear por mes, y el programa sirve para cualquier ciudad sin recalcular nada.</li>
 </ul>
 </section>
 
@@ -682,8 +802,8 @@ void loop() {
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
 <details><summary>¿Es mejor usar un sensor de luz (LDR) o un reloj RTC para abrir la puerta del gallinero?</summary><p>Cada enfoque tiene una debilidad distinta que conviene compensar combinándolos. Un sensor de luz (LDR) reacciona a la luminosidad real del ambiente, lo que es ideal en teoría porque las gallinas se guían naturalmente por la luz, pero es vulnerable a falsos positivos: una noche de luna llena muy intensa, la luz de un poste cercano, o una tormenta que oscurece el cielo a media tarde pueden activar la puerta en el momento incorrecto. Un reloj de tiempo real (RTC) con cálculo de hora de amanecer/atardecer es mucho más predecible y no se deja engañar por luces artificiales, pero no se adapta a cambios súbitos de clima, como un eclipse parcial o una tormenta severa a mediodía. La solución más robusta usada en proyectos serios es combinar ambos: el RTC define una ventana de tiempo razonable alrededor del amanecer y el atardecer, y dentro de esa ventana, el sensor LDR confirma la condición real de luz antes de accionar el motor.</p></details>
-<details><summary>¿Cómo evito que la puerta automática aplaste a una gallina que esté cruzando en el momento equivocado?</summary><p>La protección más efectiva combina varias capas de seguridad en el software y el hardware. En el software, se debe monitorear el consumo de corriente del motor mediante un sensor de corriente (como el módulo ACS712): un aumento súbito de corriente durante el movimiento de la puerta indica que algo está bloqueando su recorrido, y el sistema debe detener inmediatamente el motor e idealmente revertir el movimiento. En el hardware, es recomendable diseñar la puerta con un mecanismo de cierre relativamente lento (varios segundos, no un cierre brusco e instantáneo) y, si es posible, con un borde de contacto blando en la parte inferior. Ninguna de estas medidas sustituye una supervisión periódica del sistema, especialmente durante las primeras semanas de uso.</p></details>
-<details><summary>¿Cuánto tiempo dura la batería de un gallinero automático alimentado por panel solar?</summary><p>Depende del tamaño de la batería, la eficiencia del panel solar, y la frecuencia de uso de los actuadores, pero como referencia orientativa: un sistema con microcontrolador de bajo consumo en modo de reposo profundo (deep sleep) entre operaciones, alimentado por una batería de plomo-ácido sellada de 12V y 7Ah junto con un panel solar de 10-20W, típicamente mantiene el sistema funcionando de forma autónoma de manera indefinida en la mayoría de las ubicaciones con exposición solar razonable, ya que el consumo real de energía se concentra en dos breves períodos diarios de accionamiento del motor, mientras el resto del día el sistema permanece en un estado de consumo mínimo.</p></details>
+<details><summary>¿Cómo evito que la puerta automática aplaste a una gallina que esté cruzando en el momento equivocado?</summary><p>La protección más efectiva combina varias capas de seguridad en el software y el hardware. En el software, se debe monitorear el consumo de corriente del motor mediante un sensor de corriente (como el módulo ACS712): un aumento súbito de corriente durante el movimiento de la puerta indica que algo está bloqueando su recorrido, y el sistema debe detener el motor, volver a abrir la puerta por completo y reintentar el cierre unos minutos después. Esto solo funciona si la puerta es empujada hacia abajo (por ejemplo, con un husillo): si baja por su propio peso colgada de un cordón, la corriente cae al topar con el ave, y hace falta un borde sensible o una barrera infrarroja. En el hardware, es recomendable diseñar la puerta con un mecanismo de cierre relativamente lento (varios segundos, no un cierre brusco e instantáneo) y, si es posible, con un borde de contacto blando en la parte inferior. Ninguna de estas medidas sustituye una supervisión periódica del sistema, especialmente durante las primeras semanas de uso.</p></details>
+<details><summary>¿Cuánto tiempo dura la batería de un gallinero automático alimentado por panel solar?</summary><p>Depende sobre todo de lo que queda encendido las 24 horas, no del motor, que trabaja menos de un minuto al día. Con un Arduino Uno, un L298N y un ACS712 siempre activos, el consumo ronda los 40 mA a 12 V, cerca de 1 Ah por día. Una batería de plomo-ácido de 7 Ah, usando solo la mitad para no acortar su vida, da unos 3 días sin sol. Un panel de 20 W repone ese consumo con holgura en la zona central incluso en invierno. En Aysén y Magallanes, en junio, apenas empata: ahí conviene un panel de 30–50 W, una batería mayor o bajar el consumo con una placa sin LED, un driver con modo de reposo o un ESP32 en <em>deep sleep</em>. La autonomía es indefinida solo si el panel repone el consumo diario en el peor mes del año.</p></details>
 <details><summary>¿Qué pasa si se corta la energía o falla el sistema y la puerta queda abierta toda la noche?</summary><p>Es el escenario de falla más peligroso del proyecto, ya que expone a las gallinas a depredadores nocturnos durante horas. Se recomienda implementar múltiples salvaguardas: una función de watchdog timer por software que reinicie el microcontrolador si detecta que el programa se congeló, una batería de respaldo dimensionada con margen suficiente para varios días sin sol directo, y, para quienes buscan la máxima tranquilidad, un mecanismo de cierre manual de emergencia accesible desde el exterior del gallinero que no dependa de ningún componente electrónico. Algunos proyectos avanzados añaden también notificaciones remotas (vía ESP32 y una app o Telegram) que alertan al dueño si la puerta no completó su ciclo de cierre esperado.</p></details>
 <details><summary>¿El comedero automático puede sobrealimentar a las gallinas o desperdiciar alimento?</summary><p>Sí, si no se dimensiona correctamente la cantidad dispensada por ciclo y la frecuencia de las dispensaciones. Un dispensador basado en un servo o motor que gira una compuerta calibrada por tiempo (por ejemplo, 2 segundos de apertura) debe probarse empíricamente pesando el alimento resultante, ya que la cantidad real depende de la granulometría del alimento, la humedad ambiental y el diseño específico de la tolva. Se recomienda comenzar con dispensaciones pequeñas y frecuentes (por ejemplo, tres veces al día) en vez de una sola dispensación grande, tanto para reducir el desperdicio por derrame como para minimizar el atractivo del comedero para roedores y aves silvestres que podrían acudir a una gran cantidad de alimento expuesto de una sola vez.</p></details>
 <details><summary>¿Necesito saber programar para automatizar mi gallinero, o existen kits comerciales listos para usar?</summary><p>Existen kits comerciales de puertas automáticas para gallinero (algunos con sensor de luz integrado y motor ya ensamblado) que no requieren ningún conocimiento de programación y son una opción perfectamente válida para quien solo busca resolver el problema sin construir nada. La ventaja de un proyecto DIY con Arduino o ESP32, como el que describe esta guía, es la posibilidad de personalizar completamente el comportamiento (ventanas horarias, integración con el comedero, notificaciones remotas, registro de datos), a un costo generalmente menor que los kits comerciales de gama media-alta, a cambio de requerir conocimientos básicos de programación y electrónica que esta misma guía ayuda a desarrollar.</p></details>
@@ -709,10 +829,15 @@ void loop() {
 <p style="font-size:.9rem;color:#57534a;">Estas referencias sustentan los conceptos técnicos generales de la guía. Se recomienda consultar siempre la hoja de datos específica de cada componente antes de dimensionar el sistema definitivo.</p>
 <ul>
 <li><a href="https://www.arduino.cc/reference/en/libraries/rtclib/" target="_blank" rel="noopener noreferrer">Arduino Library Reference — RTClib para módulos DS3231/DS1307</a></li>
-<li><a href="https://www.sparkfun.com/products/8883" target="_blank" rel="noopener noreferrer">SparkFun — Referencia técnica del módulo sensor de corriente ACS712</a></li>
+<li><a href="https://reference.arduino.cc/reference/en/libraries/servo" target="_blank" rel="noopener noreferrer">Arduino — Librería Servo (anula el PWM de D9 y D10 en placas que no son Mega)</a></li>
+<li><a href="https://www.allegromicro.com/en/products/sense/current-sensor-ics/zero-to-fifty-amp-integrated-conductor-sensor-ics/acs712" target="_blank" rel="noopener noreferrer">Allegro MicroSystems — Sensor de corriente ACS712 (hoja de datos)</a></li>
 <li><a href="https://www.st.com/resource/en/datasheet/l298.pdf" target="_blank" rel="noopener noreferrer">STMicroelectronics — Hoja de datos oficial del driver de motor L298</a></li>
+<li><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" target="_blank" rel="noopener noreferrer">NOAA Global Monitoring Laboratory — Detalles del cálculo solar (amanecer, atardecer y crepúsculos)</a></li>
+<li><a href="https://www.pauta.cl/dato-en-pauta/2026/08/24/cambio-de-hora-en-chile-que-hacer-con-los-relojes-este-sabado-5-de-septiembre.html" target="_blank" rel="noopener noreferrer">Pauta — Cambio de hora en Chile del 5 de septiembre de 2026 y regiones que mantienen UTC−3</a></li>
+<li><a href="https://profilesolar.com/countries/CL/" target="_blank" rel="noopener noreferrer">Profile Solar — Producción fotovoltaica estimada por ciudad y estación en Chile</a></li>
+<li><a href="https://www.engormix.com/avicultura/nutricion-ponedoras/cantidad-alimento-diario-gallinas_f21730/" target="_blank" rel="noopener noreferrer">Engormix — Cantidad de alimento diario por gallina ponedora</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 23 de octubre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 7 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -776,5 +901,6 @@ void loop() {
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
