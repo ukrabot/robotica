@@ -14,7 +14,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mejores Multímetros Digitales para Electrónica: Guía de Compra">
 <meta property="og:description" content="Cuentas, True RMS, categorías CAT y funciones reales: lo que necesitas saber antes de comprar un multímetro, según tu nivel y tu presupuesto.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/mejores-multimetros-digitales-para-electronica-guia-de-compra-hero.jpg?v=2">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/multimetro-digital-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/mejores-multimetros-digitales-para-electronica-guia-de-compra">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mejores Multímetros Digitales para Electrónica: Guía de Compra">
 <meta name="twitter:description" content="Cuentas, True RMS, categorías CAT y funciones reales: lo que necesitas saber antes de comprar un multímetro, según tu nivel y tu presupuesto.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/mejores-multimetros-digitales-para-electronica-guia-de-compra-hero.jpg?v=2">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/multimetro-digital-hero.jpg">
 
 <script type="application/ld+json">
 {
@@ -44,12 +44,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-09-02",
-  "dateModified":"2026-09-02",
+  "dateModified":"2026-12-07",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/mejores-multimetros-digitales-para-electronica-guia-de-compra"},
-  "image":"https://www.ukrabot.cl/blog/mejores-multimetros-digitales-para-electronica-guia-de-compra-hero.jpg?v=2",
+  "image":"https://www.ukrabot.cl/blog/multimetro-digital-hero.jpg",
   "proficiencyLevel":"Principiante",
   "dependencies":"Ninguno para leer la guía; si ya tienes un multímetro y quieres aprender a usarlo, revisa nuestra guía complementaria de uso paso a paso",
-  "wordCount":"2550",
+  "wordCount":"2827",
   "inLanguage":"es-CL"
 }
 </script>
@@ -68,15 +68,50 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Un multímetro barato puede dañar mi Arduino o mis componentes?","acceptedAnswer":{"@type":"Answer","text":"No de forma directa: un multímetro mide pasivamente, no inyecta energía en el circuito en las funciones de voltaje y resistencia. El único modo en que podría haber un problema es si se mide resistencia o continuidad con el circuito alimentado, porque en ese modo el multímetro aplica una pequeña corriente de prueba que puede interferir con el circuito activo. La regla general es medir resistencia y continuidad solo con el circuito apagado, independientemente del multímetro que uses."}},
-    {"@type":"Question","name":"¿Vale la pena un Fluke para un hobbyist o es exagerado?","acceptedAnswer":{"@type":"Answer","text":"Depende de si vas a medir solo electrónica de bajo voltaje o también vas a intervenir en la red domiciliaria. Para electrónica DC con Arduino y sensores, un Fluke es más multímetro del que necesitas; un equipo de gama media de 6.000 cuentas con True RMS cumple igual de bien para ese uso. Donde el Fluke justifica su precio es en la seguridad y fiabilidad de sus protecciones internas cuando se trabaja en corriente alterna domiciliaria, y en que mantiene su calibración de fábrica durante años de uso diario sin necesidad de recalibrarlo."}},
-    {"@type":"Question","name":"¿Qué es la impedancia de entrada y por qué debería importarme?","acceptedAnswer":{"@type":"Answer","text":"La impedancia de entrada del multímetro en modo de voltaje determina cuánta corriente 'roba' del circuito para hacer la medición. Un multímetro con impedancia alta (10 MΩ es el estándar actual) apenas afecta al circuito; uno con impedancia baja puede alterar el punto de operación de un circuito de alta impedancia y dar una lectura más baja de la real. En la práctica, todos los multímetros digitales modernos tienen 10 MΩ o más y esto rara vez es un problema fuera de instrumentación de precisión."}},
-    {"@type":"Question","name":"¿Necesito un multímetro True RMS para medir la corriente de un motor controlado por PWM?","acceptedAnswer":{"@type":"Answer","text":"Si quieres saber el consumo real de corriente, sí. Un multímetro sin True RMS intentará leer esa corriente pulsada como si fuera continua o senoidal y dará un número que no corresponde al consumo real. Con True RMS la lectura refleja el valor eficaz real independientemente de la forma de la onda, que en el caso del PWM es un tren de pulsos rectangulares. Si tu trabajo involucra motores controlados por driver, LED dimmeados por PWM o fuentes conmutadas, True RMS te ahorra interpretar valores incorrectos."}},
-    {"@type":"Question","name":"¿Puedo usar un multímetro para verificar si un enchufe de mi casa tiene tierra?","acceptedAnswer":{"@type":"Answer","text":"Sí, y es una de las verificaciones básicas más útiles que puedes hacer con un multímetro. Mides el voltaje AC entre la fase (uno de los dos cables de alimentación) y el pin de tierra del enchufe: si hay voltaje cercano al nominal (220 V en Chile), la tierra está conectada; si marca 0 V o un valor muy bajo e inestable, la tierra está ausente o desconectada. Pero para esta medición necesitas un multímetro con categoría de seguridad CAT II como mínimo, porque estás midiendo directamente en la red domiciliaria."}}
-  ]
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "¿Un multímetro barato puede dañar mi Arduino o mis componentes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "En modo voltaje casi no: el multímetro solo toma una corriente mínima a través de su impedancia de entrada. En resistencia, continuidad y diodos sí inyecta una pequeña corriente de prueba, con unos pocos voltios en circuito abierto, por eso se miden con el circuito apagado. Los daños reales vienen de otros lados: una punta que resbala y une dos pines vecinos, o medir «corriente» poniendo las puntas en paralelo con la alimentación, lo que la cortocircuita a través del borne de amperios."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Vale la pena un Fluke para un hobbyist o es exagerado?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende de si vas a medir solo electrónica de bajo voltaje o también vas a intervenir en la red domiciliaria. Para electrónica DC con Arduino y sensores, un Fluke es más multímetro del que necesitas; un equipo de gama media de 6.000 cuentas con True RMS cumple igual de bien para ese uso. Donde el Fluke justifica su precio es en la seguridad y fiabilidad de sus protecciones internas cuando se trabaja en corriente alterna domiciliaria, y en una exactitud especificada y trazable. Ningún multímetro mantiene su calibración para siempre: los fabricantes especifican la exactitud para un período tras la calibración, y si tus mediciones tienen consecuencias legales, se calibra periódicamente con certificado."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Qué es la impedancia de entrada y por qué debería importarme?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "La impedancia de entrada del multímetro en modo de voltaje determina cuánta corriente 'roba' del circuito para hacer la medición. Un multímetro con impedancia alta (10 MΩ es el estándar actual) apenas afecta al circuito; uno con impedancia baja puede alterar el punto de operación de un circuito de alta impedancia y dar una lectura más baja de la real. Con 10 MΩ el error es despreciable en la mayoría de los circuitos, pero no en divisores de alta resistencia: en un divisor de 1 MΩ y 1 MΩ alimentado con 5 V, el multímetro marca unos 2,38 V en vez de 2,50 V. En instalaciones eléctricas pasa lo contrario: la alta impedancia hace que un cable desconectado muestre una «tensión fantasma» por acoplamiento, y para eso existen los modos de baja impedancia (LoZ)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Necesito un multímetro True RMS para medir la corriente de un motor controlado por PWM?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Depende de qué quieras saber. Para el consumo de la batería basta el modo DC de cualquier multímetro, midiendo en la alimentación del driver: entrega la corriente promedio, que es lo que descarga la batería. El valor eficaz (RMS) de la corriente del motor importa para el calentamiento de cables y bobinados; para medirlo hace falta un True RMS con modo AC+DC, porque en AC muchos miden solo la parte alterna. Y como el PWM suele trabajar a varios kHz, revisa también el ancho de banda en AC del multímetro: los económicos especifican hasta 400 Hz o 1 kHz."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "¿Puedo usar un multímetro para verificar si un enchufe de mi casa tiene tierra?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Solo como primera aproximación. Con el multímetro en voltaje alterno mide las tres combinaciones: fase-neutro (unos 220 V en Chile), fase-tierra (debería ser casi igual) y neutro-tierra (unos pocos voltios como máximo). Si fase-tierra marca casi lo mismo que fase-neutro, hay un camino a tierra; si marca muy poco o un valor inestable, la tierra falta o está cortada. Pero un multímetro de 10 MΩ puede mostrar voltaje incluso con una conexión pobre, así que usa el modo LoZ si lo tiene, y recuerda que esto no mide la resistencia de la puesta a tierra: eso lo verifica un instalador eléctrico autorizado con un telurómetro. Para medir en un enchufe necesitas al menos CAT II 300 V; mejor CAT III 600 V."
+   }
+  }
+ ]
 }
 </script>
 
@@ -219,6 +254,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -241,9 +296,9 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="mejores-multimetros-digitales-para-electronica-guia-de-compra-hero.jpg?v=2" alt="Ilustración vista desde arriba de un multímetro digital con pantalla que marca 14.78 V, selector rotativo y puntas de prueba roja y negra" fetchpriority="high">
+  <img src="multimetro-digital-hero.jpg" alt="Ilustración de un multímetro digital en modo voltaje continuo midiendo 12,64 V en una batería de 12 V, con la punta negra en el borne COM y la roja en VΩmA" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Herramientas, Medición y Taller · Publicado el <time datetime="2026-09-02">2 de septiembre de 2026</time></div>
+    <div class="eyebrow">Herramientas, Medición y Taller · Actualizado el <time datetime="2026-12-07">7 de diciembre de 2026</time></div>
     <h1>Mejores Multímetros Digitales para Electrónica: Guía de Compra</h1>
     <p>Qué significan realmente las cuentas y True RMS, por qué la categoría CAT es la especificación de seguridad más importante, y cómo elegir según si estás empezando, si eres maker avanzado o si trabajas en red eléctrica domiciliaria.</p>
     <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 12 min de lectura</p>
@@ -254,8 +309,8 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="mejores-multimetros-digitales-para-electronica-guia-de-compra-hero.jpg?v=2" alt="Ilustración vista desde arriba de un multímetro digital con pantalla que marca 14.78 V, selector rotativo y puntas de prueba roja y negra" loading="lazy">
-  <div class="caption">Un buen multímetro no es el más caro ni el que tiene más funciones: es el que mide con la precisión que necesitas, con la seguridad que tu trabajo exige y con la fiabilidad de seguir haciéndolo en cinco años.</div>
+  <img src="multimetro-categorias-cat-hogar.jpg" alt="Diagrama de una casa en Chile con las zonas de categoría de medición: CAT IV en el empalme y el medidor, CAT III en el tablero y los circuitos fijos, CAT II en los enchufes y aparatos, y electrónica sin categoría en circuitos que no se conectan a la red" loading="lazy" width="1600" height="900">
+  <div class="caption">La categoría depende de dónde mides, no de qué mides: cuanto más cerca del empalme, más energía tiene un transitorio. Un multímetro para trabajar en el tablero de una casa necesita CAT III; en el medidor o la acometida, CAT IV.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -271,6 +326,17 @@ details p{padding-top:10px;margin-bottom:0}
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-multimetro-digital" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-multimetro-digital" tabindex="-1" aria-hidden="true"><img src="/blog/pack-multimetro-digital.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-multimetro-digital">Pack Multímetro Digital: la guía de compra, convertida en herramientas para elegir, probar y verificar</a></h2>
+    <p>Elige, prueba y confía en tu multímetro: exactitud real de cada lectura, True RMS comprobado con un Arduino, categorías CAT para la red de Chile, impedancia de entrada, tensión de carga y verificación contra referencias.</p>
+    <ul><li>Calculadora en Excel con 8 hojas: exactitud de una lectura, formas de onda (True RMS vs respuesta promedio) con gráfico, impedancia de entrada, tensión de carga, seguridad CAT, comparador de modelos por perfil, verificación contra referencias y checklist para 220 V</li><li>Banco de prueba para Arduino Uno o Nano que genera señales conocidas y te dice cuánto debería marcar tu multímetro</li><li>Script en Python con las lecturas esperadas de cada forma de onda y la exactitud de una lectura</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-multimetro-digital">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-multimetro-digital">Ver el pack completo</a>
+  </div>
+</aside>
 
 
 
@@ -286,9 +352,10 @@ details p{padding-top:10px;margin-bottom:0}
 <p>Las "cuentas" (counts) de un multímetro no son una medida de calidad general: son la <strong>resolución del display</strong>, es decir, el valor máximo que puede mostrar antes de cambiar de rango. La relación es directa:</p>
 <ul>
 <li><strong>2.000 cuentas:</strong> en el rango de 200 V, muestra hasta 199,9 V. Si mides 220 V, salta al rango de 600 V y muestra 220 (sin decimales). Es la resolución de los multímetros más básicos.</li>
-<li><strong>6.000 cuentas:</strong> en el mismo rango, muestra hasta 599,9 V con un decimal. 220 V se ve como 220,5. Es el estándar de la gama media.</li>
+<li><strong>6.000 cuentas:</strong> el rango de 600 V muestra hasta 599,9 V, con un decimal: 220 V se ve como 220,5. Es el estándar de la gama media.</li>
 <li><strong>20.000+ cuentas:</strong> más decimales, más resolución. Necesario en electrónica de precisión, calibración y laboratorio; innecesario para el 90% del trabajo de taller.</li>
 </ul>
+<p><strong>Resolución no es exactitud.</strong> Que la pantalla muestre un decimal más no significa que ese decimal sea verdadero. La exactitud se especifica como <em>± (% de la lectura + dígitos)</em>: un multímetro de 6.000 cuentas con ±(0,5 % + 2) que marca 12,00 V en el rango de 60 V puede estar errando en ±(0,06 + 0,02) V, o sea, el valor real está entre 11,92 y 12,08 V. Compara siempre esa línea de la ficha técnica, no solo las cuentas.</p>
 <p>La trampa del marketing es presentar las cuentas como si fuesen un indicador de calidad absoluta: un multímetro de 6.000 cuentas con mala protección interna es más peligroso que uno de 2.000 cuentas con buena protección. Las cuentas dicen cuántos dígitos puedes ver; la categoría CAT dice si puedes confiar en el equipo cuando un transitorio lo pone a prueba.</p>
 </section>
 
@@ -297,31 +364,45 @@ details p{padding-top:10px;margin-bottom:0}
 <p><strong>True RMS</strong> (Root Mean Square verdadero) significa que el multímetro calcula el valor eficaz real de una señal AC, sea cual sea su forma de onda. Un multímetro sin True RMS asume que la señal es una senoidal perfecta y aplica un factor de corrección fijo; si la señal es senoidal, la lectura coincide, pero si no lo es —y en la electrónica moderna rara vez lo es— la lectura miente.</p>
 <p>Dónde importa realmente:</p>
 <ul>
-<li><strong>Medir la salida de un variador de frecuencia (VFD)</strong>, un inversor solar, un UPS o cualquier fuente que no entregue una senoidal pura: la lectura sin True RMS puede estar entre un 10% y un 40% equivocada.</li>
-<li><strong>Medir corriente en circuitos con PWM</strong>, que es la forma habitual de controlar motores y LEDs: la corriente no es senoidal ni continua, y un multímetro no True RMS dará un valor sin relación con el consumo real.</li>
+<li><strong>Medir cargas no lineales o fuentes que no entregan una senoidal pura</strong> (fuentes conmutadas, cargadores, inversores, UPS): un multímetro de respuesta promedio puede leer hasta un 40 % menos que el valor real, según Fluke. A la salida de un variador de frecuencia (VFD) ni siquiera basta el True RMS: hace falta un modo con filtro paso bajo, porque la portadora PWM de varios kHz confunde la lectura.</li>
+<li><strong>Medir el componente alterno de una señal PWM</strong> (motores, LED): un multímetro de respuesta promedio aplica el factor de una senoidal a una onda rectangular y se equivoca, por exceso o por defecto según el ciclo de trabajo. Ojo: muchos True RMS miden en AC solo la parte alterna (acoplamiento AC); para el valor eficaz total hace falta un modo AC+DC.</li>
 <li><strong>Diagnóstico en tableros eléctricos</strong> donde conviven cargas lineales y no lineales (fuentes conmutadas, cargadores, iluminación LED).</li>
 </ul>
-<p>Dónde <em>no</em> importa: en mediciones de voltaje DC (baterías, pines de Arduino, alimentación regulada), True RMS no aporta nada porque no hay forma de onda alterna involucrada. Si tu uso es exclusivamente electrónica de bajo voltaje DC, True RMS es un extra que no vas a aprovechar.</p>
+<p>Dónde <em>no</em> importa: en mediciones de voltaje DC (baterías, pines de Arduino, alimentación regulada), True RMS no aporta nada porque no hay forma de onda alterna involucrada. Y para saber cuánto consume de la batería un motor con PWM, lo que necesitas es la corriente <strong>promedio</strong> en la alimentación, que cualquier multímetro mide en DC. Si tu uso es exclusivamente electrónica de bajo voltaje DC, True RMS es un extra que no vas a aprovechar.</p>
 </section>
 
 
+<div class="note pack-callout"><strong>¿Tu multímetro es True RMS de verdad?</strong> El <a href="/producto-digital/pack-multimetro-digital">Pack Multímetro Digital</a> trae un banco de prueba con Arduino que lo comprueba en un minuto, una calculadora en Excel de exactitud, formas de onda y seguridad CAT, un comparador de modelos y una guía de 18 páginas, por <span data-price-slug="pack-multimetro-digital">$7.990</span>.</div>
 <section id="cat">
 <h2>Categorías CAT: la especificación que salva vidas</h2>
-<p>Las categorías CAT (IEC 61010) no son niveles de calidad sino <strong>niveles de protección</strong> que definen la energía transitoria máxima que el multímetro puede absorber sin romperse de forma peligrosa. El número romano indica dónde se puede usar con seguridad:</p>
+<p>Las categorías de medición (CAT) de la norma IEC 61010-2-030 no son niveles de calidad sino <strong>niveles de protección</strong>: indican contra qué sobretensiones transitorias está diseñado el equipo según dónde se conecta. Cuanto más cerca del empalme, más energía tiene un transitorio (un rayo, la conmutación de un motor grande). La norma vigente define CAT II, III y IV; los circuitos que no se conectan a la red no llevan categoría. Algunos fabricantes y documentos antiguos todavía hablan de «CAT I» para estos últimos.</p>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Categorías de seguridad según IEC 61010. El nivel más alto implica mayor energía transitoria soportada.</caption>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Categorías de medición según IEC 61010-2-030. La categoría siempre va junto a un voltaje: CAT III 600 V no es lo mismo que CAT III 1000 V.</caption>
 <thead><tr><th>Categoría</th><th>Dónde se usa</th><th>Ejemplo</th></tr></thead>
 <tbody>
-<tr><td>CAT I</td><td>Electrónica de bajo voltaje, equipos protegidos</td><td>Circuitos de Arduino, señales de sensores</td></tr>
+<tr><td>Sin categoría (antes «CAT I»)</td><td>Circuitos que no se conectan a la red</td><td>Arduino alimentado por USB o batería, señales de sensores</td></tr>
 <tr><td>CAT II</td><td>Aparatos conectados a enchufes</td><td>Electrodomésticos, equipos de oficina</td></tr>
 <tr><td>CAT III</td><td>Distribución fija del edificio</td><td>Tableros eléctricos, circuitos domiciliarios</td></tr>
 <tr><td>CAT IV</td><td>Punto de entrada del servicio eléctrico</td><td>Medidores, empalme, acometida</td></tr>
 </tbody>
 </table>
 </div>
+<p>El número de la categoría importa tanto como el voltaje que la acompaña. Estos son los transitorios con que se prueba cada combinación (tabla de Fluke basada en IEC 61010):</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Clasificación</th><th>Transitorio de prueba</th><th>Resistencia de la fuente de prueba</th></tr></thead>
+<tbody>
+<tr><td>CAT II 600 V</td><td>4.000 V</td><td>12 Ω</td></tr>
+<tr><td>CAT II 1000 V</td><td>6.000 V</td><td>12 Ω</td></tr>
+<tr><td>CAT III 600 V</td><td>6.000 V</td><td>2 Ω</td></tr>
+<tr><td>CAT III 1000 V</td><td>8.000 V</td><td>2 Ω</td></tr>
+<tr><td>CAT IV 600 V</td><td>8.000 V</td><td>2 Ω</td></tr>
+</tbody>
+</table>
+</div>
 <div class="warning">
-<strong>La categoría CAT es la especificación más importante de un multímetro para quien trabaja con corriente domiciliaria.</strong> Un multímetro CAT I usado en un tablero eléctrico puede explotar ante un transitorio que un CAT III absorbería sin problema. Los multímetros más baratos del mercado a menudo declaran categorías que no cumplen realmente en sus protecciones internas; comprar una marca con certificación verificable (Fluke, Brymen, UNI-T en sus líneas profesionales, Klein Tools) es una inversión en seguridad, no en prestigio.
+<strong>La categoría CAT es la especificación más importante de un multímetro para quien trabaja con corriente domiciliaria.</strong> Un multímetro sin categoría, o solo CAT II, usado en un tablero eléctrico puede estallar ante un transitorio que un CAT III absorbería sin problema. Los multímetros más baratos a menudo declaran categorías que sus protecciones internas no cumplen, y el fabricante puede autodeclararlas: busca el símbolo y el número de registro de un laboratorio independiente (UL, CSA, VDE o TÜV). El sello CE es una autodeclaración, no una prueba. Las marcas con certificaciones verificables (Fluke, Brymen, las líneas profesionales de UNI-T, Klein Tools) son una inversión en seguridad, no en prestigio.
 </div>
 </section>
 
@@ -330,10 +411,13 @@ details p{padding-top:10px;margin-bottom:0}
 <p><strong>Las que sí importan</strong> en electrónica y robótica:</p>
 <ul>
 <li><strong>Continuidad con zumbador rápido:</strong> que suene al instante, no medio segundo después. Es la función que más se usa en el día a día para seguir pistas, verificar soldaduras y buscar cortocircuitos.</li>
-<li><strong>Medición de capacitancia:</strong> imprescindible para diagnosticar condensadores sospechosos sin desoldarlos.</li>
+<li><strong>Medición de capacitancia:</strong> útil para identificar condensadores y descartar los abiertos, pero con dos límites: dentro del circuito la lectura se altera por lo que está en paralelo, así que hay que desoldar al menos una pata, y no mide la resistencia serie equivalente (ESR), que es la falla típica de un electrolítico viejo. Para eso existe el medidor de ESR.</li>
 <li><strong>Medición de frecuencia:</strong> útil para verificar señales PWM, relojes y generadores de señal.</li>
 <li><strong>Auto-rango:</strong> el multímetro selecciona el rango adecuado solo; evita la selección manual que es lenta y propensa a error.</li>
 <li><strong>Retroiluminación:</strong> parece trivial hasta que necesitas medir dentro de un gabinete o debajo de un escritorio.</li>
+<li><strong>Entradas de corriente con fusible de alta capacidad de ruptura:</strong> las dos entradas de corriente (mA y A) deben tener su propio fusible cerámico de ruptura alta, del voltaje nominal del equipo. Es lo que evita una explosión si alguien mide voltaje con la punta en el borne de amperios.</li>
+<li><strong>Rango de microamperios:</strong> indispensable para medir el consumo en reposo de un ESP32 o un Arduino Pro Mini. Revisa la tensión de carga (burden voltage) del rango: es la caída que el multímetro mete en serie con tu circuito.</li>
+<li><strong>Modo de baja impedancia (LoZ):</strong> en instalaciones eléctricas evita las «tensiones fantasma» que un multímetro de 10 MΩ lee en un cable desconectado por acoplamiento capacitivo.</li>
 </ul>
 <p><strong>Las que rara vez justifican pagar más:</strong></p>
 <ul>
@@ -347,24 +431,25 @@ details p{padding-top:10px;margin-bottom:0}
 <h2>Tabla de decisión: qué comprar según tu perfil</h2>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Orientación de compra por perfil de uso. Rangos de precio referenciales.</caption>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Orientación de compra por perfil de uso. Rangos de precio referenciales en dólares; en Chile suelen ser algo mayores por importación.</caption>
 <thead><tr><th>Perfil</th><th>Lo que necesitas</th><th>Rango de precio orientativo</th></tr></thead>
 <tbody>
-<tr><td>Principiante / primer multímetro para Arduino y electrónica DC</td><td>2.000-4.000 cuentas, auto-rango, continuidad rápida, CAT I o CAT II. True RMS no es necesario.</td><td>US$ 15–35</td></tr>
-<tr><td>Maker avanzado / taller con Arduino, ESP32, motores y fuentes</td><td>6.000 cuentas, True RMS, capacitancia, frecuencia, CAT II o CAT III 600V</td><td>US$ 40–80</td></tr>
-<tr><td>Profesional / electricista / trabajo en tableros eléctricos 220V</td><td>6.000+ cuentas, True RMS, CAT III 1000V o CAT IV, marca con certificación verificable, protección interna seria</td><td>US$ 100–350</td></tr>
+<tr><td>Principiante / primer multímetro para Arduino y electrónica DC</td><td>2.000-6.000 cuentas, auto-rango, continuidad rápida, fusibles en las entradas de corriente. Aunque no midas la red, uno CAT III 600 V cuesta casi lo mismo y protege el día que lo acerques a un enchufe. True RMS no es necesario.</td><td>US$ 15–35</td></tr>
+<tr><td>Maker avanzado / taller con Arduino, ESP32, motores y fuentes</td><td>6.000 cuentas, True RMS, capacitancia, frecuencia, rango de µA, CAT III 600 V</td><td>US$ 40–80</td></tr>
+<tr><td>Profesional / electricista / trabajo en tableros eléctricos 220V</td><td>6.000+ cuentas, True RMS, LoZ, CAT III 1000 V o CAT IV 600 V, certificado por un laboratorio independiente, fusibles de alta capacidad de ruptura</td><td>US$ 100–350</td></tr>
 </tbody>
 </table>
 </div>
-<p>Dos observaciones sobre los extremos: para el principiante, un multímetro de US$ 15 de una marca razonablemente conocida (como la gama básica de UNI-T o de AstroAI) cumple para electrónica de bajo voltaje y es mejor inversión que no tener ninguno; la diferencia con uno de US$ 5 sin marca está en la fiabilidad de las puntas de prueba y en que las protecciones internas sean reales. Para el profesional, la diferencia entre un equipo de gama media y uno premium como la serie Fluke 117 o 179 es que el Fluke mantiene su calibración y su fiabilidad de forma verificable durante años de uso diario, algo que importa cuando la medición tiene consecuencias legales o de seguridad.</p>
+<p>Dos observaciones sobre los extremos: para el principiante, un multímetro de US$ 15 de una marca razonablemente conocida (como la gama básica de UNI-T o de AstroAI) cumple para electrónica de bajo voltaje y es mejor inversión que no tener ninguno; la diferencia con uno de US$ 5 sin marca está en la fiabilidad de las puntas de prueba y en que las protecciones internas sean reales. Para el profesional, revisa la clasificación exacta y no solo la marca: el Fluke 117 es CAT III 600 V (suficiente para el tablero de una casa), mientras que el 179 llega a CAT III 1000 V y CAT IV 600 V. La diferencia con un equipo de gama media está en protecciones certificadas y en una exactitud especificada y trazable, algo que importa cuando la medición tiene consecuencias legales o de seguridad.</p>
 </section>
 
 <section id="cuidados">
 <h2>Cuidados básicos para que dure</h2>
 <ul>
 <li><strong>Cambia las pilas antes de que se agoten del todo:</strong> un multímetro con pilas bajas puede dar lecturas erróneas sin aviso visible; muchos modelos tienen indicador de batería baja pero no todos dejan de medir cuando la tensión baja.</li>
-<li><strong>No dejes las puntas conectadas en modo de corriente:</strong> si después de medir corriente (donde las puntas están en el borne de amperios) se conecta por error a un punto de voltaje, el camino de baja resistencia interna puede destruir el fusible interno o el propio multímetro.</li>
+<li><strong>No dejes las puntas conectadas en modo de corriente:</strong> si después de medir corriente (donde las puntas están en el borne de amperios) se conecta por error a un punto de voltaje, el borne de corriente es prácticamente un cortocircuito: en el mejor caso salta el fusible y en el peor se produce un arco. Si el fusible se corta, reemplázalo por uno del mismo amperaje, voltaje y capacidad de ruptura; nunca por un fusible de vidrio común ni por un alambre.</li>
 <li><strong>Revisa las puntas de prueba periódicamente:</strong> el aislamiento de las puntas se degrada con el uso y con el calor si se dejan al sol; unas puntas en mal estado son un riesgo eléctrico directo.</li>
+<li><strong>Prueba, mide, prueba:</strong> antes de confiar en un «no hay voltaje» en la red, comprueba el multímetro en una fuente conocida (un enchufe que sabes que funciona), mide, y vuelve a comprobarlo. Una punta cortada o un fusible abierto marcan cero igual que un circuito sin tensión.</li>
 <li><strong>Guárdalo en su funda:</strong> protege la pantalla y, más importante, los bornes de medición contra cortocircuitos accidentales con herramientas sueltas en un cajón o caja de herramientas.</li>
 </ul>
 </section>
@@ -373,11 +458,11 @@ details p{padding-top:10px;margin-bottom:0}
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Un multímetro barato puede dañar mi Arduino o mis componentes?</summary><p>No de forma directa: un multímetro mide pasivamente, no inyecta energía en el circuito en las funciones de voltaje y resistencia. El único modo en que podría haber un problema es si se mide resistencia o continuidad con el circuito alimentado, porque en ese modo el multímetro aplica una pequeña corriente de prueba que puede interferir con el circuito activo. La regla general es medir resistencia y continuidad solo con el circuito apagado, independientemente del multímetro que uses.</p></details>
-<details><summary>¿Vale la pena un Fluke para un hobbyist o es exagerado?</summary><p>Depende de si vas a medir solo electrónica de bajo voltaje o también vas a intervenir en la red domiciliaria. Para electrónica DC con Arduino y sensores, un Fluke es más multímetro del que necesitas; un equipo de gama media de 6.000 cuentas con True RMS cumple igual de bien para ese uso. Donde el Fluke justifica su precio es en la seguridad y fiabilidad de sus protecciones internas cuando se trabaja en corriente alterna domiciliaria, y en que mantiene su calibración de fábrica durante años de uso diario sin necesidad de recalibrarlo.</p></details>
-<details><summary>¿Qué es la impedancia de entrada y por qué debería importarme?</summary><p>La impedancia de entrada del multímetro en modo de voltaje determina cuánta corriente 'roba' del circuito para hacer la medición. Un multímetro con impedancia alta (10 MΩ es el estándar actual) apenas afecta al circuito; uno con impedancia baja puede alterar el punto de operación de un circuito de alta impedancia y dar una lectura más baja de la real. En la práctica, todos los multímetros digitales modernos tienen 10 MΩ o más y esto rara vez es un problema fuera de instrumentación de precisión.</p></details>
-<details><summary>¿Necesito un multímetro True RMS para medir la corriente de un motor controlado por PWM?</summary><p>Si quieres saber el consumo real de corriente, sí. Un multímetro sin True RMS intentará leer esa corriente pulsada como si fuera continua o senoidal y dará un número que no corresponde al consumo real. Con True RMS la lectura refleja el valor eficaz real independientemente de la forma de la onda, que en el caso del PWM es un tren de pulsos rectangulares. Si tu trabajo involucra motores controlados por driver, LED dimmeados por PWM o fuentes conmutadas, True RMS te ahorra interpretar valores incorrectos.</p></details>
-<details><summary>¿Puedo usar un multímetro para verificar si un enchufe de mi casa tiene tierra?</summary><p>Sí, y es una de las verificaciones básicas más útiles que puedes hacer con un multímetro. Mides el voltaje AC entre la fase (uno de los dos cables de alimentación) y el pin de tierra del enchufe: si hay voltaje cercano al nominal (220 V en Chile), la tierra está conectada; si marca 0 V o un valor muy bajo e inestable, la tierra está ausente o desconectada. Pero para esta medición necesitas un multímetro con categoría de seguridad CAT II como mínimo, porque estás midiendo directamente en la red domiciliaria.</p></details>
+<details><summary>¿Un multímetro barato puede dañar mi Arduino o mis componentes?</summary><p>En modo voltaje casi no: el multímetro solo toma una corriente mínima a través de su impedancia de entrada. En resistencia, continuidad y diodos sí inyecta una pequeña corriente de prueba, con unos pocos voltios en circuito abierto, por eso se miden con el circuito apagado. Los daños reales vienen de otros lados: una punta que resbala y une dos pines vecinos, o medir «corriente» poniendo las puntas en paralelo con la alimentación, lo que la cortocircuita a través del borne de amperios.</p></details>
+<details><summary>¿Vale la pena un Fluke para un hobbyist o es exagerado?</summary><p>Depende de si vas a medir solo electrónica de bajo voltaje o también vas a intervenir en la red domiciliaria. Para electrónica DC con Arduino y sensores, un Fluke es más multímetro del que necesitas; un equipo de gama media de 6.000 cuentas con True RMS cumple igual de bien para ese uso. Donde el Fluke justifica su precio es en la seguridad y fiabilidad de sus protecciones internas cuando se trabaja en corriente alterna domiciliaria, y en una exactitud especificada y trazable. Ningún multímetro mantiene su calibración para siempre: los fabricantes especifican la exactitud para un período tras la calibración, y si tus mediciones tienen consecuencias legales, se calibra periódicamente con certificado.</p></details>
+<details><summary>¿Qué es la impedancia de entrada y por qué debería importarme?</summary><p>La impedancia de entrada del multímetro en modo de voltaje determina cuánta corriente 'roba' del circuito para hacer la medición. Un multímetro con impedancia alta (10 MΩ es el estándar actual) apenas afecta al circuito; uno con impedancia baja puede alterar el punto de operación de un circuito de alta impedancia y dar una lectura más baja de la real. Con 10 MΩ el error es despreciable en la mayoría de los circuitos, pero no en divisores de alta resistencia: en un divisor de 1 MΩ y 1 MΩ alimentado con 5 V, el multímetro marca unos 2,38 V en vez de 2,50 V. En instalaciones eléctricas pasa lo contrario: la alta impedancia hace que un cable desconectado muestre una «tensión fantasma» por acoplamiento, y para eso existen los modos de baja impedancia (LoZ).</p></details>
+<details><summary>¿Necesito un multímetro True RMS para medir la corriente de un motor controlado por PWM?</summary><p>Depende de qué quieras saber. Para el consumo de la batería basta el modo DC de cualquier multímetro, midiendo en la alimentación del driver: entrega la corriente promedio, que es lo que descarga la batería. El valor eficaz (RMS) de la corriente del motor importa para el calentamiento de cables y bobinados; para medirlo hace falta un True RMS con modo AC+DC, porque en AC muchos miden solo la parte alterna. Y como el PWM suele trabajar a varios kHz, revisa también el ancho de banda en AC del multímetro: los económicos especifican hasta 400 Hz o 1 kHz.</p></details>
+<details><summary>¿Puedo usar un multímetro para verificar si un enchufe de mi casa tiene tierra?</summary><p>Solo como primera aproximación. Con el multímetro en voltaje alterno mide las tres combinaciones: fase-neutro (unos 220 V en Chile), fase-tierra (debería ser casi igual) y neutro-tierra (unos pocos voltios como máximo). Si fase-tierra marca casi lo mismo que fase-neutro, hay un camino a tierra; si marca muy poco o un valor inestable, la tierra falta o está cortada. Pero un multímetro de 10 MΩ puede mostrar voltaje incluso con una conexión pobre, así que usa el modo LoZ si lo tiene, y recuerda que esto no mide la resistencia de la puesta a tierra: eso lo verifica un instalador eléctrico autorizado con un telurómetro. Para medir en un enchufe necesitas al menos CAT II 300 V; mejor CAT III 600 V.</p></details>
 </div>
 </section>
 
@@ -400,8 +485,14 @@ details p{padding-top:10px;margin-bottom:0}
 <ul>
 <li><a href="https://www.fluke.com/en-us/learn/blog/digital-multimeters/what-is-true-rms" target="_blank" rel="noopener noreferrer">Fluke — Explicación de True RMS</a></li>
 <li><a href="https://webstore.iec.ch/publication/4585" target="_blank" rel="noopener noreferrer">IEC 61010-1 — Requisitos de seguridad para equipos de medición</a></li>
+<li><a href="https://cdn.standards.iteh.ai/samples/22143/d9ad4bf22c7d42e487576989d009917b/IEC-61010-2-030-2017.pdf" target="_blank" rel="noopener noreferrer">IEC 61010-2-030:2017 — Categorías de medición II, III y IV (vista previa)</a></li>
+<li><a href="https://images.a.fluke.com/Web/FlukeCorporation/{c9b14f7e-6772-4153-9825-e5459efe2f56}_ENEN-safety_pages.pdf" target="_blank" rel="noopener noreferrer">Fluke — ABC de la seguridad en multímetros: transitorios de prueba y certificación independiente</a></li>
+<li><a href="https://www.fluke.com/en-gb/learn/blog/electrical/true-measurements-of-non-linear-loads-require-a-true-rms-measurement-tool" target="_blank" rel="noopener noreferrer">Fluke — Cargas no lineales: hasta 40 % de error sin True RMS</a></li>
+<li><a href="https://www.fluke.com/en-my/learn/blog/electrical/can-you-live-with-the-burden" target="_blank" rel="noopener noreferrer">Fluke — Tensión de carga al medir corriente</a></li>
+<li><a href="https://www.fluke.com/en-gb/product/electrical-testing/digital-multimeters/fluke-117" target="_blank" rel="noopener noreferrer">Fluke 117 — Especificaciones (6.000 cuentas, ±0,5 % + 2 en DC, CAT III 600 V, LoZ)</a></li>
+<li><a href="https://fluke.com/en-gb/product/electrical-testing/digital-multimeters/fluke-179" target="_blank" rel="noopener noreferrer">Fluke 179 — Especificaciones (CAT III 1000 V, CAT IV 600 V)</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 2 de septiembre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 7 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -465,5 +556,6 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
