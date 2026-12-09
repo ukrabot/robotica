@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cómo Crimpar Conectores RJ45 Pasantes (Pass-Through) de Forma Efectiva</title>
-<meta name="description" content="Guía paso a paso para crimpar conectores RJ45 pass-through: orden T568B, herramientas, técnica de corte al ras y errores que causan fallos intermitentes.">
+<meta name="description" content="Cómo crimpar conectores RJ45 pasantes (pass-through): largo de pelado correcto, orden T568B y T568A, cómo elegir el conector según el cable, corte al ras, prueba con probador y errores como el par dividido.">
 <meta name="keywords" content="conector rj45 pasante, rj45 pass through, crimpar rj45, cable de red ethernet, t568b, crimpadora rj45, cable utp cat6">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,23 +13,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cómo Crimpar Conectores RJ45 Pasantes (Pass-Through) de Forma Efectiva">
-<meta property="og:description" content="El orden T568B, la herramienta correcta y la técnica de corte al ras: por qué los conectores pasantes son más fáciles de crimpar bien que los tradicionales.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva-hero.jpg?v=2">
+<meta property="og:description" content="Largo de pelado correcto, orden T568B con el pin 1 bien ubicado, conector según el cable, corte al ras y los fallos que un probador barato no detecta.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/rj45-pasante-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cómo Crimpar Conectores RJ45 Pasantes (Pass-Through) de Forma Efectiva">
-<meta name="twitter:description" content="El orden T568B, la herramienta correcta y la técnica de corte al ras: por qué los conectores pasantes son más fáciles de crimpar bien que los tradicionales.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva-hero.jpg?v=2">
+<meta name="twitter:description" content="Largo de pelado correcto, orden T568B con el pin 1 bien ubicado, conector según el cable, corte al ras y los fallos que un probador barato no detecta.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/rj45-pasante-hero.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Cómo Crimpar Conectores RJ45 Pasantes (Pass-Through) de Forma Efectiva",
-  "description":"Guía técnica para crimpar conectores RJ45 pasantes (pass-through): diferencias con los conectores tradicionales, el estándar de cableado T568B, herramientas necesarias, procedimiento paso a paso con la técnica de corte al ras de los pines sobrantes, verificación con probador de cable y solución de los errores más comunes que causan fallos intermitentes en redes domésticas y de automatización.",
+  "description":"Guía técnica para crimpar conectores RJ45 pasantes (pass-through): diferencias con los conectores tradicionales, largo de pelado, orden T568B y T568A con la orientación correcta del pin 1, cómo elegir el conector según calibre, aislante y tipo de conductor, procedimiento con corte al ras, verificación con probador, par dividido, cable CCA y cuándo usar plug o jack en una instalación.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -44,12 +44,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-09-01",
-  "dateModified":"2026-09-01",
+  "dateModified":"2026-12-08",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva"},
-  "image":"https://www.ukrabot.cl/blog/como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva-hero.jpg?v=2",
+  "image":"https://www.ukrabot.cl/blog/rj45-pasante-hero.jpg",
   "proficiencyLevel":"Principiante",
-  "dependencies":"Cable UTP Cat5e o Cat6, conectores RJ45 pasantes (pass-through), crimpadora compatible con conectores pasantes, pelacables o cuchilla, probador de continuidad de cable de red (opcional pero recomendado)",
-  "wordCount":"2050",
+  "dependencies":"Cable de cobre sólido o multifilar Cat5e o Cat6, conectores RJ45 pasantes compatibles con el calibre y el aislante del cable, crimpadora para conectores pasantes con cuchilla de corte al ras, pelacables, probador de cable de red",
+  "wordCount":"2092",
   "inLanguage":"es-CL"
 }
 </script>
@@ -71,11 +71,11 @@
   "@context":"https://schema.org",
   "@type":"FAQPage",
   "mainEntity":[
-    {"@type":"Question","name":"¿Los conectores RJ45 pasantes funcionan igual de bien que los tradicionales una vez crimpados?","acceptedAnswer":{"@type":"Answer","text":"Sí, eléctricamente no hay diferencia entre un conector pasante bien crimpado y uno tradicional bien crimpado: ambos terminan con los ocho contactos haciendo el mismo tipo de puente perforante sobre cada hilo. La ventaja del pasante no está en el resultado final sino en la probabilidad de llegar a ese resultado sin errores, porque permite ver y corregir el orden de los hilos antes de crimpar, algo que el conector tradicional no permite una vez que insertas los hilos ya cortados a medida."}},
-    {"@type":"Question","name":"¿Necesito una crimpadora distinta para conectores pasantes?","acceptedAnswer":{"@type":"Answer","text":"Sí, es la única herramienta que no es intercambiable entre ambos sistemas. Una crimpadora para conectores pasantes tiene una cuchilla adicional en la mandíbula, separada del mecanismo que forma el conector, cuya única función es cortar al ras los ocho hilos sobrantes durante el mismo movimiento de crimpado. Una crimpadora tradicional no tiene esa cuchilla y no cortará el sobrante, dejando hilos expuestos que pueden hacer cortocircuito entre sí."}},
-    {"@type":"Question","name":"¿Puedo crimpar un conector RJ45 sin probador de cable y confiar en que quedó bien?","acceptedAnswer":{"@type":"Answer","text":"Puedes, y en la mayoría de los casos un crimpado correcto con conector pasante funciona a la primera sin necesidad de probador. El riesgo es que un fallo intermitente —el más común y el más difícil de diagnosticar después— no se manifiesta de inmediato, sino con el uso, la vibración o los cambios de temperatura. Un probador de bajo costo elimina esa incertidumbre en segundos y es, en relación a su precio, una de las herramientas con mejor retorno de tiempo ahorrado en cualquier taller."}},
-    {"@type":"Question","name":"¿Qué categoría de cable debo usar para un proyecto de automatización con Ethernet cerca de motores?","acceptedAnswer":{"@type":"Answer","text":"Cat6 es la recomendación razonable en ese escenario, porque su trenzado más apretado y, en las versiones apantalladas (Cat6 STP/FTP), su malla de protección ofrecen mayor inmunidad al ruido electromagnético que generan motores, variadores de frecuencia y fuentes conmutadas cercanas. Si además el cable corre paralelo y a corta distancia de cableado de potencia durante varios metros, separarlo físicamente al menos 10-15 cm reduce el acoplamiento de ruido mucho más que cualquier mejora incremental en la categoría del cable."}},
-    {"@type":"Question","name":"¿Por qué mi cable enciende los ocho LEDs del probador pero el dispositivo igual no conecta a la red?","acceptedAnswer":{"@type":"Answer","text":"Un probador de continuidad básico solo confirma que existe conducción eléctrica en cada uno de los ocho hilos; no verifica velocidad, calidad de la señal a la frecuencia de trabajo real ni la longitud máxima recomendada del tramo. Si el cable pasa el probador pero el enlace no sube o es inestable, revisa que no supere los 100 metros de longitud total, que no esté doblado en ángulos muy cerrados, y que ambos extremos usen el mismo estándar T568B; con eso descartado, el problema suele estar en el switch, el puerto o la configuración de red, no en el cable."}}
+    {"@type":"Question","name":"¿Los conectores RJ45 pasantes funcionan igual de bien que los tradicionales una vez crimpados?","acceptedAnswer":{"@type":"Answer","text":"Sí, si el conector es el adecuado para el cable y el corte al ras quedó limpio: ambos usan los mismos contactos que perforan el aislante de cada hilo. La ventaja del pasante es que permite ver el orden de los colores en la punta antes de crimpar y no obliga a cortar los hilos a una medida exacta."}},
+    {"@type":"Question","name":"¿Necesito una crimpadora distinta para conectores pasantes?","acceptedAnswer":{"@type":"Answer","text":"Es lo recomendable. Una crimpadora para pasantes tiene una cuchilla que corta los ocho hilos al ras del frente en el mismo movimiento. Con una crimpadora tradicional muchos pasantes se pueden crimpar igual, pero después hay que cortar el sobrante a mano con un alicate de corte al ras, y cualquier punta que quede asomando puede tocar a su vecina o dañar el jack."}},
+    {"@type":"Question","name":"¿Puedo crimpar un conector RJ45 sin probador de cable y confiar en que quedó bien?","acceptedAnswer":{"@type":"Answer","text":"Puedes, y muchas veces funciona a la primera. Pero un hilo abierto o dos pines cruzados solo se descubren al usarlo, y un probador básico los muestra en segundos. Ten en cuenta que ese probador no detecta un par dividido: para evitarlo, sigue el orden T568B o T568A sin inventar el tuyo."}},
+    {"@type":"Question","name":"¿Qué cable debo usar para un proyecto de automatización con Ethernet cerca de motores?","acceptedAnswer":{"@type":"Answer","text":"Lo que protege del ruido es el apantallado y la separación, no la categoría por sí sola: un Cat6 UTP no tiene malla. Cerca de variadores y motores usa cable apantallado (F/UTP o S/FTP) con conectores apantallados y la pantalla puesta a tierra como indique el fabricante del equipo, sepáralo del cableado de potencia y crúzalo en ángulo recto cuando tenga que cruzarlo."}},
+    {"@type":"Question","name":"¿Por qué mi cable enciende los ocho LEDs del probador pero el dispositivo igual no conecta a la red?","acceptedAnswer":{"@type":"Answer","text":"Un probador de continuidad solo confirma que cada pin llega al mismo pin del otro extremo. No detecta un par dividido (por ejemplo, colores ordenados «en fila» en vez de T568B), contactos que fallan con la señal real, cable CCA ni tramos de más de 100 m. También revisa si uno de los equipos no tiene auto MDI-X, como el chip W5500 de muchos módulos para Arduino, conectado directo a otro sin switch: ahí necesitas un cable cruzado."}}
   ]
 }
 </script>
@@ -219,6 +219,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -241,11 +261,11 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva-hero.jpg?v=2" alt="Ilustración vista desde arriba de un cable de red con los ocho hilos ordenados según T568B pasando a través de un conector RJ45 pasante, junto a una crimpadora" fetchpriority="high">
+  <img src="rj45-pasante-hero.jpg" alt="Ilustración de un conector RJ45 pasante transparente visto desde arriba, con los contactos hacia arriba y el pin 1 a la izquierda: la chaqueta azul del cable entra bajo la cuña de retención y los ocho hilos en orden T568B atraviesan el cuerpo y salen por la punta, junto a una crimpadora para pasantes con cuchilla de corte al ras" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Herramientas, Medición y Taller · Publicado el <time datetime="2026-09-01">1 de septiembre de 2026</time></div>
+    <div class="eyebrow">Herramientas, Medición y Taller · Actualizado el <time datetime="2026-12-08">8 de diciembre de 2026</time></div>
     <h1>Cómo Crimpar Conectores RJ45 Pasantes (Pass-Through) de Forma Efectiva</h1>
-    <p>La diferencia entre un conector tradicional y uno pasante, el orden T568B explicado hilo por hilo, y la técnica de corte al ras que evita los fallos intermitentes más comunes.</p>
+    <p>La diferencia entre un conector tradicional y uno pasante, el largo de pelado correcto, el orden T568B con el pin 1 bien ubicado, cómo elegir el conector según el cable y los fallos que un probador barato no detecta.</p>
     <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 9 min de lectura</p>
   </div>
 </header>
@@ -254,116 +274,134 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="como-crimpar-conectores-rj45-pasantes-pass-through-de-manera-efectiva-hero.jpg?v=2" alt="Ilustración vista desde arriba de un cable de red con los ocho hilos ordenados según T568B pasando a través de un conector RJ45 pasante, junto a una crimpadora" loading="lazy">
-  <div class="caption">En un conector pasante los ocho hilos atraviesan el cuerpo del conector de lado a lado, lo que permite verlos e igualarlos antes de crimpar: esa es la diferencia que hace más fácil un buen crimpado.</div>
+  <img src="rj45-pasante-t568b-t568a.jpg" alt="Diagrama de los órdenes de colores T568B y T568A en un conector RJ45 visto con los contactos hacia arriba y el pin 1 a la izquierda, con la lista de colores por pin y una nota sobre cable directo, cable cruzado, auto MDI-X y par dividido" loading="lazy" width="1600" height="900">
+  <div class="caption">Sostén el conector con los contactos hacia arriba, el clip hacia abajo y la punta apuntando lejos de ti: el pin 1 queda a la izquierda. T568B y T568A solo intercambian el par naranja y el verde.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
     <li><a href="#que-es-un-pasante">Qué es un conector RJ45 pasante y en qué se diferencia del tradicional</a></li>
-    <li><a href="#herramientas">Herramientas necesarias</a></li>
-    <li><a href="#t568b">El orden de colores: T568B explicado</a></li>
+    <li><a href="#herramientas">Herramientas y materiales: el conector debe calzar con el cable</a></li>
+    <li><a href="#t568b">El orden de colores: T568B y T568A</a></li>
     <li><a href="#procedimiento">Procedimiento paso a paso</a></li>
     <li><a href="#verificacion">Verificación con probador de cable</a></li>
     <li><a href="#errores-comunes">Errores comunes que causan fallos intermitentes</a></li>
-    <li><a href="#cuando-usar">Cuándo conviene un pasante y cuándo un conector tradicional</a></li>
+    <li><a href="#cuando-usar">Cuándo conviene un pasante, un tradicional o un jack</a></li>
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
 
-
+<aside id="pack" class="pack-link" data-ukr-pack="pack-rj45-pasante" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-rj45-pasante" tabindex="-1" aria-hidden="true"><img src="/blog/pack-rj45-pasante.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-rj45-pasante">Pack RJ45 Pasante: la guía de crimpado, convertida en herramientas para armar y comprobar cada cable</a></h2>
+    <p>Cables de red que funcionan a la primera: conector compatible con tu cable, T568B con el pin 1 bien ubicado, pelado y crimpado de pasantes, inspección, mapa de cableado con un probador Arduino y PoE con cobre o CCA.</p>
+    <ul><li>Taller en Excel con 8 hojas: esquema de cada extremo con directo o cruzado y auto MDI-X, compatibilidad de hasta cuatro conectores con tu cable, largo del canal y PoE con cobre o CCA, registro de cables con etiquetas y gráfico, inspección de cada crimpado, materiales y tablas editables</li><li>Probador de cable para Arduino Uno o Nano: detecta abiertos, cortos, cruces, cable directo y cruzado</li><li>Script en Python: esquemas, análisis de un mapa de cableado, cálculo PoE y etiquetas desde un CSV</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-rj45-pasante">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-rj45-pasante">Ver el pack completo</a>
+  </div>
+</aside>
 
 <section id="que-es-un-pasante">
 <h2>Qué es un conector RJ45 pasante y en qué se diferencia del tradicional</h2>
-<p>Un conector RJ45 <strong>tradicional</strong> obliga a cortar los ocho hilos del cable a una longitud exacta —normalmente unos 12-13 mm— antes de insertarlos, porque solo así llegan al fondo del conector donde están los contactos. Calcular esa longitud a ojo, sin que ningún hilo quede más corto que otro, es la parte que más se falla cuando alguien crimpa RJ45 por primera vez: basta con que un hilo quede medio milímetro más corto para que ese contacto nunca llegue a hacer un buen puente eléctrico.</p>
-<p>Un conector <strong>pasante (pass-through)</strong> resuelve ese problema cambiando el diseño: el cuerpo del conector es hueco de punta a punta, así que los ocho hilos se insertan sin cortar y sobresalen por la punta delantera, visibles y fáciles de comparar uno por uno. Recién ahí, con los hilos ya alineados y a la vista, se crimpa; el propio proceso de crimpado empuja los contactos hacia los hilos y, al mismo tiempo, una cuchilla en la crimpadora corta al ras el sobrante que quedó asomando. El resultado es un margen de error mucho menor para quien recién empieza, a cambio de necesitar una crimpadora específica para pasantes (no todas las crimpadoras tradicionales tienen la cuchilla de corte al ras).</p>
+<p>En un conector RJ45 <strong>tradicional</strong>, los ocho hilos se cortan parejos a una medida fija antes de insertarlos y deben llegar justo al fondo, bajo los contactos. Si un hilo queda corto, su contacto no lo alcanza; si quedan largos, la chaqueta del cable no alcanza a entrar bajo la cuña de retención. Acertar con esa medida y mantener el orden de los colores mientras se empuja es la parte que más falla al principio.</p>
+<p>En un conector <strong>pasante</strong> (<em>pass-through</em>), el cuerpo está abierto en la punta. Los hilos se insertan largos, atraviesan el conector y salen por delante, de modo que puedes revisar el orden de los colores antes de crimpar. Al crimpar, los contactos bajan y perforan el aislante de cada hilo, la cuña aprieta la chaqueta y una cuchilla de la crimpadora corta al ras los ocho sobrantes.</p>
+<p>A cambio, necesitas una crimpadora con esa cuchilla (o cortar después con un alicate de corte al ras), y las puntas de cobre quedan en el frente del conector: el corte tiene que ser limpio, sin hilos asomando.</p>
 </section>
 
 <section id="herramientas">
-<h2>Herramientas necesarias</h2>
+<h2>Herramientas y materiales: el conector debe calzar con el cable</h2>
 <ul>
-<li><strong>Cable UTP Cat5e o Cat6:</strong> Cat5e alcanza sin problema 1 Gbps hasta 100 m, suficiente para la enorme mayoría de instalaciones domésticas y de automatización; Cat6 da más margen de ruido y es la opción razonable si el cable va a correr cerca de motores, variadores de frecuencia o cableado de potencia.</li>
-<li><strong>Conectores RJ45 pasantes:</strong> cómpralos siempre para la categoría igual o superior a la del cable —un conector Cat5e en un cable Cat6 se convierte en el eslabón más débil de todo el tramo.</li>
-<li><strong>Crimpadora para pasantes:</strong> es la única herramienta no intercambiable con un kit de RJ45 tradicional. Se reconoce porque en la mandíbula tiene una cuchilla adicional, separada de la que da forma al conector, específicamente para el corte al ras.</li>
-<li><strong>Pelacables o cuchilla:</strong> para retirar entre 2,5 y 3 cm de la chaqueta exterior del cable sin dañar el aislante de los hilos internos. Muchas crimpadoras para RJ45 traen esta función integrada.</li>
-<li><strong>Probador de cable de red (opcional, recomendado):</strong> un módulo de continuidad de bajo costo que verifica los ocho hilos uno por uno; no es indispensable pero ahorra mucho tiempo de diagnóstico frente a instalar el cable y descubrir el fallo días después.</li>
+<li><strong>Cable de cobre Cat5e o Cat6.</strong> Cat5e soporta Gigabit Ethernet en un canal de hasta 100 m, suficiente para casi cualquier casa o proyecto. Cat6 suma margen y permite 10 Gb/s en tramos cortos. Para tendidos fijos se usa cable de hilo <strong>sólido</strong>; para cables de parcheo que se mueven, cable <strong>multifilar</strong> (trenzado).</li>
+<li><strong>Conectores pasantes compatibles con ese cable.</strong> La categoría no basta: el conector tiene que aceptar el calibre del conductor (Cat5e suele ser 24 AWG y Cat6, 23 AWG), el diámetro del aislante de cada hilo y el tipo de conductor. Los contactos de dos puntas son para multifilar; con cable sólido pueden resbalar sobre el núcleo y fallar de forma intermitente. Si el cable es apantallado, el conector también debe serlo.</li>
+<li><strong>Crimpadora para pasantes:</strong> tiene una cuchilla que corta al ras el sobrante en el mismo movimiento. Algunos fabricantes venden matrices y conectores pensados para trabajar juntos; si mezclas marcas, prueba primero con un par de conectores.</li>
+<li><strong>Pelacables</strong> que corte solo la chaqueta, sin mellar el aislante de los hilos.</li>
+<li><strong>Probador de cable de red:</strong> uno básico de continuidad detecta hilos abiertos, cortos y cruces en segundos.</li>
 </ul>
 </section>
 
 <section id="t568b">
-<h2>El orden de colores: T568B explicado</h2>
-<p>Existen dos estándares de cableado, T568A y T568B, y la diferencia entre ellos es solo el orden en que se acomodan los pares naranja y verde; el resultado eléctrico es idéntico. En instalaciones nuevas y en la enorme mayoría del cableado residencial y comercial en Chile y Latinoamérica se usa <strong>T568B</strong> por convención, así que es el que conviene aprender de memoria si vas a crimpar más de un cable en tu vida.</p>
+<h2>El orden de colores: T568B y T568A</h2>
+<p>La norma TIA-568 define dos órdenes, T568A y T568B, que solo intercambian el par naranja y el verde; eléctricamente son equivalentes. T568B es el más común en instalaciones comerciales y en cables de parcheo; T568A es el exigido en instalaciones del gobierno de EE.UU. Lo importante es usar <strong>uno solo en toda la instalación</strong>. Aquí usamos T568B.</p>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Orden T568B, de izquierda a derecha con el conector mirando hacia ti, los contactos hacia arriba y el clip hacia abajo.</caption>
-<thead><tr><th>Pin</th><th>Color</th><th>Función típica (Ethernet)</th></tr></thead>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Orden T568B. Sostén el conector con los contactos hacia arriba, el clip hacia abajo y la punta apuntando lejos de ti (el cable viene hacia ti): el pin 1 queda a la izquierda.</caption>
+<thead><tr><th>Pin</th><th>Color</th><th>Par</th><th>10/100 Mb/s (lado del equipo)</th></tr></thead>
 <tbody>
-<tr><td>1</td><td>Blanco-Naranja</td><td>Transmisión +</td></tr>
-<tr><td>2</td><td>Naranja</td><td>Transmisión −</td></tr>
-<tr><td>3</td><td>Blanco-Verde</td><td>Recepción +</td></tr>
-<tr><td>4</td><td>Azul</td><td>Reservado (Gigabit lo usa)</td></tr>
-<tr><td>5</td><td>Blanco-Azul</td><td>Reservado (Gigabit lo usa)</td></tr>
-<tr><td>6</td><td>Verde</td><td>Recepción −</td></tr>
-<tr><td>7</td><td>Blanco-Marrón</td><td>Reservado (Gigabit lo usa)</td></tr>
-<tr><td>8</td><td>Marrón</td><td>Reservado (Gigabit lo usa)</td></tr>
+<tr><td>1</td><td>Blanco-naranja</td><td>1-2</td><td>Transmite +</td></tr>
+<tr><td>2</td><td>Naranja</td><td>1-2</td><td>Transmite −</td></tr>
+<tr><td>3</td><td>Blanco-verde</td><td>3-6</td><td>Recibe +</td></tr>
+<tr><td>4</td><td>Azul</td><td>4-5</td><td>Sin uso</td></tr>
+<tr><td>5</td><td>Blanco-azul</td><td>4-5</td><td>Sin uso</td></tr>
+<tr><td>6</td><td>Verde</td><td>3-6</td><td>Recibe −</td></tr>
+<tr><td>7</td><td>Blanco-café</td><td>7-8</td><td>Sin uso</td></tr>
+<tr><td>8</td><td>Café</td><td>7-8</td><td>Sin uso</td></tr>
 </tbody>
 </table>
 </div>
+<p>A 10 y 100 Mb/s solo se usan los pares 1-2 y 3-6. Gigabit Ethernet usa <strong>los cuatro pares</strong>, en ambas direcciones a la vez, y PoE puede llevar la alimentación por los pares 1-2 y 3-6 o por 4-5 y 7-8. Por eso los ocho hilos deben quedar bien, aunque tu equipo sea de 100 Mb/s.</p>
+<p>Fíjate en que el par 3-6 queda separado por el par 4-5. Si ordenas los colores «en fila» (blanco-naranja, naranja, blanco-verde, verde…) en ambos extremos, cada pin llega a su par del otro lado y el probador marca todo bien, pero los pines 3 y 6 ya no son un par trenzado: es un <strong>par dividido</strong>, y el enlace falla o anda lento.</p>
 <div class="note">
-<strong>Cable directo vs cable cruzado:</strong> si usas T568B en ambos extremos del cable obtienes un cable directo (straight-through), el que necesitas en el 99% de los casos: de un dispositivo a un switch o router. Un cable cruzado (T568B en un extremo, T568A en el otro) prácticamente no se usa hoy porque casi todas las interfaces Ethernet modernas —incluidas las de placas como Raspberry Pi o Arduino con shield Ethernet— tienen auto-detección MDI-X y no lo necesitan.
+<strong>Cable directo vs cable cruzado:</strong> con el mismo orden en ambos extremos obtienes un cable directo, el que se usa para conectar un equipo a un switch o router. El cable cruzado (T568B en un extremo y T568A en el otro) casi no se necesita porque la mayoría de los equipos actuales tiene auto MDI-X. Hay excepciones: el chip W5500 de muchos módulos Ethernet para Arduino no tiene auto MDI-X, según WIZnet, así que para conectarlo directo a otro W5500, sin switch de por medio, hace falta un cable cruzado.
 </div>
 </section>
 
+<div class="note pack-callout"><strong>¿Tu cable va a funcionar a la primera?</strong> El <a href="/producto-digital/pack-rj45-pasante">Pack RJ45 Pasante</a> trae un taller en Excel que revisa si tu conector calza con tu cable, te dice si el cable sale directo o cruzado y calcula el PoE, un probador de cable con Arduino y una guía de 18 páginas, por <span data-price-slug="pack-rj45-pasante">$7.990</span>.</div>
 
 <section id="procedimiento">
 <h2>Procedimiento paso a paso</h2>
 <ol>
-<li><strong>Pela la chaqueta exterior:</strong> retira entre 2,5 y 3 cm de la cubierta plástica exterior sin cortar los hilos internos. Si tu pelacables corta demasiado profundo la primera vez, es preferible pasarse un poco de largo y recortar después que arriesgarse a mellar el aislante de un hilo.</li>
-<li><strong>Destrenza y ordena los pares:</strong> separa los cuatro pares trenzados y acomoda los ocho hilos en el orden T568B de la tabla anterior. Mantenlos lo más planos y paralelos posible entre sí, sin cruces.</li>
-<li><strong>Iguala las puntas con un corte limpio:</strong> con los ocho hilos ya en orden, dales un solo corte recto y parejo con la cuchilla, dejando unos 12-14 mm libres desde el borde de la chaqueta. A diferencia de un conector tradicional, aquí no necesitas una precisión milimétrica: el excedente se recorta después dentro de la crimpadora.</li>
-<li><strong>Inserta en el conector pasante:</strong> desliza los ocho hilos dentro del cuerpo del conector, empujando hasta que la chaqueta exterior del cable quede firme dentro del cuerpo (no solo los hilos pelados) y los ocho hilos asomen por la punta delantera. Revisa visualmente, a contraluz si es necesario, que el orden de colores siga siendo el correcto de punta a punta.</li>
-<li><strong>Crimpa:</strong> introduce el conector en la mandíbula de la crimpadora y aprieta con firmeza y de forma continua hasta el tope. Este movimiento hace tres cosas a la vez: empuja los contactos metálicos para que perforen el aislante de cada hilo, cierra la pestaña de retención sobre la chaqueta del cable, y corta al ras el sobrante de los ocho hilos que asomaba por la punta.</li>
-<li><strong>Repite en el otro extremo</strong> con el mismo orden T568B para obtener un cable directo.</li>
+<li><strong>Coloca la bota</strong> (el capuchón plástico) en el cable antes de empezar, si vas a usar una. Después no entra.</li>
+<li><strong>Pela la chaqueta:</strong> retira unos 2,5 a 3,5 cm sin mellar los hilos. Platinum Tools indica dejar entre 1 y 1,5 pulgadas (2,5 a 3,8 cm) de conductores. Si el cable Cat6 tiene una cruceta plástica en el centro, córtala al ras de la chaqueta.</li>
+<li><strong>Destrenza y ordena:</strong> abre los pares solo lo necesario, ordena los ocho hilos en T568B y aplánalos uno junto al otro, sin cruces.</li>
+<li><strong>Corta las puntas parejas</strong> con un corte recto, <strong>dejando los hilos largos</strong>. No los cortes a 12 o 14 mm como en un conector tradicional: deben atravesar el cuerpo y salir por la punta.</li>
+<li><strong>Inserta</strong> los hilos hasta que salgan varios milímetros por la punta y la chaqueta entre en el conector y pase la cuña de retención (al menos unos 6 mm más allá de la cuña, según BICSI). Revisa el orden de los colores en la punta, con el pin 1 a la izquierda.</li>
+<li><strong>Crimpa</strong> con un solo movimiento continuo hasta el tope. Los contactos perforan el aislante, la cuña aprieta la chaqueta y la cuchilla corta los sobrantes al ras.</li>
+<li><strong>Revisa la punta:</strong> ningún hilo asomando, los ocho contactos hundidos a la misma altura y la chaqueta atrapada bajo la cuña.</li>
+<li><strong>Repite en el otro extremo</strong> con el mismo orden para obtener un cable directo, y pruébalo.</li>
 </ol>
 </section>
 
 <section id="verificacion">
 <h2>Verificación con probador de cable</h2>
-<p>Antes de dar el cable por bueno, conecta ambos extremos al probador y confirma que los ocho LEDs (o el patrón que use tu modelo) se enciendan en el mismo orden en ambos lados. Un probador de bajo costo detecta los tres fallos más comunes:</p>
+<p>Conecta ambos extremos al probador y confirma que los ocho LEDs se encienden en el mismo orden en ambos lados. Un probador de continuidad básico detecta:</p>
 <ul>
-<li><strong>Circuito abierto:</strong> un hilo que no hace contacto; el LED correspondiente no enciende en ningún lado.</li>
-<li><strong>Cruce de pines:</strong> dos hilos invertidos entre sí; los LEDs encienden pero en el orden incorrecto.</li>
-<li><strong>Cortocircuito entre pines:</strong> dos hilos en contacto eléctrico entre sí, normalmente por un hilo pelado de más tocando a su vecino.</li>
+<li><strong>Circuito abierto:</strong> un hilo que no hace contacto; su LED no enciende.</li>
+<li><strong>Cruce de pines:</strong> dos hilos invertidos; los LEDs encienden en otro orden.</li>
+<li><strong>Cortocircuito:</strong> dos hilos unidos, por ejemplo por un sobrante mal cortado; varios LEDs encienden juntos o en un patrón raro, según el modelo.</li>
 </ul>
-<p>Si tu proyecto es de automatización o robótica y el cable Ethernet va a alimentar, por ejemplo, un módulo con Power over Ethernet (PoE) o un controlador basado en ESP32 con interfaz de red, verificar el cable antes de conectarlo evita perder tiempo depurando el lado equivocado del sistema cuando el problema en realidad estaba en el crimpado.</p>
+<p>Lo que <strong>no</strong> detecta es el par dividido, porque cada pin sigue llegando a su par del otro extremo. Fluke Networks lo describe como el fallo más difícil de encontrar con un mapa de cableado: pasa la prueba de continuidad y falla por completo en diafonía. Tampoco mide largo, atenuación ni calidad de la señal; para eso existen certificadores profesionales.</p>
+<p>Si el cable va a alimentar un equipo con PoE o a conectar un controlador con interfaz de red, probarlo antes de instalarlo evita buscar el problema en el lado equivocado.</p>
 </section>
 
 <section id="errores-comunes">
 <h2>Errores comunes que causan fallos intermitentes</h2>
-<p>Los fallos "duros" —un cable que directamente no conecta— se detectan de inmediato con el probador. Los que de verdad hacen perder tiempo son los <strong>intermitentes</strong>, que funcionan la mayoría del tiempo y fallan bajo condiciones específicas:</p>
 <ul>
-<li><strong>Chaqueta exterior fuera de la pestaña de retención:</strong> si solo quedan atrapados los hilos pelados y no la chaqueta del cable, cualquier tirón por accidente transmite toda la fuerza directamente a los ocho contactos individuales, que terminan aflojándose con el tiempo. Es la causa número uno de conexiones que "andaban bien" y empiezan a fallar semanas después.</li>
-<li><strong>Destrenzado excesivo:</strong> el estándar permite destrenzar como máximo unos 13 mm de cada par antes de que empiece a degradarse la cancelación de ruido entre pares, algo que en Cat6 (usado a menudo cerca de motores o variadores de frecuencia en talleres de robótica) se nota mucho más que en Cat5e.</li>
-<li><strong>Presión de crimpado incompleta:</strong> apretar la crimpadora sin llegar hasta el tope deja los contactos haciendo un puente eléctrico débil, que puede funcionar en las pruebas iniciales y fallar más adelante con la vibración o los cambios de temperatura. La crimpadora debe cerrarse por completo y sentir el "clic" de tope, no detenerse a mitad de camino.</li>
-<li><strong>Cable de mala calidad con hilos de cobre revestido de aluminio (CCA):</strong> es más frágil, se rompe con facilidad al destrenzar y tiene mayor resistencia eléctrica que el cobre puro. Para instalaciones permanentes conviene verificar que el cable sea de cobre sólido ("bare copper" o "pure copper" en el empaque), no CCA.</li>
+<li><strong>Chaqueta fuera de la cuña de retención:</strong> si la cuña aprieta solo los hilos, cualquier tirón llega directo a los contactos y la conexión termina fallando semanas después.</li>
+<li><strong>Destrenzado excesivo:</strong> TIA-568 pide mantener el trenzado de cada par hasta 13 mm del punto de terminación en Cat5e, Cat6 y Cat6A. Destrenza solo lo justo para ordenar.</li>
+<li><strong>Crimpado incompleto:</strong> si no llegas al tope, algún contacto queda alto y hace un contacto débil que falla con la vibración o la temperatura.</li>
+<li><strong>Conector equivocado para el cable:</strong> contactos para multifilar en cable sólido, o un conector hecho para hilos más delgados o más gruesos que los de tu cable.</li>
+<li><strong>Sobrante mal cortado:</strong> una punta de cobre que asoma en el frente puede tocar a la vecina o dañar los contactos del jack.</li>
+<li><strong>Cable de aluminio revestido de cobre (CCA):</strong> Fluke Networks señala que no cumple TIA-568 ni ISO/IEC 11801, que el aluminio tiene alrededor de 55 % más resistencia que el cobre y que no es apto para PoE, porque se calienta más. Busca cable de cobre sólido («solid bare copper») con certificación verificable.</li>
 </ul>
 </section>
 
 <section id="cuando-usar">
-<h2>Cuándo conviene un pasante y cuándo un conector tradicional</h2>
-<p>Los conectores pasantes son la opción recomendable por defecto para quien recién empieza, para instalaciones con muchos cables por hacer (paneles de patch, cableado estructurado de un taller) y para cualquier situación donde el margen de error humano importa más que ahorrar unos pesos en herramienta. Los conectores tradicionales siguen siendo válidos cuando ya tienes la técnica dominada, cuando el espacio de trabajo es muy reducido para que sobresalgan hilos por la punta antes de cortar, o cuando ya posees una crimpadora tradicional y no justifica comprar una nueva para pocos cables ocasionales.</p>
+<h2>Cuándo conviene un pasante, un tradicional o un jack</h2>
+<p>Los pasantes son una buena opción para cables de parcheo y para quien crimpa de vez en cuando: el orden de los colores se revisa a la vista y no hay que cortar a una medida exacta. El conector tradicional sigue siendo válido si ya dominas la técnica o tienes una crimpadora sin cuchilla.</p>
+<p>En un cableado fijo, como el de una casa o un taller, lo habitual es terminar el cable sólido en <strong>jacks</strong> (keystone o patch panel, con herramienta de impacto) y conectar los equipos con cables de parcheo. Poner un plug directamente en el cable fijo se reserva para equipos como cámaras o puntos de acceso, con conectores aptos para cable sólido.</p>
 </section>
-
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Los conectores RJ45 pasantes funcionan igual de bien que los tradicionales una vez crimpados?</summary><p>Sí, eléctricamente no hay diferencia entre un conector pasante bien crimpado y uno tradicional bien crimpado: ambos terminan con los ocho contactos haciendo el mismo tipo de puente perforante sobre cada hilo. La ventaja del pasante no está en el resultado final sino en la probabilidad de llegar a ese resultado sin errores, porque permite ver y corregir el orden de los hilos antes de crimpar, algo que el conector tradicional no permite una vez que insertas los hilos ya cortados a medida.</p></details>
-<details><summary>¿Necesito una crimpadora distinta para conectores pasantes?</summary><p>Sí, es la única herramienta que no es intercambiable entre ambos sistemas. Una crimpadora para conectores pasantes tiene una cuchilla adicional en la mandíbula, separada del mecanismo que forma el conector, cuya única función es cortar al ras los ocho hilos sobrantes durante el mismo movimiento de crimpado. Una crimpadora tradicional no tiene esa cuchilla y no cortará el sobrante, dejando hilos expuestos que pueden hacer cortocircuito entre sí.</p></details>
-<details><summary>¿Puedo crimpar un conector RJ45 sin probador de cable y confiar en que quedó bien?</summary><p>Puedes, y en la mayoría de los casos un crimpado correcto con conector pasante funciona a la primera sin necesidad de probador. El riesgo es que un fallo intermitente —el más común y el más difícil de diagnosticar después— no se manifiesta de inmediato, sino con el uso, la vibración o los cambios de temperatura. Un probador de bajo costo elimina esa incertidumbre en segundos y es, en relación a su precio, una de las herramientas con mejor retorno de tiempo ahorrado en cualquier taller.</p></details>
-<details><summary>¿Qué categoría de cable debo usar para un proyecto de automatización con Ethernet cerca de motores?</summary><p>Cat6 es la recomendación razonable en ese escenario, porque su trenzado más apretado y, en las versiones apantalladas (Cat6 STP/FTP), su malla de protección ofrecen mayor inmunidad al ruido electromagnético que generan motores, variadores de frecuencia y fuentes conmutadas cercanas. Si además el cable corre paralelo y a corta distancia de cableado de potencia durante varios metros, separarlo físicamente al menos 10-15 cm reduce el acoplamiento de ruido mucho más que cualquier mejora incremental en la categoría del cable.</p></details>
-<details><summary>¿Por qué mi cable enciende los ocho LEDs del probador pero el dispositivo igual no conecta a la red?</summary><p>Un probador de continuidad básico solo confirma que existe conducción eléctrica en cada uno de los ocho hilos; no verifica velocidad, calidad de la señal a la frecuencia de trabajo real ni la longitud máxima recomendada del tramo. Si el cable pasa el probador pero el enlace no sube o es inestable, revisa que no supere los 100 metros de longitud total, que no esté doblado en ángulos muy cerrados, y que ambos extremos usen el mismo estándar T568B; con eso descartado, el problema suele estar en el switch, el puerto o la configuración de red, no en el cable.</p></details>
+<details><summary>¿Los conectores RJ45 pasantes funcionan igual de bien que los tradicionales una vez crimpados?</summary><p>Sí, si el conector es el adecuado para el cable y el corte al ras quedó limpio: ambos usan los mismos contactos que perforan el aislante de cada hilo. La ventaja del pasante es que permite ver el orden de los colores en la punta antes de crimpar y no obliga a cortar los hilos a una medida exacta.</p></details>
+<details><summary>¿Necesito una crimpadora distinta para conectores pasantes?</summary><p>Es lo recomendable. Una crimpadora para pasantes tiene una cuchilla que corta los ocho hilos al ras del frente en el mismo movimiento. Con una crimpadora tradicional muchos pasantes se pueden crimpar igual, pero después hay que cortar el sobrante a mano con un alicate de corte al ras, y cualquier punta que quede asomando puede tocar a su vecina o dañar el jack.</p></details>
+<details><summary>¿Puedo crimpar un conector RJ45 sin probador de cable y confiar en que quedó bien?</summary><p>Puedes, y muchas veces funciona a la primera. Pero un hilo abierto o dos pines cruzados solo se descubren al usarlo, y un probador básico los muestra en segundos. Ten en cuenta que ese probador no detecta un par dividido: para evitarlo, sigue el orden T568B o T568A sin inventar el tuyo.</p></details>
+<details><summary>¿Qué cable debo usar para un proyecto de automatización con Ethernet cerca de motores?</summary><p>Lo que protege del ruido es el apantallado y la separación, no la categoría por sí sola: un Cat6 UTP no tiene malla. Cerca de variadores y motores usa cable apantallado (F/UTP o S/FTP) con conectores apantallados y la pantalla puesta a tierra como indique el fabricante del equipo, sepáralo del cableado de potencia y crúzalo en ángulo recto cuando tenga que cruzarlo.</p></details>
+<details><summary>¿Por qué mi cable enciende los ocho LEDs del probador pero el dispositivo igual no conecta a la red?</summary><p>Un probador de continuidad solo confirma que cada pin llega al mismo pin del otro extremo. No detecta un par dividido (por ejemplo, colores ordenados «en fila» en vez de T568B), contactos que fallan con la señal real, cable CCA ni tramos de más de 100 m. También revisa si uno de los equipos no tiene auto MDI-X, como el chip W5500 de muchos módulos para Arduino, conectado directo a otro sin switch: ahí necesitas un cable cruzado.</p></details>
 </div>
 </section>
 
@@ -384,10 +422,15 @@ details p{padding-top:10px;margin-bottom:0}
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
 <p style="font-size:.9rem;color:#57534a;">Referencias que sustentan los conceptos generales de la guía. Los valores exactos pueden variar según el fabricante.</p>
 <ul>
-<li><a href="https://www.iso.org/standard/50941.html" target="_blank" rel="noopener noreferrer">ISO/IEC 11801 — Cableado genérico para instalaciones de cliente</a></li>
-<li><a href="https://www.tiaonline.org/" target="_blank" rel="noopener noreferrer">Telecommunications Industry Association — Estándares TIA/EIA-568</a></li>
+<li><a href="https://open-exam-prep.com/study-guides/bicsi-inst1-copper/ch06-copper-termination/8p8c-modular-jacks-plugs" target="_blank" rel="noopener noreferrer">Guía BICSI INST1 — Jacks y plugs 8P8C: destrenzado de 13 mm, T568A/T568B, cuña de retención y contactos para sólido o multifilar</a></li>
+<li><a href="https://manualmachine.com/platinumtools/ezexrj45/27964807-users-guide" target="_blank" rel="noopener noreferrer">Platinum Tools — Guía de uso de conectores pasantes ezEX-RJ45 (pelado, inserción y corte al ras)</a></li>
+<li><a href="https://icc.com/help/position-1-located-rj-45-modular-plug-jack/" target="_blank" rel="noopener noreferrer">ICC — Dónde está la posición 1 en un plug RJ45</a></li>
+<li><a href="https://jp.flukenetworks.com/blog/cabling-chronicles/wire-map-testing-it-s-not-all-about-color" target="_blank" rel="noopener noreferrer">Fluke Networks — Wire map testing: el par dividido</a></li>
+<li><a href="https://es.flukenetworks.com/createpdf/es/content/application-note-copper-clad-aluminum-cables" target="_blank" rel="noopener noreferrer">Fluke Networks — Nota de aplicación sobre cables de aluminio revestido de cobre (CCA)</a></li>
+<li><a href="https://forum.wiznet.io/t/topic/6045" target="_blank" rel="noopener noreferrer">WIZnet — El W5500 no tiene auto MDI-X</a></li>
+<li><a href="https://www.tiaonline.org/" target="_blank" rel="noopener noreferrer">Telecommunications Industry Association — Estándares TIA-568</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 1 de septiembre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 8 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -451,5 +494,6 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
