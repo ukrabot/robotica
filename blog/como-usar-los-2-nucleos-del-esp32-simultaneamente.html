@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cómo Usar los 2 Núcleos del ESP32 Simultáneamente</title>
-<meta name="description" content="Guía práctica para usar los dos núcleos del ESP32 con FreeRTOS: crear tareas con xTaskCreatePinnedToCore, prioridades, colas, semáforos, secciones críticas, watchdog y errores frecuentes explicados con código.">
+<meta name="description" content="Cómo usar los dos núcleos del ESP32 con FreeRTOS y Arduino: xTaskCreatePinnedToCore, prioridades reales del sistema, colas, mutex, secciones críticas, watchdog y un ejemplo completo con MQTT.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/como-usar-los-2-nucleos-del-esp32-simultaneamente">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cómo Usar los 2 Núcleos del ESP32 Simultáneamente">
-<meta property="og:description" content="xTaskCreatePinnedToCore, colas, mutex y watchdog: cómo repartir trabajo entre los dos núcleos del ESP32 sin corromper datos.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/esp32_dual_core_hero.jpg">
+<meta property="og:description" content="Tareas ancladas a cada núcleo, prioridades reales de Wi-Fi y lwIP, colas, mutex y watchdog: cómo repartir trabajo en el ESP32 sin corromper datos.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/esp32-dos-nucleos-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/como-usar-los-2-nucleos-del-esp32-simultaneamente">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cómo Usar los 2 Núcleos del ESP32 Simultáneamente">
-<meta name="twitter:description" content="Aprende a usar los dos núcleos del ESP32 con FreeRTOS: tareas, colas, semáforos y los errores que cuelgan la placa.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/esp32_dual_core_hero.jpg">
+<meta name="twitter:description" content="Tareas ancladas a cada núcleo, prioridades reales, colas, mutex y el watchdog que reinicia tu ESP32.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/esp32-dos-nucleos-hero.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cómo Usar los 2 Núcleos del ESP32 Simultáneamente",
-  "description": "Guía técnica completa sobre programación multinúcleo en el ESP32: arquitectura interna con los núcleos PRO_CPU y APP_CPU y el reparto por defecto de tareas del sistema, fundamentos de FreeRTOS aplicados al ESP32, creación de tareas con xTaskCreate y xTaskCreatePinnedToCore, dimensionado del tamaño de pila y detección de desbordamientos, sistema de prioridades y planificación preventiva, comunicación segura entre núcleos mediante colas, protección de recursos compartidos con semáforos y mutex, secciones críticas y variables atómicas, uso correcto de volatile, notificaciones de tarea como mecanismo ligero, gestión del watchdog y de la cesión de CPU, patrones de diseño recomendados como productor-consumidor, errores frecuentes que provocan reinicios y guarda de pánico, y medición del uso real de CPU por núcleo.",
+  "description": "Guía técnica sobre programación multinúcleo en el ESP32 con FreeRTOS y Arduino-ESP32: arquitectura PRO_CPU y APP_CPU, variantes de uno y dos núcleos, creación de tareas ancladas con xTaskCreatePinnedToCore, prioridades por defecto de las tareas del sistema según Espressif, colas, mutex, secciones críticas y notificaciones, comportamiento del watchdog de tareas en Arduino, errores frecuentes y un ejemplo completo de estación de sensores con MQTT.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-09",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/como-usar-los-2-nucleos-del-esp32-simultaneamente"
   },
-  "image": "https://www.ukrabot.cl/blog/esp32_dual_core_hero.jpg",
+  "image": "https://www.ukrabot.cl/blog/esp32-dos-nucleos-hero.jpg",
   "proficiencyLevel": "Intermedio",
   "dependencies": "ESP32 con procesador dual-core, Arduino IDE o ESP-IDF, FreeRTOS incluido en el framework, cable USB de datos",
-  "wordCount": "3200",
+  "wordCount": "3124",
   "inLanguage": "es-CL"
 }
 </script>
@@ -94,54 +94,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Todos los ESP32 tienen dos núcleos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. El ESP32 original, el ESP32-S3 y el ESP32-P4 son de doble núcleo. El ESP32-S2, el ESP32-C3 y el ESP32-C6 tienen un solo núcleo principal. En estas variantes de un núcleo, la función xTaskCreatePinnedToCore compila sin errores pero el parámetro de núcleo se ignora y todas las tareas comparten el mismo procesador. Verifica el modelo exacto de tu placa antes de diseñar en torno al multinúcleo."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo usar delay() dentro de una tarea de FreeRTOS?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En el ESP32, la función delay() de Arduino está implementada sobre vTaskDelay(), así que cede el procesador correctamente y su uso dentro de una tarea es aceptable. Lo que sí bloquea el núcleo es un bucle while activo sin ninguna cesión, o el uso de delayMicroseconds() con valores grandes, que sí es una espera activa. Para tareas periódicas, vTaskDelayUntil() es preferible porque mantiene el periodo exacto sin acumular deriva."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cuánta pila necesita una tarea del ESP32?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Depende de lo que haga. Una tarea sencilla con aritmética y llamadas a digitalRead funciona con 2048 bytes. Si usa Serial.printf, cadenas String o bibliotecas de red, empieza en 4096 y sube a 8192 para tareas con WiFi, TLS o MQTT. Recuerda que en el ESP32 el parámetro se expresa en bytes, no en palabras. La forma correcta de ajustarlo es medir con uxTaskGetStackHighWaterMark tras ejecutar todos los caminos del código y dejar un margen del 25 por ciento."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Por qué mi ESP32 se reinicia con el mensaje del task watchdog?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Porque una tarea acaparó un núcleo durante más de cinco segundos sin ceder el procesador, impidiendo que se ejecutara la tarea IDLE. La causa habitual es un bucle for o while que consulta constantemente un pin o una condición sin ninguna llamada a vTaskDelay. La solución inmediata es añadir vTaskDelay al final del bucle; la solución correcta es rediseñar la tarea para que se bloquee esperando un evento mediante una cola, un semáforo o una notificación."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo compartir una variable global entre los dos núcleos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No de forma directa y segura. Cada núcleo tiene su propia caché, una estructura de varios campos puede leerse a medio escribir y el compilador puede reordenar accesos. Para datos que fluyen de una tarea a otra usa una cola de FreeRTOS, que copia por valor y es segura entre núcleos. Para variables simples de acceso muy frecuente usa una sección crítica con portMUX_TYPE, y para recursos compartidos como un bus I2C usa un mutex. La palabra clave volatile por sí sola no resuelve el problema."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué ganancia real de rendimiento obtengo al usar los dos núcleos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No es el doble. La mejora depende de si tu carga se puede dividir en partes verdaderamente independientes. El beneficio principal del multinúcleo en el ESP32 no suele ser la velocidad bruta sino el aislamiento temporal: al mover el muestreo de sensores o el control de motores al núcleo 1, dejan de verse afectados por las pausas impredecibles que introducen las pilas de WiFi y Bluetooth en el núcleo 0. Esa previsibilidad vale más que el rendimiento adicional en la mayoría de los proyectos."
-      }
-    }
+    {"@type":"Question","name":"¿Todos los ESP32 tienen dos núcleos?","acceptedAnswer":{"@type":"Answer","text":"No. El ESP32 clásico, el ESP32-S3 y el ESP32-P4 tienen dos núcleos principales; el ESP32-S2, el C2, el C3, el C5 y el C6 tienen uno. Incluso hubo ESP32 clásicos de un núcleo, como el ESP32-S0WD. En un chip de un núcleo, pasar 1 como núcleo a xTaskCreatePinnedToCore no se ignora: dispara una aserción y la placa se reinicia. Usa 0, tskNO_AFFINITY o la macro CONFIG_FREERTOS_UNICORE para que el mismo código funcione en ambos casos."}},
+    {"@type":"Question","name":"¿Puedo usar delay() dentro de una tarea de FreeRTOS?","acceptedAnswer":{"@type":"Answer","text":"Sí. En el ESP32, la función delay() de Arduino está implementada sobre vTaskDelay(), así que bloquea la tarea y cede el procesador. Lo que acapara el núcleo es un bucle while que consulta una condición sin ceder, o delayMicroseconds() con valores grandes, que es una espera activa. Para tareas periódicas, vTaskDelayUntil() es preferible porque mantiene el periodo sin acumular deriva."}},
+    {"@type":"Question","name":"¿Cuánta pila necesita una tarea del ESP32?","acceptedAnswer":{"@type":"Answer","text":"Depende de lo que haga. Una tarea sencilla con aritmética y llamadas a digitalRead funciona con 2048 bytes. Si usa Serial.printf, cadenas String o bibliotecas de red, empieza en 4096 y sube a 8192 para tareas con Wi-Fi, TLS o MQTT. En el ESP32 el parámetro se expresa en bytes, no en palabras. Para ajustarlo, mide con uxTaskGetStackHighWaterMark después de recorrer todos los caminos del código y deja un margen del 25 por ciento."}},
+    {"@type":"Question","name":"¿Por qué mi ESP32 se reinicia con el mensaje del task watchdog?","acceptedAnswer":{"@type":"Answer","text":"Porque la tarea IDLE del núcleo 0 no pudo ejecutarse durante 5 segundos: una tarea de mayor prioridad en ese núcleo nunca cedió el procesador. En Arduino-ESP32 solo se vigila por defecto la IDLE del núcleo 0, así que un bucle sin pausas en el núcleo 1 no reinicia la placa, aunque deja sin CPU a las tareas de menor prioridad. La solución inmediata es añadir vTaskDelay al bucle; la correcta es que la tarea se bloquee esperando un evento con una cola, un semáforo o una notificación."}},
+    {"@type":"Question","name":"¿Puedo compartir una variable global entre los dos núcleos?","acceptedAnswer":{"@type":"Answer","text":"No de forma directa y segura. Aunque ambos núcleos ven la misma RAM, una operación como contador++ no es atómica, una estructura de varios campos puede leerse a medio escribir y el compilador puede reordenar accesos. Para datos que fluyen de una tarea a otra usa una cola de FreeRTOS; para variables pequeñas de acceso muy frecuente, una sección crítica con portMUX_TYPE; y para recursos compartidos como un bus I2C, un mutex. La palabra clave volatile por sí sola no resuelve el problema."}},
+    {"@type":"Question","name":"¿Qué ganancia real de rendimiento obtengo al usar los dos núcleos?","acceptedAnswer":{"@type":"Answer","text":"No es el doble. La mejora depende de si tu carga se puede dividir en partes realmente independientes. El beneficio principal del multinúcleo en el ESP32 no suele ser la velocidad bruta sino el aislamiento temporal: al mover el muestreo de sensores o el control de motores al núcleo 1, dejan de verse afectados por las pausas impredecibles que introducen Wi-Fi y Bluetooth en el núcleo 0."}}
   ]
 }
 </script>
@@ -285,6 +243,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -307,12 +285,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="esp32_dual_core_hero.jpg" alt="Placa de desarrollo ESP32 sobre una protoboard con un osciloscopio mostrando dos señales simultáneas en el fondo" fetchpriority="high">
+  <img src="esp32-dos-nucleos-hero.jpg" alt="Ilustración de una placa de desarrollo ESP32 con dos líneas de tiempo: el núcleo 0 ejecutando tareas de red de duración variable y el núcleo 1 ejecutando una tarea periódica regular, con flechas que muestran datos pasando de un núcleo al otro" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">ESP32 y microcontroladores · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">ESP32 y microcontroladores · Actualizado el <time datetime="2026-12-09">9 de diciembre de 2026</time></div>
     <h1>Cómo Usar los 2 Núcleos del ESP32 Simultáneamente</h1>
     <p>Tu ESP32 tiene dos procesadores y probablemente estés usando uno solo. El problema no es arrancar el segundo: es compartir datos sin corromperlos.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 18 min de lectura</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 14 min de lectura</p>
   </div>
 </header>
 
@@ -320,8 +298,8 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="esp32_dual_core_esquema.svg" alt="Diagrama de los dos núcleos del ESP32 mostrando el reparto de tareas del sistema, las tareas de usuario ancladas a cada núcleo y la cola FreeRTOS que los comunica" loading="lazy">
-  <div class="caption">La cola es la frontera segura entre núcleos: los datos cruzan por ella, nunca por variables globales sin protección.</div>
+  <img src="esp32-dos-nucleos-tareas.jpg" alt="Diagrama de los dos núcleos del ESP32 con Arduino: en el núcleo 0 el controlador Wi-Fi con prioridad 23, esp_timer 22, el bucle de eventos 20, lwIP 18, una tarea de red del usuario y la tarea IDLE0 vigilada por el watchdog; en el núcleo 1 las tareas del usuario, loopTask con prioridad 1 y la tarea IDLE1 no vigilada por defecto; abajo, cola, mutex y notificación como mecanismos entre núcleos" loading="lazy" width="1600" height="900">
+  <div class="caption">Prioridades por defecto según Espressif y la configuración de Arduino-ESP32 3.x. Los datos cruzan de un núcleo a otro por colas; los recursos compartidos se protegen con mutex.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -341,38 +319,58 @@ details p{padding-top:10px;margin-bottom:0}
   </ol>
 </div>
 
+<aside id="pack" class="pack-link" data-ukr-pack="pack-esp32-dos-nucleos" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-esp32-dos-nucleos" tabindex="-1" aria-hidden="true"><img src="/blog/pack-esp32-dos-nucleos.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-esp32-dos-nucleos">Pack ESP32 Dos Núcleos: la guía de FreeRTOS, convertida en herramientas para diseñar, probar y medir</a></h2>
+    <p>Usa los dos núcleos del ESP32 sin reinicios misteriosos: tareas ancladas con prioridades que no pelean con Wi-Fi, colas y pilas dimensionadas con números, mutex y secciones críticas, el watchdog explicado y una plantilla que se mide sola.</p>
+    <ul><li>Taller en Excel con 8 hojas: planificador de tareas con carga por núcleo y alertas según las reglas de Espressif, dimensionamiento de colas y pilas, tus prioridades frente a las del sistema, diagnóstico de mensajes de reinicio y registro con gráficos</li><li>Plantilla Arduino productor-consumidor para ESP32 que mide jitter, ocupación de la cola, heap y pila, y experimentos de carrera entre núcleos, notificación desde interrupción y mutex (compilados para ESP32, S3 y C3)</li><li>Script en Python: análisis del registro de la plantilla, tamaño de cola y de pila y carga de CPU por núcleo</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-esp32-dos-nucleos">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-esp32-dos-nucleos">Ver el pack completo</a>
+  </div>
+</aside>
+
 
 <section id="arquitectura">
 <h2>La arquitectura real del ESP32</h2>
-<p>El ESP32 clásico incorpora dos núcleos <strong>Xtensa LX6</strong> de 32 bits que funcionan a hasta 240 MHz. No son núcleos especializados ni desiguales: ambos tienen las mismas capacidades y acceden a la misma memoria. Sus nombres provienen del uso que Espressif les dio originalmente:</p>
+<p>El ESP32 clásico incorpora dos núcleos <strong>Xtensa LX6</strong> de 32 bits que funcionan a hasta 240 MHz. Ambos son iguales y comparten la misma memoria interna y los mismos periféricos. Sus nombres vienen del uso que Espressif les dio originalmente:</p>
 <ul>
-<li><strong>Núcleo 0 — PRO_CPU</strong> (<em>protocol CPU</em>): aquí se ejecutan por defecto las tareas de WiFi, Bluetooth y la pila TCP/IP.</li>
+<li><strong>Núcleo 0 — PRO_CPU</strong> (<em>protocol CPU</em>): aquí se ejecutan por defecto el controlador Wi-Fi, Bluetooth y, en Arduino, la pila TCP/IP (lwIP).</li>
 <li><strong>Núcleo 1 — APP_CPU</strong> (<em>application CPU</em>): aquí corre tu código de Arduino. Las funciones <code>setup()</code> y <code>loop()</code> viven en este núcleo.</li>
 </ul>
-<div class="note"><strong>Sorpresa habitual:</strong> si programas el ESP32 con el IDE de Arduino, ya estás usando FreeRTOS y ya estás usando los dos núcleos. Tu <code>loop()</code> es una tarea de FreeRTOS llamada <code>loopTask</code>, anclada al núcleo 1 con prioridad 1. Mientras tanto, el núcleo 0 mantiene viva la conectividad. Lo que falta no es activar nada, sino <strong>repartir tu propio trabajo</strong>.</div>
+<div class="note"><strong>Sorpresa habitual:</strong> si programas el ESP32 con el IDE de Arduino, ya estás usando FreeRTOS y ya estás usando los dos núcleos. Tu <code>loop()</code> es una tarea de FreeRTOS llamada <code>loopTask</code>, anclada al núcleo 1 con prioridad 1 y 8 KB de pila. Mientras tanto, el núcleo 0 mantiene viva la conectividad. Lo que falta no es activar nada, sino <strong>repartir tu propio trabajo</strong>.</div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Variante</th><th>Núcleos</th><th>Arquitectura</th><th>Frecuencia máxima</th><th>Multinúcleo</th></tr></thead>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Núcleos principales según la página de productos de Espressif. Algunos chips suman un núcleo de bajo consumo (LP) que no forma parte del planificador de FreeRTOS y se programa aparte.</caption>
+<thead><tr><th>Variante</th><th>Núcleos principales</th><th>Arquitectura</th><th>Frecuencia máxima</th><th>Multinúcleo con FreeRTOS</th></tr></thead>
 <tbody>
-<tr><td>ESP32 (original)</td><td>2</td><td>Xtensa LX6</td><td>240 MHz</td><td>Sí</td></tr>
+<tr><td>ESP32 (clásico)</td><td>2</td><td>Xtensa LX6</td><td>240 MHz</td><td>Sí</td></tr>
 <tr><td>ESP32-S2</td><td>1</td><td>Xtensa LX7</td><td>240 MHz</td><td>No</td></tr>
 <tr><td>ESP32-S3</td><td>2</td><td>Xtensa LX7</td><td>240 MHz</td><td>Sí</td></tr>
+<tr><td>ESP32-C2</td><td>1</td><td>RISC-V</td><td>120 MHz</td><td>No</td></tr>
 <tr><td>ESP32-C3</td><td>1</td><td>RISC-V</td><td>160 MHz</td><td>No</td></tr>
-<tr><td>ESP32-C6</td><td>1 + 1 de bajo consumo</td><td>RISC-V</td><td>160 MHz</td><td>Parcial</td></tr>
-<tr><td>ESP32-P4</td><td>2</td><td>RISC-V</td><td>400 MHz</td><td>Sí</td></tr>
+<tr><td>ESP32-C5</td><td>1</td><td>RISC-V</td><td>240 MHz</td><td>No</td></tr>
+<tr><td>ESP32-C6</td><td>1 + núcleo LP</td><td>RISC-V</td><td>160 MHz</td><td>No</td></tr>
+<tr><td>ESP32-P4</td><td>2 + núcleo LP</td><td>RISC-V</td><td>400 MHz</td><td>Sí</td></tr>
 </tbody>
 </table>
 </div>
-<p>Antes de escribir código multinúcleo, verifica qué chip tienes. El código de esta guía funciona en ESP32 y ESP32-S3; en las variantes de un solo núcleo, <code>xTaskCreatePinnedToCore</code> compila pero ignora el parámetro de núcleo.</p>
+<p>Antes de escribir código multinúcleo, verifica qué chip tienes. Incluso entre los ESP32 clásicos hubo variantes de un solo núcleo, como el ESP32-S0WD, y el ESP32-U4WDH pasó a doble núcleo recién en 2021. En un chip de un núcleo solo existe el núcleo 0: <strong>pasar 1 a <code>xTaskCreatePinnedToCore</code> no se ignora</strong>, sino que dispara una aserción de FreeRTOS y la placa se reinicia. Para que el mismo código funcione en ambos casos:</p>
+<pre><code>#if CONFIG_FREERTOS_UNICORE
+  #define NUCLEO_APP 0      // chips de un núcleo: todo va al 0
+#else
+  #define NUCLEO_APP 1
+#endif</code></pre>
 </section>
 <section id="freertos">
 <h2>FreeRTOS en treinta segundos</h2>
 <p><strong>FreeRTOS</strong> es un sistema operativo de tiempo real que reparte el procesador entre varias <em>tareas</em>. Cada tarea es una función que se ejecuta en un bucle infinito y tiene su propia pila de memoria. El planificador decide en cada momento cuál se ejecuta, con dos reglas simples:</p>
 <ol>
 <li>Siempre corre la tarea lista de <strong>mayor prioridad</strong>.</li>
-<li>Entre tareas de igual prioridad, el tiempo se reparte por turnos (<em>round-robin</em>) cada tick del sistema, que en el ESP32 es de 1 ms por defecto.</li>
+<li>Entre tareas de igual prioridad, el tiempo se reparte por turnos (<em>round-robin</em>) en cada tick del sistema. En Arduino-ESP32 el tick es de 1 ms (1000 Hz); en ESP-IDF el valor por defecto es de 10 ms (100 Hz).</li>
 </ol>
-<p>La palabra "preventivo" es clave: el planificador <strong>puede interrumpir tu tarea en cualquier instrucción</strong> para dar paso a otra de mayor prioridad. Esa es exactamente la razón por la que compartir datos entre tareas requiere cuidado.</p>
+<p>El planificador es <strong>apropiativo</strong> (<em>preemptive</em>): puede interrumpir tu tarea en cualquier instrucción para dar paso a otra de mayor prioridad. Esa es exactamente la razón por la que compartir datos entre tareas requiere cuidado. Espressif advierte además que, con dos núcleos, el reparto por turnos entre tareas de igual prioridad no es perfectamente equitativo: no diseñes tu programa contando con él.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Estado</th><th>Significado</th></tr></thead>
@@ -384,7 +382,7 @@ details p{padding-top:10px;margin-bottom:0}
 </tbody>
 </table>
 </div>
-<p>El estado <strong>Blocked</strong> es el más importante y el peor entendido. Una tarea bloqueada <strong>no consume CPU</strong>: el planificador la ignora hasta que ocurra lo que espera. Por eso <code>vTaskDelay()</code> es radicalmente distinto de <code>delay()</code> de Arduino en un bucle vacío: el primero cede el procesador, el segundo también lo hace en ESP32, pero un bucle <code>while</code> sin cesión bloquea el núcleo entero.</p>
+<p>El estado <strong>Blocked</strong> es el más importante y el peor entendido. Una tarea bloqueada <strong>no consume CPU</strong>: el planificador la ignora hasta que ocurra lo que espera. <code>vTaskDelay()</code> bloquea la tarea y cede el núcleo, y en el ESP32 el <code>delay()</code> de Arduino hace lo mismo porque está implementado con <code>vTaskDelay()</code>. Lo que sí acapara el núcleo es una espera activa: un bucle <code>while</code> que consulta una condición sin ceder, o <code>delayMicroseconds()</code> con valores grandes.</p>
 </section>
 <section id="crear-tareas">
 <h2>Crear tareas ancladas a cada núcleo</h2>
@@ -398,7 +396,7 @@ details p{padding-top:10px;margin-bottom:0}
     TaskHandle_t *  pvCreatedTask, // manejador (puede ser NULL)
     BaseType_t      xCoreID        // 0, 1 o tskNO_AFFINITY
 );</code></pre>
-<div class="warning"><strong>Diferencia importante frente al FreeRTOS estándar:</strong> en el ESP32 el parámetro de pila se expresa en <strong>bytes</strong>, no en palabras de 4 bytes como en la implementación original. Un valor de 2048 significa 2 KB, no 8 KB. Quedarse corto provoca un desbordamiento de pila y un reinicio inmediato del chip.</div>
+<div class="warning"><strong>Diferencia importante frente al FreeRTOS estándar:</strong> en el ESP32 el parámetro de pila se expresa en <strong>bytes</strong>, no en palabras de 4 bytes como en la implementación original. Un valor de 2048 significa 2 KB, no 8 KB. Quedarse corto desborda la pila: Arduino-ESP32 la vigila con un «canario» y un punto de control al final de la pila, así que el chip se reinicia con un mensaje <code>Stack canary watchpoint triggered</code>.</div>
 <h3>Ejemplo mínimo funcional</h3>
 <pre><code>TaskHandle_t tareaSensorHandle = NULL;
 TaskHandle_t tareaRedHandle    = NULL;
@@ -428,7 +426,7 @@ void tareaRed(void *parametros) {
 void setup() {
   Serial.begin(115200);
 
-  xTaskCreatePinnedToCore(tareaSensor, "sensor", 4096, NULL, 2, &amp;tareaSensorHandle, 1);
+  xTaskCreatePinnedToCore(tareaSensor, "sensor", 4096, NULL, 2, &amp;tareaSensorHandle, NUCLEO_APP);
   xTaskCreatePinnedToCore(tareaRed,    "red",    4096, NULL, 1, &amp;tareaRedHandle,    0);
 }
 
@@ -441,49 +439,56 @@ void loop() {
 <h3>Dimensionar la pila correctamente</h3>
 <pre><code>// Consultar cuánta pila quedó sin usar (en bytes, valor mínimo histórico)
 UBaseType_t libre = uxTaskGetStackHighWaterMark(tareaSensorHandle);
-Serial.printf("Pila libre mínima: %u bytes\n", libre);</code></pre>
-<p>Método práctico: asigna 4096 bytes, ejecuta el programa haciendo todo lo que la tarea deba hacer, y consulta el <em>high water mark</em>. Ajusta dejando al menos un 25 % de margen. Las tareas que usan <code>Serial.printf</code>, cadenas <code>String</code>, TLS o la biblioteca WiFi necesitan bastante más: 8192 bytes es un punto de partida razonable en esos casos.</p>
+Serial.printf("Pila libre mínima: %u bytes\n", (unsigned)libre);</code></pre>
+<p>Método práctico: asigna 4096 bytes, ejecuta el programa haciendo todo lo que la tarea deba hacer, y consulta el <em>high water mark</em> (en el ESP32 también viene en bytes). Ajusta dejando al menos un 25 % de margen. Las tareas que usan <code>Serial.printf</code>, cadenas <code>String</code>, TLS o la biblioteca WiFi necesitan bastante más: 8192 bytes es un punto de partida razonable en esos casos.</p>
 </section>
 <section id="prioridades">
 <h2>Prioridades y reparto de trabajo</h2>
-<p>En el ESP32 las prioridades van de 0 (la más baja, reservada a la tarea inactiva) hasta <code>configMAX_PRIORITIES - 1</code>, que por defecto es 24. Algunas referencias útiles del sistema:</p>
+<p>En el ESP32 las prioridades van de 0 (la más baja, la de la tarea inactiva IDLE) hasta <code>configMAX_PRIORITIES - 1</code>, que por defecto es 24. Espressif publica las prioridades de las tareas del sistema:</p>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Prioridad</th><th>Ocupante habitual</th><th>Núcleo</th></tr></thead>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Según la guía de optimización de velocidad de ESP-IDF y la configuración de Arduino-ESP32 3.x. Pueden cambiar entre versiones.</caption>
+<thead><tr><th>Prioridad</th><th>Tarea del sistema</th><th>Núcleo</th></tr></thead>
 <tbody>
-<tr><td>0</td><td>Tarea IDLE</td><td>Ambos</td></tr>
-<tr><td>1</td><td><code>loopTask</code> de Arduino</td><td>1</td></tr>
-<tr><td>1</td><td>Tarea de eventos del sistema</td><td>0</td></tr>
-<tr><td>18</td><td>Pila WiFi</td><td>0</td></tr>
-<tr><td>23</td><td>Controlador de temporizadores</td><td>0</td></tr>
-<tr><td>24</td><td>Máxima disponible</td><td>—</td></tr>
+<tr><td>23</td><td>Controlador Wi-Fi; controlador Bluetooth</td><td>0 por defecto</td></tr>
+<tr><td>22</td><td><code>esp_timer</code> (temporizadores de alta resolución)</td><td>0</td></tr>
+<tr><td>21</td><td>Host Bluetooth NimBLE (si se usa)</td><td>0 por defecto</td></tr>
+<tr><td>20</td><td>Bucle de eventos por defecto (si se crea)</td><td>0</td></tr>
+<tr><td>18</td><td>Pila TCP/IP lwIP</td><td>Sin anclar en ESP-IDF; en Arduino, núcleo 0</td></tr>
+<tr><td>5</td><td>Cliente ESP-MQTT de ESP-IDF</td><td>Sin anclar</td></tr>
+<tr><td>2</td><td>Tareas de <code>wpa_supplicant</code></td><td>Sin anclar</td></tr>
+<tr><td>1</td><td><code>loopTask</code> de Arduino; temporizadores de FreeRTOS</td><td>1 y 0</td></tr>
+<tr><td>0</td><td>Tareas IDLE</td><td>Una por núcleo</td></tr>
 </tbody>
 </table>
 </div>
-<div class="warning"><strong>No pongas tus tareas por encima de la prioridad 18 en el núcleo 0</strong> salvo que sepas exactamente lo que haces: puedes dejar sin CPU a la pila WiFi y provocar desconexiones o reinicios por watchdog. Como regla, usa prioridades entre 1 y 5 para tareas de aplicación y reserva las altas para respuestas verdaderamente críticas en el tiempo.</div>
+<div class="warning"><strong>Reglas de Espressif para elegir prioridades:</strong> las tareas que usan TCP/IP deben ir por debajo de la de lwIP (18). En el núcleo 0, no superes las prioridades de Wi-Fi y Bluetooth salvo para una tarea muy breve, crítica en el tiempo y que no use la red. En el núcleo 1, como casi todas las tareas del sistema viven en el 0, una prioridad de 19 o más garantiza que tu tarea corra. Para tareas de aplicación normales, prioridades entre 1 y 5 bastan.</div>
 <h3>Cómo repartir el trabajo entre núcleos</h3>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Tipo de trabajo</th><th>Núcleo sugerido</th><th>Motivo</th></tr></thead>
 <tbody>
-<tr><td>WiFi, Bluetooth, MQTT, HTTP</td><td>0</td><td>Convive con las pilas del sistema que ya viven allí</td></tr>
+<tr><td>MQTT, HTTP, sockets</td><td>0</td><td>Conviven con Wi-Fi y lwIP; prioridad por debajo de 18</td></tr>
 <tr><td>Muestreo de sensores con temporización estricta</td><td>1</td><td>Menos interferencia de las tareas de radio</td></tr>
-<tr><td>Control de motores, PWM, generación de pulsos</td><td>1</td><td>Requiere determinismo</td></tr>
-<tr><td>Pantallas, interfaz de usuario</td><td>1</td><td>Puede tolerar variaciones</td></tr>
+<tr><td>Control de motores, generación de pulsos</td><td>1</td><td>Necesita tiempos predecibles</td></tr>
+<tr><td>Interrupciones (<code>attachInterrupt</code>)</td><td>1</td><td>Espressif recomienda el núcleo 1; se asignan al núcleo donde se configuran, y <code>setup()</code> ya corre en el 1</td></tr>
+<tr><td>Pantallas, interfaz de usuario</td><td>1</td><td>Tolera variaciones, pero no debe frenar la red</td></tr>
 <tr><td>Procesamiento de datos, filtros, FFT</td><td>1</td><td>Carga de cálculo aislada de la red</td></tr>
-<tr><td>Registro en tarjeta SD</td><td>0</td><td>Operaciones lentas y bloqueantes</td></tr>
+<tr><td>Registro en tarjeta SD</td><td>Cualquiera</td><td>Operación lenta: prioridad baja y protegida con mutex</td></tr>
 </tbody>
 </table>
 </div>
-<p>La regla general: <strong>todo lo que hable con el mundo exterior por radio, al núcleo 0; todo lo que necesite tiempos precisos, al núcleo 1</strong>. Si una tarea no tiene requisitos especiales, puedes crearla con <code>tskNO_AFFINITY</code> y dejar que el planificador la ubique donde haya hueco.</p>
+<p>La regla general: <strong>lo que habla por red, al núcleo 0 y por debajo de 18; lo que necesita tiempos precisos, al núcleo 1</strong>. Si una tarea no tiene requisitos especiales, puedes crearla con <code>tskNO_AFFINITY</code> y dejar que el planificador la ubique donde haya hueco. Una excepción a tener en cuenta: si la tarea usa <code>float</code>, Espressif recomienda anclarla, porque el contexto de punto flotante queda asociado al núcleo donde se usó por primera vez.</p>
 </section>
+<div class="note pack-callout"><strong>¿Quieres partir con números y no a ciegas?</strong> El <a href="/producto-digital/pack-esp32-dos-nucleos">Pack ESP32 Dos Núcleos</a> trae un planificador en Excel con la carga de cada núcleo y alertas según las reglas de Espressif, una plantilla Arduino que mide jitter, cola, heap y pila, experimentos de carrera y mutex y una guía de 18 páginas, por <span data-price-slug="pack-esp32-dos-nucleos">$7.990</span>.</div>
+
 <section id="colas">
 <h2>Colas: la forma correcta de pasar datos</h2>
-<p>Aquí está el corazón del asunto. Dos tareas en núcleos distintos <strong>no pueden compartir una variable global sin protección</strong>. Los motivos son concretos y no teóricos:</p>
+<p>Aquí está el corazón del asunto. Dos tareas en núcleos distintos <strong>no pueden compartir una variable global sin protección</strong>. Ambos núcleos ven la misma RAM, pero eso no basta. Los motivos son concretos:</p>
 <ul>
-<li>Cada núcleo tiene su propia caché; un valor escrito por uno puede no ser visible aún para el otro.</li>
+<li>Una operación como <code>contador++</code> son tres pasos (leer, sumar, escribir): si los dos núcleos la hacen a la vez, se pierden incrementos.</li>
 <li>Una estructura de varios campos puede leerse a medio escribir, dando un estado incoherente.</li>
-<li>El compilador puede reordenar o eliminar accesos que considera redundantes.</li>
+<li>El compilador puede guardar el valor en un registro, reordenar o eliminar accesos que considera redundantes.</li>
 </ul>
 <p>La <strong>cola de FreeRTOS</strong> resuelve todo esto: es segura entre núcleos, copia los datos por valor y permite que el receptor se bloquee sin consumir CPU mientras espera.</p>
 <pre><code>typedef struct {
@@ -520,7 +525,7 @@ void tareaConsumidor(void *pv) {
     // Espera bloqueado hasta 1 s. No consume CPU mientras espera.
     if (xQueueReceive(colaLecturas, &amp;recibida, pdMS_TO_TICKS(1000)) == pdPASS) {
       Serial.printf("[N%d] t=%lu  T=%.2f  H=%.2f\n",
-                    xPortGetCoreID(), recibida.marcaTiempo,
+                    xPortGetCoreID(), (unsigned long)recibida.marcaTiempo,
                     recibida.temperatura, recibida.humedad);
       publicarMQTT(recibida);
     } else {
@@ -538,7 +543,7 @@ void setup() {
     while (true) { vTaskDelay(1000); }
   }
 
-  xTaskCreatePinnedToCore(tareaProductor,  "prod", 4096, NULL, 3, NULL, 1);
+  xTaskCreatePinnedToCore(tareaProductor,  "prod", 4096, NULL, 3, NULL, NUCLEO_APP);
   xTaskCreatePinnedToCore(tareaConsumidor, "cons", 8192, NULL, 2, NULL, 0);
 }</code></pre>
 <p>Este patrón <strong>productor-consumidor</strong> resuelve la mayoría de los proyectos reales: un núcleo muestrea con temporización estricta, el otro publica por red a su ritmo, y la cola absorbe las diferencias de velocidad. Si la red se pone lenta, la cola se llena y descartas muestras de forma controlada en lugar de bloquear el muestreo.</p>
@@ -586,7 +591,7 @@ uint32_t leerYReiniciarContador() {
   portEXIT_CRITICAL(&amp;mux);
   return valor;
 }</code></pre>
-<div class="warning">Una sección crítica <strong>desactiva las interrupciones</strong> en ese núcleo. Debe ser extremadamente breve: unas pocas instrucciones. Nunca llames dentro de ella a <code>Serial.print</code>, <code>delay</code>, <code>malloc</code> ni a ninguna función que pueda bloquear. Hacerlo provoca reinicios por watchdog y comportamientos imposibles de depurar.</div>
+<div class="warning">Una sección crítica toma un <em>spinlock</em> y <strong>desactiva el planificador y las interrupciones</strong> del núcleo que la ejecuta; si el otro núcleo intenta entrar con el mismo <code>portMUX</code>, se queda girando hasta que se libere. Debe ser extremadamente breve: unas pocas instrucciones. Nunca llames dentro de ella a <code>Serial.print</code>, <code>delay</code>, <code>malloc</code> ni a ninguna función que pueda bloquear. Hacerlo provoca reinicios por el watchdog de interrupciones (300 ms en Arduino-ESP32) y comportamientos imposibles de depurar.</div>
 <h3>Notificaciones de tarea: la opción ligera</h3>
 <p>Cuando solo necesitas avisar a una tarea de que ocurrió algo, sin transportar datos, las notificaciones son mucho más rápidas y consumen menos memoria que un semáforo:</p>
 <pre><code>TaskHandle_t tareaProcesoHandle;
@@ -611,7 +616,7 @@ void tareaProceso(void *pv) {
 <pre><code>E (5234) task_wdt: Task watchdog got triggered.
 E (5234) task_wdt: The following tasks did not reset the watchdog in time:
 E (5234) task_wdt:  - IDLE0 (CPU 0)</code></pre>
-<p>Significa que la tarea IDLE de un núcleo no pudo ejecutarse durante 5 segundos, porque una tarea de mayor prioridad nunca cedió el procesador. La causa casi siempre es un bucle como este:</p>
+<p>Significa que la tarea IDLE del núcleo 0 no pudo ejecutarse durante 5 segundos, porque una tarea de mayor prioridad nunca cedió el procesador. En Arduino-ESP32 el watchdog de tareas vigila por defecto <strong>solo la IDLE del núcleo 0</strong>; la del núcleo 1 no está vigilada (se puede activar con <code>enableCore1WDT()</code>). Por eso un <code>loop()</code> que nunca cede no reinicia la placa, pero una tarea tuya sin pausas en el núcleo 0 sí. Que no haya reinicio en el núcleo 1 no significa que esté bien: una tarea que acapara el núcleo deja sin CPU a todas las de menor prioridad. La causa casi siempre es un bucle como este:</p>
 <pre><code>// MAL: acapara el núcleo por completo
 void tareaMala(void *pv) {
   for (;;) {
@@ -641,9 +646,10 @@ void tareaOptima(void *pv) {
 }</code></pre>
 <p>La tercera versión es la que deberías buscar siempre: en lugar de preguntar constantemente si algo ocurrió, la tarea se bloquea hasta que una interrupción o una cola la despierta. Consume cero CPU mientras espera y responde en microsegundos cuando llega el evento.</p>
 <h3>Medir el uso real de cada núcleo</h3>
-<pre><code>// Requiere habilitar las estadísticas de tiempo de ejecución en menuconfig
+<pre><code>// Arduino-ESP32 3.x trae habilitadas las estadísticas de tiempo de ejecución;
+// en ESP-IDF actívalas en menuconfig. Cada tarea ocupa ~40 caracteres.
 void imprimirEstadisticas() {
-  char buffer[1024];
+  static char buffer[2048];
   vTaskGetRunTimeStats(buffer);
   Serial.println("Tarea\t\tTiempo\t\t%");
   Serial.println(buffer);
@@ -652,8 +658,8 @@ void imprimirEstadisticas() {
 // Alternativa siempre disponible: memoria libre y marca de agua
 void diagnostico() {
   Serial.printf("Heap libre: %u bytes (mínimo histórico: %u)\n",
-                ESP.getFreeHeap(), ESP.getMinFreeHeap());
-  Serial.printf("Tareas activas: %u\n", uxTaskGetNumberOfTasks());
+                (unsigned)ESP.getFreeHeap(), (unsigned)ESP.getMinFreeHeap());
+  Serial.printf("Tareas activas: %u\n", (unsigned)uxTaskGetNumberOfTasks());
 }</code></pre>
 </section>
 <section id="errores">
@@ -663,12 +669,13 @@ void diagnostico() {
 <thead><tr><th>Error</th><th>Síntoma</th><th>Solución</th></tr></thead>
 <tbody>
 <tr><td>Pila insuficiente</td><td>Guru Meditation / Stack canary watchpoint</td><td>Aumentar pila; medir con <code>uxTaskGetStackHighWaterMark</code></td></tr>
-<tr><td>Bucle sin cesión</td><td>Task watchdog got triggered</td><td>Añadir <code>vTaskDelay</code> o bloquear en un evento</td></tr>
+<tr><td>Bucle sin cesión</td><td>Task watchdog got triggered (núcleo 0) o tareas de menor prioridad que nunca corren (núcleo 1)</td><td>Añadir <code>vTaskDelay</code> o bloquear en un evento</td></tr>
 <tr><td>Variable global compartida sin protección</td><td>Valores incoherentes e intermitentes</td><td>Usar cola, mutex o sección crítica</td></tr>
-<tr><td>Tarea que retorna</td><td>Reinicio inmediato</td><td>Bucle infinito o terminar con <code>vTaskDelete(NULL)</code></td></tr>
+<tr><td>Tarea que retorna</td><td>«FreeRTOS task should not return. Aborting now!» y reinicio</td><td>Bucle infinito o terminar con <code>vTaskDelete(NULL)</code></td></tr>
 <tr><td>Uso de <code>delay()</code> en ISR</td><td>Cuelgue o pánico</td><td>Las ISR deben ser mínimas y usar variantes <code>FromISR</code></td></tr>
 <tr><td>ISR sin <code>IRAM_ATTR</code></td><td>Fallo al acceder a flash durante escritura</td><td>Marcar la ISR con <code>IRAM_ATTR</code></td></tr>
-<tr><td>Prioridad alta en núcleo 0</td><td>WiFi inestable, desconexiones</td><td>Mantener las tareas de usuario por debajo de 18</td></tr>
+<tr><td>Prioridad alta en núcleo 0</td><td>Wi-Fi inestable, desconexiones</td><td>Tareas con red por debajo de 18; nada por encima de Wi-Fi (23) salvo algo muy breve y sin red</td></tr>
+<tr><td>Núcleo 1 en un chip de un núcleo (C3, C6, S2)</td><td>«assert failed» al crear la tarea</td><td>Usar 0, <code>tskNO_AFFINITY</code> o <code>CONFIG_FREERTOS_UNICORE</code></td></tr>
 <tr><td>Cola creada después de usarla</td><td>Cuelgue al arrancar</td><td>Crear objetos de sincronización antes que las tareas</td></tr>
 <tr><td>No comprobar el retorno de <code>xQueueSend</code></td><td>Pérdida silenciosa de datos</td><td>Verificar siempre el valor devuelto</td></tr>
 <tr><td>Fragmentación del heap con <code>String</code></td><td>Fallos tras horas de funcionamiento</td><td>Usar búferes de tamaño fijo en tareas de larga vida</td></tr>
@@ -685,6 +692,12 @@ void diagnostico() {
 
 #define TAM_COLA   30
 #define PERIODO_MS 200
+
+#if CONFIG_FREERTOS_UNICORE
+  #define NUCLEO_APP 0
+#else
+  #define NUCLEO_APP 1
+#endif
 
 typedef struct {
   uint32_t ms;
@@ -735,7 +748,7 @@ void tareaPublicacion(void *pv) {
 
     if (xQueueReceive(colaMuestras, &amp;m, pdMS_TO_TICKS(500)) == pdPASS) {
       snprintf(carga, sizeof(carga),
-               "{\"ms\":%lu,\"v\":%.3f}", m.ms, m.valor);
+               "{\"ms\":%lu,\"v\":%.3f}", (unsigned long)m.ms, m.valor);
       mqtt.publish("estacion/sensor", carga);
     }
   }
@@ -746,7 +759,7 @@ void tareaSupervision(void *pv) {
   char buf[96];
   for (;;) {
     snprintf(buf, sizeof(buf), "Heap:%u  EnCola:%u",
-             ESP.getFreeHeap(),
+             (unsigned)ESP.getFreeHeap(),
              (unsigned)uxQueueMessagesWaiting(colaMuestras));
     logSeguro(buf);
     vTaskDelay(pdMS_TO_TICKS(10000));
@@ -763,20 +776,20 @@ void setup() {
   WiFi.begin("miRed", "miClave");
   mqtt.setServer("192.168.1.10", 1883);
 
-  xTaskCreatePinnedToCore(tareaAdquisicion, "adq",  4096, NULL, 4, NULL, 1);
+  xTaskCreatePinnedToCore(tareaAdquisicion, "adq",  4096, NULL, 4, NULL, NUCLEO_APP);
   xTaskCreatePinnedToCore(tareaPublicacion, "pub",  8192, NULL, 2, NULL, 0);
-  xTaskCreatePinnedToCore(tareaSupervision, "sup",  4096, NULL, 1, NULL, 1);
+  xTaskCreatePinnedToCore(tareaSupervision, "sup",  4096, NULL, 1, NULL, NUCLEO_APP);
 
   vTaskDelete(NULL);   // no necesitamos loopTask
 }
 
 void loop() { }</code></pre>
-<p>Observa el detalle final: <code>vTaskDelete(NULL)</code> al terminar <code>setup()</code> elimina la <code>loopTask</code> de Arduino y libera su pila, unos 8 KB. Cuando toda la lógica vive en tareas propias, mantener un <code>loop()</code> vacío es desperdiciar memoria.</p>
+<p>Observa el detalle final: <code>vTaskDelete(NULL)</code> al terminar <code>setup()</code> elimina la <code>loopTask</code> de Arduino y libera su pila de 8 KB. La publicación corre con prioridad 2, por debajo de lwIP (18), como pide Espressif, y si la red se cae la cola se llena y las muestras se descartan de forma controlada sin frenar la adquisición. Cuando toda la lógica vive en tareas propias, mantener un <code>loop()</code> vacío es desperdiciar memoria.</p>
 <p>Este esquema se aplica igual a un proyecto de <a href="/blog/domotica-con-esp32-y-mqtt-controla-tu-casa-desde-el-celular">domótica con ESP32 y MQTT</a> o al control de un <a href="/blog/esp32-como-controlador-de-brazo-robotico">brazo robótico con ESP32</a>, donde la temporización del control no puede depender de la latencia de la red.</p>
 </section>
 <section id="conclusion">
 <h2>Conclusión</h2>
-<p>Usar los dos núcleos del ESP32 no consiste en "activar" nada: consiste en <strong>diseñar tu programa como un conjunto de tareas que se comunican por canales seguros</strong>. La función <code>xTaskCreatePinnedToCore()</code> es la parte fácil; lo que separa un proyecto estable de uno que se reinicia cada pocas horas es cómo compartes los datos.</p>
+<p>Usar los dos núcleos del ESP32 no consiste en «activar» nada: consiste en <strong>diseñar tu programa como un conjunto de tareas que se comunican por canales seguros</strong>. La función <code>xTaskCreatePinnedToCore()</code> es la parte fácil; lo que separa un proyecto estable de uno que se reinicia cada pocas horas es cómo compartes los datos.</p>
 <p>Tres reglas que resuelven la mayoría de los casos: <strong>los datos que fluyen viajan por colas</strong>, <strong>los recursos que se comparten se protegen con mutex</strong>, y <strong>ninguna tarea acapara un núcleo sin ceder el procesador</strong>. Si respetas esas tres, el resto es ajustar prioridades y tamaños de pila.</p>
 <p>Empieza midiendo: añade una tarea de supervisión que informe del heap libre, de la marca de agua de las pilas y de la ocupación de las colas. Esos tres números te dirán antes que ningún otro síntoma si tu diseño se sostiene o si estás a unas horas de un reinicio inesperado.</p>
 </section>
@@ -785,12 +798,12 @@ void loop() { }</code></pre>
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Todos los ESP32 tienen dos núcleos?</summary><p>No. El ESP32 original, el ESP32-S3 y el ESP32-P4 son de doble núcleo. El ESP32-S2, el ESP32-C3 y el ESP32-C6 tienen un solo núcleo principal. En estas variantes de un núcleo, la función xTaskCreatePinnedToCore compila sin errores pero el parámetro de núcleo se ignora y todas las tareas comparten el mismo procesador. Verifica el modelo exacto de tu placa antes de diseñar en torno al multinúcleo.</p></details>
-<details><summary>¿Puedo usar delay() dentro de una tarea de FreeRTOS?</summary><p>En el ESP32, la función delay() de Arduino está implementada sobre vTaskDelay(), así que cede el procesador correctamente y su uso dentro de una tarea es aceptable. Lo que sí bloquea el núcleo es un bucle while activo sin ninguna cesión, o el uso de delayMicroseconds() con valores grandes, que sí es una espera activa. Para tareas periódicas, vTaskDelayUntil() es preferible porque mantiene el periodo exacto sin acumular deriva.</p></details>
-<details><summary>¿Cuánta pila necesita una tarea del ESP32?</summary><p>Depende de lo que haga. Una tarea sencilla con aritmética y llamadas a digitalRead funciona con 2048 bytes. Si usa Serial.printf, cadenas String o bibliotecas de red, empieza en 4096 y sube a 8192 para tareas con WiFi, TLS o MQTT. Recuerda que en el ESP32 el parámetro se expresa en bytes, no en palabras. La forma correcta de ajustarlo es medir con uxTaskGetStackHighWaterMark tras ejecutar todos los caminos del código y dejar un margen del 25 por ciento.</p></details>
-<details><summary>¿Por qué mi ESP32 se reinicia con el mensaje del task watchdog?</summary><p>Porque una tarea acaparó un núcleo durante más de cinco segundos sin ceder el procesador, impidiendo que se ejecutara la tarea IDLE. La causa habitual es un bucle for o while que consulta constantemente un pin o una condición sin ninguna llamada a vTaskDelay. La solución inmediata es añadir vTaskDelay al final del bucle; la solución correcta es rediseñar la tarea para que se bloquee esperando un evento mediante una cola, un semáforo o una notificación.</p></details>
-<details><summary>¿Puedo compartir una variable global entre los dos núcleos?</summary><p>No de forma directa y segura. Cada núcleo tiene su propia caché, una estructura de varios campos puede leerse a medio escribir y el compilador puede reordenar accesos. Para datos que fluyen de una tarea a otra usa una cola de FreeRTOS, que copia por valor y es segura entre núcleos. Para variables simples de acceso muy frecuente usa una sección crítica con portMUX_TYPE, y para recursos compartidos como un bus I2C usa un mutex. La palabra clave volatile por sí sola no resuelve el problema.</p></details>
-<details><summary>¿Qué ganancia real de rendimiento obtengo al usar los dos núcleos?</summary><p>No es el doble. La mejora depende de si tu carga se puede dividir en partes verdaderamente independientes. El beneficio principal del multinúcleo en el ESP32 no suele ser la velocidad bruta sino el aislamiento temporal: al mover el muestreo de sensores o el control de motores al núcleo 1, dejan de verse afectados por las pausas impredecibles que introducen las pilas de WiFi y Bluetooth en el núcleo 0. Esa previsibilidad vale más que el rendimiento adicional en la mayoría de los proyectos.</p></details>
+<details><summary>¿Todos los ESP32 tienen dos núcleos?</summary><p>No. El ESP32 clásico, el ESP32-S3 y el ESP32-P4 tienen dos núcleos principales; el ESP32-S2, el C2, el C3, el C5 y el C6 tienen uno. Incluso hubo ESP32 clásicos de un núcleo, como el ESP32-S0WD. En un chip de un núcleo, pasar 1 como núcleo a xTaskCreatePinnedToCore no se ignora: dispara una aserción y la placa se reinicia. Usa 0, tskNO_AFFINITY o la macro CONFIG_FREERTOS_UNICORE para que el mismo código funcione en ambos casos.</p></details>
+<details><summary>¿Puedo usar delay() dentro de una tarea de FreeRTOS?</summary><p>Sí. En el ESP32, la función delay() de Arduino está implementada sobre vTaskDelay(), así que bloquea la tarea y cede el procesador. Lo que acapara el núcleo es un bucle while que consulta una condición sin ceder, o delayMicroseconds() con valores grandes, que es una espera activa. Para tareas periódicas, vTaskDelayUntil() es preferible porque mantiene el periodo sin acumular deriva.</p></details>
+<details><summary>¿Cuánta pila necesita una tarea del ESP32?</summary><p>Depende de lo que haga. Una tarea sencilla con aritmética y llamadas a digitalRead funciona con 2048 bytes. Si usa Serial.printf, cadenas String o bibliotecas de red, empieza en 4096 y sube a 8192 para tareas con Wi-Fi, TLS o MQTT. En el ESP32 el parámetro se expresa en bytes, no en palabras. Para ajustarlo, mide con uxTaskGetStackHighWaterMark después de recorrer todos los caminos del código y deja un margen del 25 por ciento.</p></details>
+<details><summary>¿Por qué mi ESP32 se reinicia con el mensaje del task watchdog?</summary><p>Porque la tarea IDLE del núcleo 0 no pudo ejecutarse durante 5 segundos: una tarea de mayor prioridad en ese núcleo nunca cedió el procesador. En Arduino-ESP32 solo se vigila por defecto la IDLE del núcleo 0, así que un bucle sin pausas en el núcleo 1 no reinicia la placa, aunque deja sin CPU a las tareas de menor prioridad. La solución inmediata es añadir vTaskDelay al bucle; la correcta es que la tarea se bloquee esperando un evento con una cola, un semáforo o una notificación.</p></details>
+<details><summary>¿Puedo compartir una variable global entre los dos núcleos?</summary><p>No de forma directa y segura. Aunque ambos núcleos ven la misma RAM, una operación como contador++ no es atómica, una estructura de varios campos puede leerse a medio escribir y el compilador puede reordenar accesos. Para datos que fluyen de una tarea a otra usa una cola de FreeRTOS; para variables pequeñas de acceso muy frecuente, una sección crítica con portMUX_TYPE; y para recursos compartidos como un bus I2C, un mutex. La palabra clave volatile por sí sola no resuelve el problema.</p></details>
+<details><summary>¿Qué ganancia real de rendimiento obtengo al usar los dos núcleos?</summary><p>No es el doble. La mejora depende de si tu carga se puede dividir en partes realmente independientes. El beneficio principal del multinúcleo en el ESP32 no suele ser la velocidad bruta sino el aislamiento temporal: al mover el muestreo de sensores o el control de motores al núcleo 1, dejan de verse afectados por las pausas impredecibles que introducen Wi-Fi y Bluetooth en el núcleo 0.</p></details>
 </div>
 </section>
 
@@ -818,8 +831,12 @@ void loop() { }</code></pre>
 <li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html" target="_blank" rel="noopener noreferrer">Espressif — Temporizador watchdog de tareas</a></li>
 <li><a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf" target="_blank" rel="noopener noreferrer">Espressif — Hoja de datos técnica de la serie ESP32</a></li>
 <li><a href="https://github.com/espressif/arduino-esp32" target="_blank" rel="noopener noreferrer">Arduino-ESP32 — Repositorio oficial del núcleo Arduino</a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/v5.2.3/esp32/api-guides/performance/speed.html" target="_blank" rel="noopener noreferrer">Espressif — Speed Optimization: prioridades de las tareas del sistema y cómo elegir las tuyas</a></li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/zh-cn/stable/api-guides/freertos-smp.html" target="_blank" rel="noopener noreferrer">Espressif — Cambios de FreeRTOS SMP en ESP-IDF: secciones críticas, pila en bytes, punto flotante</a></li>
+<li><a href="https://github.com/espressif/arduino-esp32/issues/11033" target="_blank" rel="noopener noreferrer">Arduino-ESP32 — Watchdog de tareas: núcleo 0 vigilado, núcleo 1 no, por defecto</a></li>
+<li><a href="https://espressif.com/en/products/socs?id=ESP32-C5" target="_blank" rel="noopener noreferrer">Espressif — Catálogo de SoC: núcleos y frecuencias de cada serie</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 9 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -883,6 +900,7 @@ void loop() { }</code></pre>
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
