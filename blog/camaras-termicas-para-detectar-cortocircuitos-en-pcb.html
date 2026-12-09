@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cámaras Térmicas para Detectar Cortocircuitos en PCB</title>
-<meta name="description" content="Cómo usar cámaras térmicas para localizar cortocircuitos en placas electrónicas: elección de cámara y resolución, técnica de inyección de corriente limitada, emisividad, alternativas de bajo coste y errores de interpretación.">
+<meta name="description" content="Cómo localizar cortocircuitos en placas electrónicas con cámara térmica y fuente limitada en corriente: qué cámara sirve (píxeles, enfoque, regla de 3×3), procedimiento seguro, emisividad, alternativas sin cámara y cómo confirmar antes de desoldar.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/camaras-termicas-para-detectar-cortocircuitos-en-pcb">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cámaras Térmicas para Detectar Cortocircuitos en PCB">
-<meta property="og:description" content="Inyección de corriente limitada más imagen térmica: la técnica que localiza un corto en segundos en lugar de horas.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/camara_termica_pcb_hero.jpg">
+<meta property="og:description" content="Fuente limitada en corriente más imagen térmica: cómo encontrar el componente en corto, qué cámara sirve y cómo no perseguir reflejos.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/termografia-pcb-hero.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/camaras-termicas-para-detectar-cortocircuitos-en-pcb">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cámaras Térmicas para Detectar Cortocircuitos en PCB">
-<meta name="twitter:description" content="Localiza cortocircuitos en PCB con cámara térmica: técnica paso a paso, elección de equipo y errores de interpretación.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/camara_termica_pcb_hero.jpg">
+<meta name="twitter:description" content="Localiza cortocircuitos en PCB con cámara térmica: procedimiento seguro, qué cámara sirve y cómo confirmar el hallazgo.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/termografia-pcb-hero.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cámaras Térmicas para Detectar Cortocircuitos en PCB",
-  "description": "Guía técnica sobre el uso de cámaras termográficas para el diagnóstico y la localización de cortocircuitos en placas de circuito impreso: fundamento físico de la disipación de potencia en el punto de fallo, criterios de elección de cámara según resolución del sensor, sensibilidad térmica NETD, distancia mínima de enfoque y campo de visión, comparación entre cámaras dedicadas y módulos para teléfono móvil, técnica correcta de inyección de corriente con fuente de laboratorio limitada, cálculo de la tensión y corriente seguras según el riel afectado, efecto de la emisividad de los distintos materiales de la placa y cómo corregirlo, alternativas de bajo coste como el alcohol isopropílico y la cámara de infrarrojos puntual, procedimiento sistemático de diagnóstico, interpretación de falsos positivos y limitaciones del método en fallos de alta impedancia.",
+  "description": "Guía técnica sobre el uso de cámaras termográficas para localizar cortocircuitos en placas de circuito impreso: potencia disipada en el corto con una fuente limitada en corriente, cómo elegir una cámara (resolución, campo de visión, enfoque cercano y la regla de 3×3 píxeles), procedimiento seguro paso a paso, emisividad de los materiales de una PCB, alternativas sin cámara (alcohol isopropílico, aerosol congelante y tensión riel-masa en microvoltios), firmas térmicas típicas, falsos positivos y seguridad.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-09",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/camaras-termicas-para-detectar-cortocircuitos-en-pcb"
   },
-  "image": "https://www.ukrabot.cl/blog/camara_termica_pcb_hero.jpg",
+  "image": "https://www.ukrabot.cl/blog/termografia-pcb-hero.jpg",
   "proficiencyLevel": "Intermedio",
-  "dependencies": "Cámara térmica o módulo para móvil, fuente de alimentación de laboratorio con limitación de corriente, alcohol isopropílico, flux, multímetro con resolución de microvoltios",
-  "wordCount": "3100",
+  "dependencies": "Cámara térmica o módulo para móvil, fuente de alimentación de laboratorio con limitación de corriente, multímetro con resolución de microvoltios, cinta de aislar mate, alcohol isopropílico o aerosol congelante antiestático",
+  "wordCount": "3059",
   "inLanguage": "es-CL"
 }
 </script>
@@ -94,54 +94,12 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Qué resolución de cámara térmica necesito para reparar electrónica?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Para componentes SMD de tamaño 0603 o mayor, una cámara de 160 × 120 píxeles con buen enfoque cercano es suficiente. Para trabajar con 0402, 0201 o encapsulados BGA, conviene 256 × 192 con lente macro. Sin embargo, la distancia mínima de enfoque es más determinante que la resolución: una cámara de 256 × 192 que no enfoque por debajo de 30 cm será menos útil que una de 160 × 120 capaz de acercarse a 5 cm."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo dañar la placa al inyectar corriente para el diagnóstico?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí, si no limitas correctamente la corriente o si superas la tensión nominal del riel. La regla es ajustar el límite de corriente con las puntas cortocircuitadas antes de conectar, empezar con valores bajos del orden de 0,3 A e ir subiendo en pasos. Nunca apliques una tensión superior a la nominal del riel: inyectar 5 V en un riel de núcleo de 1,2 V destruye todos los circuitos integrados conectados, aunque la corriente esté limitada."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Sirve un módulo térmico para móvil o necesito una cámara profesional?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los módulos que se conectan al teléfono por USB-C con sensores de 256 × 192 ofrecen hoy una capacidad más que suficiente para reparación de electrónica, a una fracción del precio de una cámara de banco. Sus limitaciones son la dependencia del software del fabricante y una ergonomía menos cómoda para trabajo prolongado. Para uso profesional intensivo, una cámara dedicada con lente macro y trípode resulta más productiva, pero la diferencia de capacidad diagnóstica es menor de lo que sugiere la diferencia de precio."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Por qué no veo ningún punto caliente si el multímetro indica corto?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Las causas más probables son cuatro. Primera: la corriente inyectada es insuficiente, prueba subiendo el límite en pasos. Segunda: el corto está en una capa interna o bajo un componente grande que actúa como disipador y difunde el calor. Tercera: la superficie que observas es metálica brillante y su baja emisividad oculta el calor real, cúbrela con cinta mate. Cuarta: no es un corto franco sino una fuga de alta impedancia que disipa muy poca potencia; en ese caso recurre a la medida de caída de tensión en microvoltios."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿La emisividad afecta a la localización de un cortocircuito?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Afecta al valor de temperatura que muestra la cámara, pero para localizar un corto lo que importa es el patrón relativo, no la cifra absoluta. El problema real aparece cuando la zona bajo estudio combina materiales de emisividad muy distinta: una junta de soldadura brillante puede verse fría aunque esté a 80 °C, mientras el plástico del componente contiguo se ve caliente. La solución práctica es cubrir las superficies metálicas con cinta mate o aplicar una capa fina de flux para uniformar la emisividad antes de inspeccionar."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿El método del alcohol isopropílico es realmente comparable a una cámara térmica?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Para cortos que generan calor suficiente, la resolución espacial del método del alcohol es excelente: la mancha que se seca primero identifica el componente con precisión submilimétrica, mejor incluso que muchas cámaras económicas. Sus desventajas son que requiere observar en el instante exacto de la evaporación, que no funciona si el punto no supera unos 40 grados, y que no permite documentar el hallazgo. Es un complemento excelente y un sustituto razonable si no dispones de cámara."
-      }
-    }
+    {"@type":"Question","name":"¿Qué resolución de cámara térmica necesito para reparar electrónica?","acceptedAnswer":{"@type":"Answer","text":"Para componentes SMD de tamaño 0603 o mayor, una cámara de 160 × 120 píxeles que enfoque cerca suele bastar para localizar. Para 0402, 0201 o la zona de un BGA conviene 256 × 192 y acercarse con lente macro. Calcula el píxel sobre la placa: 2 × distancia × tan(FOV/2) / píxeles. Para localizar bastan uno o dos píxeles sobre el componente; para medir su temperatura, FLIR recomienda que cubra al menos 3 × 3. Una cámara que no enfoca por debajo de 30 cm pierde casi toda su utilidad en placas."}},
+    {"@type":"Question","name":"¿Puedo dañar la placa al inyectar corriente para el diagnóstico?","acceptedAnswer":{"@type":"Answer","text":"Sí, si no limitas la corriente o si superas la tensión nominal del riel. Retira baterías y otras alimentaciones, ajusta el límite de corriente con las puntas en corto antes de conectar, empieza en unos 0,3 A y sube por pasos. Nunca apliques una tensión superior a la nominal del riel: 5 V en un riel de núcleo de 1,2 V destruyen los circuitos integrados conectados aunque la corriente esté limitada."}},
+    {"@type":"Question","name":"¿Sirve un módulo térmico para móvil o necesito una cámara profesional?","acceptedAnswer":{"@type":"Answer","text":"Los módulos USB-C de 256 × 192 píxeles, con sensibilidad declarada de unos 40 mK, sirven para reparación de electrónica a una fracción del precio de una cámara de banco. Sus límites son la dependencia del software del fabricante, la ergonomía para trabajo prolongado y el enfoque cercano, que conviene revisar antes de comprar. Para uso profesional intensivo, una cámara dedicada con lente macro y soporte es más productiva."}},
+    {"@type":"Question","name":"¿Por qué no veo ningún punto caliente si el multímetro indica corto?","acceptedAnswer":{"@type":"Answer","text":"Hay cuatro causas habituales. La potencia es muy baja: la corriente es insuficiente o, en una fuga, V²/R da pocos milivatios; sube el límite por pasos. El corto está en una capa interna o bajo un componente grande que reparte el calor. La superficie es metálica brillante y su baja emisividad oculta el calor; cúbrela con cinta mate. O el píxel de la cámara es más grande que el componente y el calor se promedia; acércate. Si nada funciona, recurre a medir la tensión riel-masa en microvoltios."}},
+    {"@type":"Question","name":"¿La emisividad afecta a la localización de un cortocircuito?","acceptedAnswer":{"@type":"Answer","text":"Afecta al valor que muestra la cámara, pero para localizar un corto importa el patrón relativo, no la cifra. El problema aparece cuando se mezclan materiales: una junta de soldadura brillante puede verse fría aunque esté caliente, mientras el plástico del componente contiguo se ve caliente. FLIR recomienda emisividad 0,9 para superficies plásticas; cubre los metales con cinta mate o rotulador permanente para uniformar."}},
+    {"@type":"Question","name":"¿El método del alcohol isopropílico es comparable a una cámara térmica?","acceptedAnswer":{"@type":"Answer","text":"Para cortos que generan calor suficiente, la resolución espacial del alcohol es excelente: la mancha que se seca primero señala el componente con mucha precisión. Sus desventajas son que hay que observar en el momento exacto, que el punto debe calentarse claramente más que el entorno, que no deja registro y que el alcohol es inflamable. El aerosol congelante funciona de forma parecida: la escarcha se derrite primero sobre el punto caliente."}}
   ]
 }
 </script>
@@ -285,6 +243,26 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
+<link rel="stylesheet" href="/tienda/tienda.css?v=7">
+</head>
 </head>
 <body>
 
@@ -307,12 +285,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="camara_termica_pcb_hero.jpg" alt="Cámara térmica apuntando a una placa de circuito impreso en un banco de reparación, mostrando un punto caliente en la pantalla" fetchpriority="high">
+  <img src="termografia-pcb-hero.jpg" alt="Ilustración de un banco de reparación: una fuente de laboratorio en modo de corriente constante marca 0,21 V y 0,500 A conectada a una placa de circuito impreso, y un teléfono con un módulo térmico muestra un punto caliente sobre el condensador en corto" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Instrumentación y reparación · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Instrumentación y reparación · Actualizado el <time datetime="2026-12-09">9 de diciembre de 2026</time></div>
     <h1>Cámaras Térmicas para Detectar Cortocircuitos en PCB</h1>
-    <p>Un corto no se ve, pero se siente. Con una cámara térmica y una fuente limitada en corriente, el componente culpable se delata en menos de treinta segundos.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 17 min de lectura</p>
+    <p>Un corto no se ve, pero se siente. Con una cámara térmica y una fuente limitada en corriente, el componente culpable suele delatarse en segundos.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 13 min de lectura</p>
   </div>
 </header>
 
@@ -320,8 +298,8 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="camara_termica_procedimiento.svg" alt="Diagrama del procedimiento de localización de cortocircuitos: fuente limitada en corriente conectada al riel afectado, la placa vista por la cámara térmica y el punto caliente identificado" loading="lazy">
-  <div class="caption">La clave del método: limitar la corriente para que el punto caliente aparezca sin destruir nada más.</div>
+  <img src="termografia-pcb-procedimiento.jpg" alt="Diagrama del procedimiento: la fuente de laboratorio ajustada a 1,2 V entra en modo de corriente constante con 0,21 V y 0,5 A, la placa muestra un punto caliente de unos 15 °C sobre el resto en un condensador, y la cámara térmica cubre el punto con varios píxeles; abajo, cinco pasos desde medir la resistencia del riel hasta confirmar en microvoltios" loading="lazy" width="1600" height="900">
+  <div class="caption">La clave del método: limitar la corriente para que el punto caliente aparezca sin destruir nada más. Con un corto franco la fuente entra en modo CC y la tensión cae muy por debajo de la ajustada.</div>
 </div>
 
 <div class="toc" aria-label="Tabla de contenidos">
@@ -338,6 +316,17 @@ details p{padding-top:10px;margin-bottom:0}
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-termografia-pcb" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-termografia-pcb" tabindex="-1" aria-hidden="true"><img src="/blog/pack-termografia-pcb.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-termografia-pcb">Pack Termografía de PCB: la guía, convertida en herramientas para encontrar el corto y confirmarlo</a></h2>
+    <p>Encuentra el componente en corto sin desoldar a ciegas: elige una cámara que de verdad resuelva tus componentes, ajusta la fuente limitada con números, lee la imagen sin caer en reflejos y confirma con microvoltios antes de reparar.</p>
+    <ul><li>Taller en Excel con 8 hojas: comparador de hasta cuatro cámaras con píxeles sobre cada componente y regla de 3 × 3, cálculo de la fuente limitada (modo CC o CV, tensión y potencia en el corto), registro de microvoltios con gráfico, corrección de emisividad, registro de reparaciones y checklist</li><li>Cámara térmica casera para Arduino con MLX90640 y ESP32: referencia en frío, mapa de diferencias y salida CSV (compilada para ESP32)</li><li>Script en Python: píxeles por componente, potencia en el corto, emisividad, microvoltios ordenados e imagen PNG desde la salida del sketch</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-termografia-pcb">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-termografia-pcb">Ver el pack completo</a>
+  </div>
+</aside>
 
 
 <section id="fisica">
@@ -346,12 +335,13 @@ details p{padding-top:10px;margin-bottom:0}
 <pre><code>P = I² × R
 
 Ejemplo: condensador de desacoplo en corto con 0,5 Ω residual
-Corriente inyectada: 1 A
+Corriente limitada por la fuente: 1 A
 P = 1² × 0,5 = 0,5 W disipados en un encapsulado 0402
+(la fuente marca unos 0,5 V más la caída en pistas y cables)
 
-Un componente 0402 tiene una superficie de apenas 0,5 mm².
-Medio vatio en esa superficie eleva su temperatura decenas
-de grados en pocos segundos.</code></pre>
+Un componente 0402 mide 1,0 × 0,5 mm.
+Medio vatio concentrado ahí lo calienta decenas de grados
+en pocos segundos; con menos corriente basta para verlo.</code></pre>
 <p>La cámara térmica no detecta el corto: detecta <strong>dónde se está convirtiendo la energía en calor</strong>. Y como la disipación se concentra en el punto de menor sección y mayor resistencia relativa, ese punto destaca sobre el resto de la placa con una claridad que ninguna inspección visual consigue.</p>
 <div class="note"><strong>Comparación con el método tradicional.</strong> Localizar un corto midiendo resistencia con el multímetro exige desoldar componentes uno a uno o hacer medidas de caída de tensión en microvoltios para triangular la posición. En una placa con cincuenta condensadores en el mismo riel, eso son horas. Con cámara térmica, el candidato aparece en el primer minuto.</div>
 </section>
@@ -363,28 +353,29 @@ de grados en pocos segundos.</code></pre>
 <thead><tr><th>Especificación</th><th>Qué significa</th><th>Mínimo útil en PCB</th></tr></thead>
 <tbody>
 <tr><td>Resolución del sensor</td><td>Píxeles térmicos reales</td><td>160 × 120; ideal 256 × 192</td></tr>
-<tr><td>NETD (sensibilidad térmica)</td><td>Menor diferencia de temperatura detectable</td><td>&lt; 50 mK</td></tr>
+<tr><td>NETD (sensibilidad térmica)</td><td>Menor diferencia de temperatura detectable</td><td>50 mK o menos; los módulos de 256 × 192 suelen declarar unos 40 mK</td></tr>
 <tr><td>Distancia mínima de enfoque</td><td>Cuán cerca puede estar del objeto</td><td><strong>Crítico:</strong> &lt; 10 cm o con macro</td></tr>
 <tr><td>Campo de visión</td><td>Ángulo abarcado</td><td>Estrecho es mejor para detalle</td></tr>
 <tr><td>Frecuencia de imagen</td><td>Cuadros por segundo</td><td>9 Hz basta; 25 Hz es más cómodo</td></tr>
-<tr><td>Rango de temperatura</td><td>Mínima y máxima medibles</td><td>−20 a 400 °C sobra</td></tr>
+<tr><td>Rango de temperatura</td><td>Mínima y máxima medibles</td><td>−20 a 150 °C basta para buscar cortos</td></tr>
+<tr><td>Exactitud</td><td>Error de la temperatura absoluta</td><td>±2 °C o ±2 % es lo habitual; para localizar importa poco</td></tr>
 </tbody>
 </table>
 </div>
 <div class="warning"><strong>El error de compra más común es ignorar la distancia mínima de enfoque.</strong> Muchas cámaras térmicas económicas están diseñadas para inspección de instalaciones y no enfocan por debajo de 30 cm. A esa distancia, cada píxel del sensor cubre un área mayor que un componente 0402, y el punto caliente se promedia con su entorno hasta desaparecer. Para electrónica necesitas enfoque cercano o una lente macro.</div>
 <h3>La resolución en términos prácticos</h3>
-<pre><code>Cámara de 160 × 120 a 10 cm de distancia, campo de visión de 50°:
-  Área cubierta ≈ 9,3 × 7,0 cm
-  Tamaño de cada píxel ≈ 0,58 mm
+<pre><code>Tamaño de un píxel sobre la placa:
+  píxel = 2 × distancia × tan(FOV / 2) / píxeles horizontales
 
-  Un componente 0402 (1,0 × 0,5 mm) ocupa menos de 2 píxeles.
-  Detectable, pero sin poder distinguirlo del vecino.
+Cámara de 160 × 120, campo de visión de 50°, a 10 cm:
+  Área cubierta ≈ 9,3 × 7,0 cm  →  píxel ≈ 0,58 mm
+  Un 0402 (1,0 × 0,5 mm) ocupa menos de 2 píxeles:
+  se ve que hay calor, pero no de cuál de dos vecinos sale.
 
-Cámara de 256 × 192 con lente macro a 5 cm:
-  Área cubierta ≈ 4,6 × 3,5 cm
-  Tamaño de cada píxel ≈ 0,18 mm
-
-  El mismo componente ocupa unos 15 píxeles: identificación inequívoca.</code></pre>
+Cámara de 256 × 192, campo de visión de 56°, a 5 cm (si enfoca):
+  Área cubierta ≈ 5,3 × 3,9 cm  →  píxel ≈ 0,21 mm
+  El mismo 0402 ocupa unos 11 píxeles: identificación clara.</code></pre>
+<p>Para <strong>localizar</strong>, uno o dos píxeles bastan para mostrar que hay una diferencia de temperatura. Para <strong>medir</strong> cuántos grados tiene un componente, FLIR recomienda que el objeto cubra al menos 3 × 3 píxeles; si no, el valor se promedia con el entorno y la cámara marca menos de lo real. El zoom digital no ayuda: solo agranda los mismos píxeles.</p>
 <h3>Categorías de equipo</h3>
 <div class="table-wrap">
 <table>
@@ -399,6 +390,8 @@ Cámara de 256 × 192 con lente macro a 5 cm:
 </div>
 <p>Para un taller de reparación o un aficionado serio, un <strong>módulo de 256 × 192 conectado al teléfono</strong> ofrece hoy la mejor relación entre capacidad y precio. La diferencia frente a un equipo de banco existe, pero no justifica el salto de precio salvo en uso profesional intensivo.</p>
 </section>
+<div class="note pack-callout"><strong>¿Quieres hacer las cuentas antes de conectar la fuente?</strong> El <a href="/producto-digital/pack-termografia-pcb">Pack Termografía de PCB</a> trae un taller en Excel que te dice si tu cámara alcanza para el componente y cuánta potencia disipará el corto, una cámara casera con MLX90640 y ESP32, un script Python y una guía de 18 páginas, por <span data-price-slug="pack-termografia-pcb">$7.990</span>.</div>
+
 <section id="procedimiento">
 <h2>El procedimiento paso a paso</h2>
 <h3>1. Identificar el riel en corto</h3>
@@ -413,7 +406,11 @@ Interpretación orientativa:
 <p>Ten presente que muchos rieles muestran resistencias bajas de forma legítima por la cantidad de condensadores de desacoplo y por las cargas conectadas. Compara con una placa sana del mismo modelo cuando sea posible.</p>
 <h3>2. Preparar la fuente de alimentación</h3>
 <p>Este es el paso que distingue un diagnóstico limpio de una placa destruida. Necesitas una <strong>fuente de laboratorio con limitación de corriente ajustable</strong>.</p>
-<pre><code>Configuración inicial recomendada:
+<pre><code>Antes de conectar:
+  Retira la batería y desconecta cualquier otra alimentación
+  Identifica el riel y su tensión nominal en el esquema o el regulador
+
+Configuración inicial recomendada:
   Tensión: la nominal del riel (3,3 V, 5 V, 12 V...) o menos
   Corriente: empezar en 0,3 A
 
@@ -428,7 +425,7 @@ Procedimiento:
 <ol>
 <li>Enfoca la zona del riel <strong>antes</strong> de aplicar corriente y captura una imagen de referencia con la placa fría.</li>
 <li>Aplica la corriente y observa en directo. El punto caliente suele aparecer en <strong>5 a 30 segundos</strong>.</li>
-<li>Usa una paleta de color con buen contraste (arcoíris o hierro) y activa el ajuste automático de escala.</li>
+<li>Usa una paleta de color con buen contraste (arcoíris o hierro). El ajuste automático de escala sirve para encontrar el punto; si los colores «saltan», fija la escala a mano unos grados sobre la temperatura ambiente.</li>
 <li>Si nada aparece en un minuto, sube el límite de corriente en pasos pequeños y vuelve a esperar.</li>
 <li>Cuando localices el punto, <strong>corta la alimentación</strong> y captura la imagen para documentar.</li>
 </ol>
@@ -437,13 +434,13 @@ Procedimiento:
 <ul>
 <li>Verifica que el componente caliente pertenece efectivamente al riel en corto.</li>
 <li>Comprueba que no se trata de un regulador o un componente que se calienta por diseño.</li>
-<li>Mide la caída de tensión en microvoltios entre ese punto y otros del mismo riel: el mínimo confirma la ubicación.</li>
+<li>Con la corriente aplicada, mide la tensión entre el riel y la masa en varios puntos alrededor del candidato (una punta en el riel, la otra en la masa más cercana): el valor más bajo está junto al corto.</li>
 <li>Retira el componente y vuelve a medir la resistencia del riel. Si el corto desapareció, era ese.</li>
 </ul>
 </section>
 <section id="emisividad">
 <h2>Emisividad: la trampa que falsea las lecturas</h2>
-<p>Una cámara térmica no mide temperatura: mide <strong>radiación infrarroja emitida</strong>, y la convierte a temperatura asumiendo un valor de emisividad. La emisividad es la eficiencia con la que un material emite radiación, entre 0 y 1. Materiales distintos a la misma temperatura se ven diferentes.</p>
+<p>Una cámara térmica no mide temperatura: mide <strong>radiación infrarroja</strong>, y la convierte a temperatura asumiendo un valor de emisividad. FLIR recomienda 0,9 para superficies plásticas de una placa y advierte que, con ese ajuste, el metal se verá más frío. La emisividad es la eficiencia con la que un material emite radiación, entre 0 y 1. Materiales distintos a la misma temperatura se ven diferentes.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Material en una PCB</th><th>Emisividad aproximada</th><th>Efecto en la imagen</th></tr></thead>
@@ -461,7 +458,7 @@ Procedimiento:
 <h3>Cómo corregirlo</h3>
 <ul>
 <li><strong>Cinta de aislar mate</strong> sobre las zonas metálicas grandes: uniforma la emisividad a ~0,95.</li>
-<li><strong>Una capa muy fina de flux</strong> sobre la zona bajo estudio: además de uniformar la emisividad, ayuda con el siguiente truco.</li>
+<li><strong>Una capa muy fina de flux no corrosivo o un rotulador permanente mate</strong> sobre los pads y el estaño de la zona bajo estudio: también uniforma la emisividad. Límpialo con alcohol isopropílico al terminar.</li>
 <li><strong>Observa desde varios ángulos</strong>: un reflejo cambia de posición al mover la cámara, un punto caliente real no.</li>
 <li><strong>Confía en el patrón, no en el valor absoluto</strong>: para localizar un corto te interesa <em>dónde</em> está el máximo, no cuántos grados marca.</li>
 </ul>
@@ -469,7 +466,7 @@ Procedimiento:
 <section id="alternativas">
 <h2>Alternativas cuando no tienes cámara térmica</h2>
 <h3>Alcohol isopropílico: el método clásico</h3>
-<p>Funciona sorprendentemente bien y cuesta prácticamente nada. Aplica una capa fina de alcohol isopropílico sobre la zona sospechosa e inyecta corriente: <strong>el alcohol se evapora primero justo encima del punto caliente</strong>, dejando una mancha seca que delata la posición.</p>
+<p>Funciona sorprendentemente bien y cuesta prácticamente nada. Aplica una capa fina de alcohol isopropílico sobre la zona sospechosa e inyecta corriente: <strong>el alcohol se evapora primero justo encima del punto caliente</strong>, dejando una mancha seca que delata la posición. El alcohol es inflamable: úsalo en poca cantidad, con buena ventilación y solo con la fuente limitada en corriente.</p>
 <pre><code>Procedimiento:
   1. Aplicar IPA con un pincel sobre toda la zona del riel
   2. Inyectar corriente con la fuente limitada
@@ -477,26 +474,31 @@ Procedimiento:
   4. El primer punto en secarse es el candidato
 
 Ventaja:  coste casi nulo, resolución excelente
-Límite:   requiere que el punto supere unos 40 °C
-          y hay que observar en el momento exacto</code></pre>
+Límite:   el punto debe calentarse claramente más que su entorno,
+          hay que observar en el momento exacto
+          y no queda registro para documentar</code></pre>
+<h3>Aerosol congelante</h3>
+<p>La variante inversa del alcohol: con la placa sin alimentar, rocía aerosol congelante (de preferencia uno antiestático) hasta que la zona se cubra de escarcha, y luego aplica la corriente limitada. <strong>La escarcha se derrite primero sobre el punto que se calienta.</strong> Es rápido y muy visual; espera a que la humedad de la condensación se evapore antes de volver a energizar la placa con su alimentación normal.</p>
 <h3>El dedo: menos ridículo de lo que parece</h3>
 <p>Con la placa alimentada a baja corriente, pasar el dedo por los componentes localiza puntos calientes con una sensibilidad razonable. Es la técnica más antigua del banco de reparación. Sus límites: no sirve por encima de 60 °C sin quemarte, y no distingue entre componentes contiguos.</p>
 <h3>Medida de caída de tensión en microvoltios</h3>
-<p>Un multímetro con resolución de microvoltios permite triangular el corto sin calor. Inyectas corriente por el riel y mides la tensión entre distintos puntos del plano: la corriente circula hacia el corto, y la caída disminuye conforme te acercas a él.</p>
-<pre><code>Con 1 A inyectado por un plano de cobre:
-  Punto A: 480 µV
+<p>Un multímetro con resolución de microvoltios permite triangular el corto sin calor. Con la fuente limitada en corriente aplicada al riel, mides la <strong>tensión entre el riel y la masa</strong> en distintos puntos de la placa: como el cobre de las pistas y planos tiene una resistencia pequeña pero no nula, esa tensión baja a medida que te acercas al corto y es mínima justo encima de él.</p>
+<pre><code>Con 1 A aplicado al riel, tensión riel-masa medida en cada punto
+(una punta en el riel, la otra en la masa más cercana):
+  Punto A: 480 µV   (cerca de donde entra la corriente)
   Punto B: 310 µV
   Punto C:  90 µV   ← el corto está cerca de aquí
   Punto D: 250 µV
 
 Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
-<p>Es un método lento pero muy preciso, y funciona con cortos de resistencia tan baja que apenas generan calor. Se complementa bien con la cámara térmica: la cámara acota la zona, los microvoltios confirman el punto exacto.</p>
+<p>Es un método lento pero muy preciso, y funciona con cortos de resistencia tan baja que apenas generan calor. Analog Devices advierte que en planos de muy baja resistencia las diferencias pueden ser demasiado pequeñas para medirlas; en ese caso describe una alternativa con corriente alterna y una pequeña bobina detectora que se pasa sobre la placa. Se complementa bien con la cámara térmica: la cámara acota la zona, los microvoltios confirman el punto exacto.</p>
 <div class="note">Para trabajar con estos niveles de tensión necesitas un multímetro con resolución real de microvoltios y puntas de buena calidad. Los criterios para distinguir instrumentos fiables de copias con especificaciones infladas siguen la misma lógica que en la guía de <a href="/blog/calibres-digitales-mitutoyo-como-detectar-falsificaciones">calibres digitales y cómo detectar falsificaciones</a>.</div>
 </section>
 <section id="casos">
 <h2>Casos típicos y su firma térmica</h2>
 <div class="table-wrap">
 <table>
+<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Tiempos orientativos de taller con corriente limitada de 0,3 a 1 A; dependen de la potencia que se disipe y del cobre alrededor.</caption>
 <thead><tr><th>Fallo</th><th>Firma térmica</th><th>Tiempo de aparición</th><th>Nota</th></tr></thead>
 <tbody>
 <tr><td>MLCC de desacoplo en corto</td><td>Punto muy localizado e intenso</td><td>5 a 15 s</td><td>El caso más frecuente y el más fácil</td></tr>
@@ -506,7 +508,7 @@ Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
 <tr><td>Diodo TVS disparado</td><td>Punto caliente en el borde de la placa</td><td>3 a 10 s</td><td>Suele indicar una sobretensión previa</td></tr>
 <tr><td>Corrosión por líquido bajo un componente</td><td>Área caliente irregular y extensa</td><td>15 a 60 s</td><td>Limpiar con IPA y reevaluar</td></tr>
 <tr><td>Vía o pista dañada en capa interna</td><td>Calor en un punto sin componente</td><td>20 a 60 s</td><td>El caso más difícil de reparar</td></tr>
-<tr><td>Fuga de alta impedancia (&gt; 500 Ω)</td><td>Ninguna o casi ninguna</td><td>—</td><td>El método no aplica; usar microvoltios</td></tr>
+<tr><td>Fuga de alta resistencia</td><td>Débil o ninguna</td><td>—</td><td>Depende de V²/R: 500 Ω en un riel de 3,3 V disipan 22 mW (difícil de ver); en uno de 12 V, 0,29 W (se ve)</td></tr>
 </tbody>
 </table>
 </div>
@@ -525,7 +527,8 @@ Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
 <ul>
 <li><strong>Protección antiestática:</strong> pulsera conectada a tierra y tapete disipativo. Los circuitos integrados modernos se dañan con descargas que ni siquiera notas.</li>
 <li><strong>Empieza siempre con el límite de corriente bajo</strong> y súbelo en pasos. Es más rápido esperar treinta segundos que reemplazar un componente que destruiste al inyectar de golpe 5 A.</li>
-<li><strong>Ventilación:</strong> los componentes en fallo pueden liberar humos tóxicos. Un extractor sobre el banco es una inversión sensata.</li>
+<li><strong>Ventilación:</strong> los componentes en fallo pueden liberar humos tóxicos. Un extractor sobre el banco es una inversión sensata, y obligatorio si usas alcohol o aerosol congelante.</li>
+<li><strong>Retira baterías y otras alimentaciones</strong> antes de inyectar corriente: la tensión aplicada a un riel puede llegar a otros circuitos a través de reguladores y diodos.</li>
 <li><strong>Documenta con imágenes:</strong> captura la térmica y la visible del mismo encuadre. Al reparar placas del mismo modelo, ese archivo se convierte en una base de datos de fallos recurrentes.</li>
 <li><strong>Limpia la placa con IPA antes de inspeccionar:</strong> los residuos de flux y la suciedad alteran la emisividad y pueden crear fugas superficiales que confunden el diagnóstico.</li>
 </ul>
@@ -545,19 +548,19 @@ Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
 <h2>Conclusión</h2>
 <p>La cámara térmica no es un instrumento mágico: es un acelerador. Convierte un proceso de búsqueda que podía llevar horas de desoldadura sistemática en una inspección de un minuto, y lo hace sin dañar la placa. Pero solo funciona si la usas junto con una fuente limitada en corriente y entendiendo qué estás viendo.</p>
 <p>Los tres puntos que determinan el éxito del método son: <strong>una cámara que enfoque de cerca</strong> —la resolución importa menos que la distancia mínima de enfoque—, <strong>limitación de corriente correctamente ajustada</strong> antes de conectar nada, y <strong>conciencia de la emisividad</strong> para no perseguir reflejos en el estaño.</p>
-<p>Y recuerda su límite real: los fallos de alta impedancia, por encima de unos 500 ohmios, no generan calor suficiente para verse. En esos casos, el multímetro con resolución de microvoltios sigue siendo la herramienta correcta. Las dos técnicas no compiten; se complementan.</p>
+<p>Y recuerda su límite real: la potencia que disipa una fuga es V²/R. En un riel de 3,3 V, una fuga de 500 Ω disipa apenas 22 mW y difícilmente se verá; en uno de 12 V, la misma fuga disipa 0,29 W. Cuando el calor no alcanza, el multímetro con resolución de microvoltios sigue siendo la herramienta correcta. Las dos técnicas no compiten; se complementan.</p>
 </section>
 
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Qué resolución de cámara térmica necesito para reparar electrónica?</summary><p>Para componentes SMD de tamaño 0603 o mayor, una cámara de 160 × 120 píxeles con buen enfoque cercano es suficiente. Para trabajar con 0402, 0201 o encapsulados BGA, conviene 256 × 192 con lente macro. Sin embargo, la distancia mínima de enfoque es más determinante que la resolución: una cámara de 256 × 192 que no enfoque por debajo de 30 cm será menos útil que una de 160 × 120 capaz de acercarse a 5 cm.</p></details>
-<details><summary>¿Puedo dañar la placa al inyectar corriente para el diagnóstico?</summary><p>Sí, si no limitas correctamente la corriente o si superas la tensión nominal del riel. La regla es ajustar el límite de corriente con las puntas cortocircuitadas antes de conectar, empezar con valores bajos del orden de 0,3 A e ir subiendo en pasos. Nunca apliques una tensión superior a la nominal del riel: inyectar 5 V en un riel de núcleo de 1,2 V destruye todos los circuitos integrados conectados, aunque la corriente esté limitada.</p></details>
-<details><summary>¿Sirve un módulo térmico para móvil o necesito una cámara profesional?</summary><p>Los módulos que se conectan al teléfono por USB-C con sensores de 256 × 192 ofrecen hoy una capacidad más que suficiente para reparación de electrónica, a una fracción del precio de una cámara de banco. Sus limitaciones son la dependencia del software del fabricante y una ergonomía menos cómoda para trabajo prolongado. Para uso profesional intensivo, una cámara dedicada con lente macro y trípode resulta más productiva, pero la diferencia de capacidad diagnóstica es menor de lo que sugiere la diferencia de precio.</p></details>
-<details><summary>¿Por qué no veo ningún punto caliente si el multímetro indica corto?</summary><p>Las causas más probables son cuatro. Primera: la corriente inyectada es insuficiente, prueba subiendo el límite en pasos. Segunda: el corto está en una capa interna o bajo un componente grande que actúa como disipador y difunde el calor. Tercera: la superficie que observas es metálica brillante y su baja emisividad oculta el calor real, cúbrela con cinta mate. Cuarta: no es un corto franco sino una fuga de alta impedancia que disipa muy poca potencia; en ese caso recurre a la medida de caída de tensión en microvoltios.</p></details>
-<details><summary>¿La emisividad afecta a la localización de un cortocircuito?</summary><p>Afecta al valor de temperatura que muestra la cámara, pero para localizar un corto lo que importa es el patrón relativo, no la cifra absoluta. El problema real aparece cuando la zona bajo estudio combina materiales de emisividad muy distinta: una junta de soldadura brillante puede verse fría aunque esté a 80 °C, mientras el plástico del componente contiguo se ve caliente. La solución práctica es cubrir las superficies metálicas con cinta mate o aplicar una capa fina de flux para uniformar la emisividad antes de inspeccionar.</p></details>
-<details><summary>¿El método del alcohol isopropílico es realmente comparable a una cámara térmica?</summary><p>Para cortos que generan calor suficiente, la resolución espacial del método del alcohol es excelente: la mancha que se seca primero identifica el componente con precisión submilimétrica, mejor incluso que muchas cámaras económicas. Sus desventajas son que requiere observar en el instante exacto de la evaporación, que no funciona si el punto no supera unos 40 grados, y que no permite documentar el hallazgo. Es un complemento excelente y un sustituto razonable si no dispones de cámara.</p></details>
+<details><summary>¿Qué resolución de cámara térmica necesito para reparar electrónica?</summary><p>Para componentes SMD de tamaño 0603 o mayor, una cámara de 160 × 120 píxeles que enfoque cerca suele bastar para localizar. Para 0402, 0201 o la zona de un BGA conviene 256 × 192 y acercarse con lente macro. Calcula el píxel sobre la placa: 2 × distancia × tan(FOV/2) / píxeles. Para localizar bastan uno o dos píxeles sobre el componente; para medir su temperatura, FLIR recomienda que cubra al menos 3 × 3. Una cámara que no enfoca por debajo de 30 cm pierde casi toda su utilidad en placas.</p></details>
+<details><summary>¿Puedo dañar la placa al inyectar corriente para el diagnóstico?</summary><p>Sí, si no limitas la corriente o si superas la tensión nominal del riel. Retira baterías y otras alimentaciones, ajusta el límite de corriente con las puntas en corto antes de conectar, empieza en unos 0,3 A y sube por pasos. Nunca apliques una tensión superior a la nominal del riel: 5 V en un riel de núcleo de 1,2 V destruyen los circuitos integrados conectados aunque la corriente esté limitada.</p></details>
+<details><summary>¿Sirve un módulo térmico para móvil o necesito una cámara profesional?</summary><p>Los módulos USB-C de 256 × 192 píxeles, con sensibilidad declarada de unos 40 mK, sirven para reparación de electrónica a una fracción del precio de una cámara de banco. Sus límites son la dependencia del software del fabricante, la ergonomía para trabajo prolongado y el enfoque cercano, que conviene revisar antes de comprar. Para uso profesional intensivo, una cámara dedicada con lente macro y soporte es más productiva.</p></details>
+<details><summary>¿Por qué no veo ningún punto caliente si el multímetro indica corto?</summary><p>Hay cuatro causas habituales. La potencia es muy baja: la corriente es insuficiente o, en una fuga, V²/R da pocos milivatios; sube el límite por pasos. El corto está en una capa interna o bajo un componente grande que reparte el calor. La superficie es metálica brillante y su baja emisividad oculta el calor; cúbrela con cinta mate. O el píxel de la cámara es más grande que el componente y el calor se promedia; acércate. Si nada funciona, recurre a medir la tensión riel-masa en microvoltios.</p></details>
+<details><summary>¿La emisividad afecta a la localización de un cortocircuito?</summary><p>Afecta al valor que muestra la cámara, pero para localizar un corto importa el patrón relativo, no la cifra. El problema aparece cuando se mezclan materiales: una junta de soldadura brillante puede verse fría aunque esté caliente, mientras el plástico del componente contiguo se ve caliente. FLIR recomienda emisividad 0,9 para superficies plásticas; cubre los metales con cinta mate o rotulador permanente para uniformar.</p></details>
+<details><summary>¿El método del alcohol isopropílico es comparable a una cámara térmica?</summary><p>Para cortos que generan calor suficiente, la resolución espacial del alcohol es excelente: la mancha que se seca primero señala el componente con mucha precisión. Sus desventajas son que hay que observar en el momento exacto, que el punto debe calentarse claramente más que el entorno, que no deja registro y que el alcohol es inflamable. El aerosol congelante funciona de forma parecida: la escarcha se derrite primero sobre el punto caliente.</p></details>
 </div>
 </section>
 
@@ -579,13 +582,17 @@ Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
 <p style="font-size:.9rem;color:#57534a;">Referencias sobre termografía y sus fundamentos físicos. Los valores de emisividad son orientativos y varían con el acabado superficial concreto de cada material.</p>
 <ul>
-<li><a href="https://www.flir.com/discover/rd-science/how-does-emissivity-affect-thermal-imaging/" target="_blank" rel="noopener noreferrer">FLIR — Guía de emisividad de materiales para termografía</a></li>
+<li><a href="https://www.flir.com/en-ca/support/instruments2/what-emissivity-settings-should-i-use-when-looking-at-pcbs-and-electronics/" target="_blank" rel="noopener noreferrer">FLIR — Qué emisividad usar al observar placas y electrónica</a></li>
+<li><a href="https://www.flir.com/discover/professional-tools/understanding-distancesize-ratio/" target="_blank" rel="noopener noreferrer">FLIR — Relación distancia/tamaño y la regla de 3 × 3 píxeles</a></li>
+<li><a href="https://www.analog.com/en/resources/technical-articles/locating-shorts-on-power-planes-of-multi-layer-pcbs.html" target="_blank" rel="noopener noreferrer">Analog Devices — Localizar cortos en planos de alimentación de placas multicapa</a></li>
+<li><a href="https://forum.digikey.com/t/techspray-diagnose-faulty-circuits-with-freeze-spray/7990" target="_blank" rel="noopener noreferrer">Techspray (DigiKey) — Diagnóstico de circuitos con aerosol congelante</a></li>
+<li><a href="https://cdn.shopify.com/s/files/1/0150/2930/files/InfiRay-P2-Pro-Datasheet-RR.pdf" target="_blank" rel="noopener noreferrer">InfiRay — Hoja de datos del módulo P2 Pro (256 × 192, 40 mK, 56°)</a></li>
 <li><a href="https://www.flir.com/discover/professional-tools/what-is-thermal-imaging/" target="_blank" rel="noopener noreferrer">Teledyne FLIR — Fundamentos de termografía infrarroja</a></li>
 <li><a href="https://www.ipc.org/ipc-standards" target="_blank" rel="noopener noreferrer">IPC — Estándares de fabricación e inspección de placas de circuito impreso</a></li>
 <li><a href="https://www.melexis.com/en/product/MLX90640/Far-Infrared-Thermal-Sensor-Array" target="_blank" rel="noopener noreferrer">Melexis — Hoja de datos del sensor de matriz térmica MLX90640</a></li>
 <li><a href="https://www.nist.gov/programs-projects/radiation-thermometry" target="_blank" rel="noopener noreferrer">NIST — Guía de termometría por radiación</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 9 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -649,6 +656,7 @@ Se avanza siempre hacia el valor menor, como un mapa de gradientes.</code></pre>
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
