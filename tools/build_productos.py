@@ -105,7 +105,7 @@ for i, s in enumerate(allp, 1):
 ld = [
     {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Nuestros Productos — Componentes de electrónica y kits de robótica",
      "url": "https://www.ukrabot.cl/productos", "inLanguage": "es-CL",
-     "isPartOf": {"@type": "WebSite", "name": "Blog de Ingeniería Robótica", "url": "https://www.ukrabot.cl"},
+     "isPartOf": {"@type": "WebSite", "name": "Robótica e IA", "url": "https://www.ukrabot.cl"},
      "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}},
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ukrabot.cl/"},
@@ -203,7 +203,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:url" content="https://www.ukrabot.cl/productos">
 <meta property="og:image" content="{P['kit-avanzado-arduino']['img']}">
 <meta property="og:locale" content="es_CL">
-<meta property="og:site_name" content="Blog de Ingeniería Robótica">
+<meta property="og:site_name" content="Robótica e IA">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{TITLE}">
 <meta name="twitter:description" content="{DESC}">

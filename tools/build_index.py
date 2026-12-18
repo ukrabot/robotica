@@ -336,7 +336,7 @@ for a in A:
 
 ld = [
     {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Todos los tutoriales", "url": f"{SITE}/blog/", "inLanguage": "es-CL",
-     "isPartOf": {"@type": "WebSite", "name": "Blog de Ingeniería Robótica", "url": SITE + "/"},
+     "isPartOf": {"@type": "WebSite", "name": "Robótica e IA", "url": SITE + "/"},
      "mainEntity": {"@type": "ItemList", "numberOfItems": N, "itemListOrder": "https://schema.org/ItemListOrderDescending",
                     "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/blog/{a['slug']}", "name": a['title']} for i, a in enumerate(A)]}},
     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -402,7 +402,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:url" content="{SITE}/blog/">
 <meta property="og:image" content="{SITE}/robotica-ia-hero.jpg">
 <meta property="og:locale" content="es_CL">
-<meta property="og:site_name" content="Blog de Ingeniería Robótica">
+<meta property="og:site_name" content="Robótica e IA">
 <meta name="twitter:card" content="summary_large_image">
 {"".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
