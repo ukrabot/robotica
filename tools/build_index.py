@@ -132,8 +132,8 @@ HOME = f'''<!-- HOME:START (generado por tools/build_index.py; no editar a mano)
   <section class="hero" aria-label="Portada principal">
     <img class="hero-bg" src="robotica-ia-hero.jpg" alt="Ilustración de un brazo robótico con cámara de visión artificial que reconoce piezas sobre una mesa de trabajo (engranaje, tornillo, caja y placa de circuito) con su nivel de confianza, con una red neuronal de fondo" loading="eager" fetchpriority="high" />
     <div class="hero-inner" id="main">
-      <h1>Ingeniería robótica aplicada</h1>
-      <p class="sub">Guías técnicas en español para construir robots, programar Arduino y ESP32, armar baterías y elegir bien qué comprar para la casa. Con fuentes primarias y precios de Chile.</p>
+      <h1>Robótica e <em>inteligencia artificial</em> aplicadas</h1>
+      <p class="sub">Guías técnicas en español para construir robots, programar Arduino y ESP32, llevar la inteligencia artificial a tu propio hardware y elegir bien qué comprar. Con fuentes primarias y precios de Chile.</p>
       <form class="home-search" action="/blog/" method="get" role="search">
         <label class="sr-only" for="home-q">Buscar una guía</label>
         <input id="home-q" name="q" type="search" placeholder="Busca entre {N} guías" autocomplete="off" enterkeyhint="search">
