@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Modelos de Lenguaje Locales con Ollama</title>
-<meta name="description" content="Guía completa de Ollama para ejecutar LLMs locales: Llama 3, cuantización GGUF, Modelfile, API local y privacidad total sin enviar datos a la nube.">
+<meta name="description" content="Guía de Ollama para correr LLMs locales: cuantización GGUF con datos reales, memoria y velocidad, modelos 2026, Modelfile, API, Open WebUI y seguridad.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/modelos-de-lenguaje-locales-con-ollama">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Modelos de Lenguaje Locales con Ollama">
-<meta property="og:description" content="Guía completa de Ollama para ejecutar LLMs locales: Llama 3, cuantización GGUF, Modelfile, API local y privacidad total sin enviar datos a la nube.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/ollama_modelos_locales_esquema.svg">
+<meta property="og:description" content="Guía de Ollama para correr LLMs locales: cuantización GGUF con datos reales, memoria y velocidad, modelos 2026, Modelfile, API, Open WebUI y seguridad.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/ollama-ia-local-portada.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/modelos-de-lenguaje-locales-con-ollama">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Modelos de Lenguaje Locales con Ollama">
-<meta name="twitter:description" content="Guía completa de Ollama para ejecutar LLMs locales: Llama 3, cuantización GGUF, Modelfile, API local y privacidad total sin enviar datos a la nube.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/ollama_modelos_locales_esquema.svg">
+<meta name="twitter:description" content="Guía de Ollama para correr LLMs locales: cuantización GGUF con datos reales, memoria y velocidad, modelos 2026, Modelfile, API, Open WebUI y seguridad.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/ollama-ia-local-portada.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Modelos de Lenguaje Locales con Ollama",
-  "description": "Guía completa de Ollama para ejecutar LLMs locales: Llama 3, cuantización GGUF, Modelfile, API local y privacidad total sin enviar datos a la nube.",
+  "description": "Guía de Ollama para correr LLMs locales: cuantización GGUF con datos reales, memoria y velocidad, modelos 2026, Modelfile, API, Open WebUI y seguridad.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-18",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/modelos-de-lenguaje-locales-con-ollama"
   },
-  "image": "https://www.ukrabot.cl/blog/ollama_modelos_locales_esquema.svg",
+  "image": "https://www.ukrabot.cl/blog/ollama-ia-local-portada.jpg",
   "proficiencyLevel": "Intermedio - Avanzado",
-  "dependencies": "Linux / macOS / Windows con Ollama instalado, mínimo 16 GB de RAM del sistema (GPU NVIDIA o Apple Silicon recomendada)",
-  "wordCount": "3400",
+  "dependencies": "Linux, macOS o Windows con Ollama; 8 GB de RAM para modelos de 3B-4B y 16 GB (o GPU de 8 GB) para modelos de 8B; GPU NVIDIA, AMD o Apple Silicon recomendada",
+  "wordCount": "2790",
   "inLanguage": "es-CL"
 }
 </script>
@@ -96,10 +96,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Qué hardware mínimo necesito para correr Llama 3.1 8B a buena velocidad?",
+      "name": "¿Qué hardware necesito para correr un modelo 8B a buena velocidad?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El mínimo recomendado es una CPU de 6 núcleos con 16 GB de RAM del sistema (rendimiento de ~10-15 tokens/segundo). Con una GPU dedicada NVIDIA RTX 3060 de 12GB o una Mac con chip Apple Silicon M1/M2/M3 (16GB de memoria unificada), la velocidad salta a <strong>60 a 90 tokens/segundo</strong>, superando con creces la velocidad de lectura humana."
+        "text": "La velocidad depende sobre todo del ancho de banda de memoria: el techo es aproximadamente ancho de banda ÷ tamaño del modelo. Con un 8B en Q4_K_M (4,9 GB), un PC sin GPU con DDR4 de doble canal y 16 GB de RAM da unos 6 a 8 tokens por segundo; un Mac M1 de 16 GB, unos 9 a 11; una NVIDIA RTX 3060 de 12 GB, unos 45 a 55. A partir de unos 10 tokens por segundo el chat ya se siente fluido."
       }
     },
     {
@@ -107,31 +107,47 @@
       "name": "¿Qué sucede si un modelo no cabe completamente en la VRAM de mi GPU?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Ollama y llama.cpp implementan <strong>offloading automático por capas (Layer Offloading)</strong>: si tu GPU solo tiene 6 GB de VRAM y el modelo requiere 8 GB, cargará 22 capas en la GPU y las 10 capas restantes en la memoria RAM del sistema, funcionando sin crasheos."
+        "text": "Ollama reparte las capas entre la GPU y la memoria del sistema y el modelo sigue funcionando, pero más lento, porque la parte en CPU limita la velocidad. Lo puedes ver con ollama ps: la columna PROCESSOR mostrará algo como 48%/52% CPU/GPU. Para que quepa entero, usa una cuantización menor, reduce el contexto, cuantiza la caché KV a q8_0 o elige un modelo más pequeño."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Mis datos se envían a servidores de Ollama al usar este software?",
+      "name": "¿Mis datos se envían a los servidores de Ollama?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Ollama corre 100% de forma local en tu máquina. La única comunicación externa ocurre cuando descargas un modelo nuevo desde la biblioteca pública (similar a un `docker pull`). Una vez descargado, puedes desconectar el cable de red y el modelo seguirá respondiendo con total normalidad."
+        "text": "No cuando ejecutas modelos descargados: se procesan en tu equipo y la red solo se usa para descargar modelos y actualizaciones. La excepción son los modelos en la nube (etiquetas terminadas en -cloud, disponibles desde septiembre de 2025 tras iniciar sesión con ollama signin), que sí se procesan en servidores de Ollama. Si necesitas que nada salga, usa solo modelos locales y no inicies sesión."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Qué es la ventana de contexto (Context Window / num_ctx)?",
+      "name": "¿Qué es la ventana de contexto (num_ctx) y cuál es el valor por defecto?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Es la cantidad máxima de texto (tokens de conversación previa + documentos + respuesta) que el modelo puede recordar simultáneamente. Por defecto, Ollama utiliza 2.048 tokens; puedes aumentarlo hasta 32.768 o 128.000 tokens en el Modelfile mediante el parámetro `num_ctx 32768` (aumenta el consumo de memoria RAM/VRAM)."
+        "text": "Es la cantidad máxima de tokens (conversación previa, documentos y respuesta) que el modelo considera a la vez. Ollama usa por defecto 4.096 tokens en equipos con menos de 24 GB de VRAM y valores mayores en GPUs con más memoria. Se cambia con la variable OLLAMA_CONTEXT_LENGTH, con PARAMETER num_ctx en un Modelfile o con options.num_ctx en la API. Cada token cuesta memoria: en Llama 3.1 8B son 0,125 MiB, es decir, 4 GiB extra con 32.768 tokens."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Puedo usar Ollama para hacer Function Calling (Llamadas a herramientas externas)?",
+      "name": "¿Puedo usar Ollama para hacer Function Calling (llamadas a herramientas)?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. Modelos modernos como Llama 3.1 y Qwen 2.5 soportan nativamente Function Calling y salida estructurada en formato JSON estricto mediante la API de Ollama, permitiendo que el LLM ejecute comandos de bash o interactúe con sensores de Arduino y PLC."
+        "text": "Sí, con modelos que lo soportan, como Qwen3, Llama 3.1 o gpt-oss. Envías la lista de herramientas en el campo tools de /api/chat y el modelo responde con tool_calls que indican qué función llamar y con qué argumentos. El modelo no ejecuta nada: es tu programa el que decide si ejecuta la función, por lo que debes validar los argumentos y nunca darle acceso libre a la terminal, a actuadores o a un PLC sin una lista de acciones permitidas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo uso Ollama desde otro computador de mi red?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cambia OLLAMA_HOST a 0.0.0.0:11434 (en Linux con sudo systemctl edit ollama.service), reinicia el servicio y limita el acceso con el firewall a tu red local. La API no tiene contraseña, así que nunca redirijas el puerto 11434 en el router; para acceso desde fuera usa una VPN como Tailscale o WireGuard, o un proxy inverso con autenticación y HTTPS."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Ejecutar un modelo local me libera de la ley de datos personales en Chile?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Procesar en local evita enviar datos a terceros, pero el tratamiento sigue sujeto a la ley. Hoy rige la Ley 19.628 y la nueva Ley 21.719 entrará en vigencia el 15 de octubre de 2027, tras la postergación aprobada por la Ley 21.855. Si manejas datos de clientes o pacientes, consúltalo con un asesor legal."
       }
     }
   ]
@@ -276,6 +292,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -309,12 +343,12 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="ollama_modelos_locales_esquema.svg" alt="Modelos de Lenguaje Locales con Ollama" fetchpriority="high">
+  <img src="ollama-ia-local-portada.jpg" alt="Escritorio con un PC con GPU ejecutando Ollama en local: terminal con qwen3:8b respondiendo sin conexión a internet en localhost:11434" width="1600" height="900" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Inteligencia Artificial y Hardware Local · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Inteligencia Artificial y Hardware Local · Actualizado el <time datetime="2026-12-18">18 de diciembre de 2026</time></div>
     <h1>Modelos de Lenguaje Locales con Ollama</h1>
-    <p>Ejecuta LLMs avanzados en tu hardware: cuantización GGUF (llama.cpp), despliegue de Llama 3.1, Qwen 2.5 y DeepSeek, creación de modelos personalizados con Modelfile, API REST e integración con Open WebUI.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 19 min de lectura</p>
+    <p>Ejecuta LLMs en tu propio hardware: cuantización GGUF con datos medidos, cuánta memoria y velocidad esperar de verdad, modelos recomendados en 2026 (Qwen3, Gemma 3, gpt-oss, Llama), Modelfile, API, Open WebUI y cómo no dejar tu servidor abierto a Internet.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 12 min de lectura</p>
   </div>
 </header>
 
@@ -322,149 +356,204 @@ details p{padding-top:10px;margin-bottom:0}
 <article>
 
 <div class="article-img">
-  <img src="ollama_modelos_locales_esquema.svg" alt="Arquitectura de inferencia local con Ollama: asignación dinámica entre VRAM GPU y memoria RAM, servidor API y personalización con Modelfile." loading="lazy">
-  <div class="caption">Arquitectura de inferencia local con Ollama: asignación dinámica entre VRAM GPU y memoria RAM, servidor API y personalización con Modelfile.</div>
+  <img src="ollama-memoria-vram-modelo-8b.jpg" alt="Gráfico de memoria de un modelo 8B: pesos GGUF más caché KV más búferes frente a VRAM de 8, 12, 16 y 24 GB, para Q4_K_M, Q8_0 y BF16 con contexto de 4k y 32k" width="1600" height="900" loading="lazy">
+  <div class="caption">La memoria que pide un modelo no es solo el archivo: la caché KV crece con el contexto. Un 8B en Q4_K_M cabe holgado en 8 GB con 4k de contexto, pero con 32k ya necesita una GPU de 12 GB.</div>
 </div>
 
 <nav class="toc" aria-label="Índice del contenido">
   <h2>Contenido de la guía</h2>
   <ol>
-    <li><a href="#por-que-llms-locales">La revolución de los modelos locales y la soberanía de datos</a></li>
-<li><a href="#cuantizacion-gguf">Física de la cuantización GGUF: 4-bit, 5-bit y 8-bit</a></li>
-<li><a href="#instalacion-uso-ollama">Instalación, comandos esenciales y catálogo de modelos</a></li>
-<li><a href="#personalizacion-modelfile">Creación de agentes y modelos especializados con Modelfile</a></li>
-<li><a href="#integracion-api-webui">API REST local e interfaz web con Open WebUI</a></li>
-<li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="#por-que-llms-locales">Por qué correr modelos en tu equipo (y qué no resuelve)</a></li>
+    <li><a href="#cuantizacion-gguf">Cuantización GGUF: tamaño real y pérdida medida</a></li>
+    <li><a href="#memoria-velocidad">Memoria y velocidad: cuánto hardware necesitas</a></li>
+    <li><a href="#instalacion-uso-ollama">Instalación, comandos esenciales y modelos recomendados</a></li>
+    <li><a href="#personalizacion-modelfile">Modelos personalizados con Modelfile</a></li>
+    <li><a href="#integracion-api-webui">API REST local e interfaz web con Open WebUI</a></li>
+    <li><a href="#seguridad-red">Seguridad: no expongas el puerto 11434</a></li>
+    <li><a href="#privacidad-nube">Privacidad: qué es local y qué no</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </nav>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-ollama-ia-local" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-ollama-ia-local" tabindex="-1" aria-hidden="true"><img src="/blog/pack-ollama-ia-local.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-ollama-ia-local">Pack IA Local con Ollama: la guía, convertida en herramientas para elegir, medir y proteger tus modelos</a></h2>
+    <p>Corre modelos de lenguaje en tu equipo sabiendo qué esperar: calcula si un modelo cabe en tu VRAM, cuántos tokens por segundo dará y cuánto cuesta frente a una API, mide tu velocidad real, pregúntale a tus documentos y deja tu servidor protegido.</p>
+    <ul><li>Calculadora en Excel con 8 hojas: memoria (pesos + caché KV + búferes) y si cabe en tu VRAM, contexto de 2k a 128k con caché f16, q8_0 y q4_0, velocidad por ancho de banda con reparto GPU/CPU, catálogo de modelos 2026 con semáforo, costo mensual API vs. local en pesos, registro de benchmarks y checklist de seguridad con puntaje</li><li>Herramienta en Python sin dependencias (ollama_kit.py) con 8 comandos: memoria, velocidad, estado, bench con CSV, chat, extracción a JSON con esquema, RAG sobre tus documentos y revisión de exposición del puerto 11434</li><li>Tres Modelfile listos (asistente de robótica, extractor de datos y tutor de Arduino), docker-compose con Ollama y Open WebUI protegidos, Caddyfile con HTTPS y clave, y configuración systemd</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-ollama-ia-local">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-ollama-ia-local">Ver el pack completo</a>
+  </div>
+</aside>
 
 <section id="por-que-llms-locales">
-<h2>La revolución de los modelos locales y la soberanía de datos</h2>
+<h2>Por qué correr modelos en tu equipo (y qué no resuelve)</h2>
 
-<p>Depender exclusivamente de APIs comerciales en la nube (como OpenAI ChatGPT o Anthropic Claude) presenta tres problemas críticos para ingenieros, empresas y desarrolladores:</p>
+<p>Usar solo APIs comerciales en la nube (ChatGPT, Claude, Gemini) tiene tres costos que en ingeniería y automatización pesan bastante:</p>
 <ol>
-  <li><strong>Privacidad y Confidencialidad:</strong> Enviar código fuente propietario, esquemas de circuitos o registros médicos a servidores de terceros viola normativas de protección de datos (como GDPR o normativas industriales internas).</li>
-  <li><strong>Costo recurrente acumulativo:</strong> Facturas mensuales impredecibles basadas en consumo de tokens por millón en aplicaciones de análisis continuo.</li>
-  <li><strong>Latencia y dependencia de Internet:</strong> Si la conexión a la red falla, los sistemas robóticos o de automatización local quedan completamente inoperativos.</li>
+  <li><strong>Confidencialidad:</strong> enviar código propietario, esquemas, planillas de clientes o fichas clínicas a un tercero exige revisar contratos, políticas internas y la ley de datos personales. No siempre está prohibido, pero sí hay que justificarlo. Con un modelo local, el texto no sale de tu máquina.</li>
+  <li><strong>Costo variable:</strong> una aplicación que analiza registros o documentos todo el día paga por cada millón de tokens. En local el costo es el hardware y la electricidad, que se puede calcular de antemano.</li>
+  <li><strong>Dependencia de Internet:</strong> un robot, un sistema de visión o una planta que consulta un modelo remoto se detiene si la red falla. Un modelo local sigue respondiendo.</li>
 </ol>
-<p><strong>Ollama</strong> es un entorno de ejecución de código abierto que encapsula el motor en C++ <strong>llama.cpp</strong> en un servicio en segundo plano sumamente sencillo, permitiendo descargar y ejecutar modelos con miles de millones de parámetros con una sola línea de comandos y con <strong>cero telemetría exterior</strong>.</p>
+<p><strong>Ollama</strong> es una herramienta de código abierto (licencia MIT) que descarga, guarda y ejecuta modelos de lenguaje con un comando y los sirve por una API local. Por dentro se apoya en GGML, la misma biblioteca de <strong>llama.cpp</strong>, y usa la GPU (NVIDIA, AMD o Apple Silicon) cuando la hay.</p>
+<div class="note"><strong>Lo que un modelo local no resuelve:</strong> un 8B en tu PC no razona como los modelos grandes de la nube. Es muy bueno para resumir, clasificar, extraer datos, explicar código y conversar sobre documentos propios, pero se equivoca más en matemática larga y en hechos poco comunes. Evalúalo con tus tareas antes de decidir.</div>
 
 </section>
 <section id="cuantizacion-gguf">
-<h2>Física de la cuantización GGUF: 4-bit, 5-bit y 8-bit</h2>
+<h2>Cuantización GGUF: tamaño real y pérdida medida</h2>
 
-<p>Los modelos de lenguaje se entrenan originalmente en precisión flotante de 16 bits (FP16 o BF16). En este formato, un modelo de 8.000 millones de parámetros (8B) ocupa aproximadamente <strong>16 GB de memoria de video</strong>, quedando fuera del alcance de la mayoría de computadoras de escritorio.</p>
-<p>La <strong>cuantización en formato GGUF (K-Quants)</strong> reduce la precisión de los pesos de la red a números enteros de 4 o 5 bits mediante algoritmos de cuantización por bloques:</p>
+<p>Los modelos se entrenan en 16 bits (FP16 o BF16). Así, un modelo de 8.000 millones de parámetros pesa unos <strong>16 GB</strong>, fuera del alcance de casi cualquier GPU doméstica. La <strong>cuantización GGUF (K-quants)</strong> guarda los pesos con 2 a 8 bits por bloques y reduce el tamaño varias veces a cambio de una pérdida de calidad que se puede medir con la <em>perplejidad</em> (qué tan "sorprendido" queda el modelo ante un texto de prueba; menor es mejor).</p>
+<p>Estas son las cifras medidas para <strong>Llama 3.1 8B Instruct</strong> con llama.cpp. Las versiones anteriores de esta guía daban pérdidas menores al 0,5 % para Q4_K_M: los datos reales muestran cerca de un 3 %, que en el uso diario casi no se nota, y un salto fuerte por debajo de 4 bits.</p>
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>Tipo de Cuantización</th>
-<th>Bits / Peso</th>
-<th>VRAM Requerida (Modelo 8B)</th>
-<th>Pérdida de Perplejidad / Calidad</th>
-<th>Recomendación de Uso</th>
+<th>Cuantización</th>
+<th>Bits por peso (aprox.)</th>
+<th>Tamaño del archivo (8B)</th>
+<th>Perplejidad</th>
+<th>Pérdida vs. BF16</th>
+<th>Cuándo usarla</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><strong>FP16 / BF16</strong></td>
-<td>16.0 bits</td>
-<td>~16.5 GB VRAM</td>
-<td>0.00 % (Línea base)</td>
-<td>Solo para investigación en GPUs de 24 GB (RTX 4090 / A5000).</td>
-</tr>
-<tr>
-<td><strong>Q8_0</strong></td>
-<td>8.5 bits</td>
-<td>~8.5 GB VRAM</td>
-<td>&lt; 0.01 % (Prácticamente idéntica)</td>
-<td>Ideal para workstations con GPUs de 12 GB o 16 GB.</td>
-</tr>
-<tr>
-<td><strong>Q5_K_M</strong></td>
-<td>5.5 bits</td>
-<td>~5.6 GB VRAM</td>
-<td>&lt; 0.15 % (Excelente razonamiento)</td>
-<td><strong>El balance óptimo calidad/memoria.</strong></td>
-</tr>
-<tr>
-<td><strong>Q4_K_M</strong></td>
-<td>4.5 bits</td>
-<td>~4.7 GB VRAM</td>
-<td>&lt; 0.50 % (Inapreciable en uso general)</td>
-<td><strong>El estándar recomendado:</strong> Corre en GPUs de 6 GB a 8 GB o en RAM.</td>
-</tr>
-<tr>
-<td><strong>Q2_K / IQ2</strong></td>
-<td>2.5 bits</td>
-<td>~3.1 GB VRAM</td>
-<td>&gt; 5.0 % (Degradación notable)</td>
-<td>Solo para dispositivos embebidos con muy poca RAM.</td>
-</tr>
+<tr><td><strong>BF16</strong></td><td>16</td><td>16,10 GB</td><td>6,4006</td><td>base</td><td>Investigación o GPUs de 24 GB o más.</td></tr>
+<tr><td><strong>Q8_0</strong></td><td>8,5</td><td>8,54 GB</td><td>6,4070</td><td>+0,1 %</td><td>Prácticamente igual a BF16; GPUs de 12–16 GB.</td></tr>
+<tr><td><strong>Q6_K</strong></td><td>6,6</td><td>6,60 GB</td><td>6,4231</td><td>+0,4 %</td><td>Muy buena calidad si te sobra memoria.</td></tr>
+<tr><td><strong>Q5_K_M</strong></td><td>5,7</td><td>5,73 GB</td><td>6,4623</td><td>+1,0 %</td><td>Buen equilibrio en GPUs de 8 GB con poco contexto.</td></tr>
+<tr><td><strong>Q4_K_M</strong></td><td>4,9</td><td>4,92 GB</td><td>6,5837</td><td>+2,9 %</td><td><strong>La opción por defecto en Ollama</strong>: corre en GPUs de 6–8 GB o en RAM.</td></tr>
+<tr><td><strong>Q2_K</strong></td><td>3,2</td><td>3,18 GB</td><td>9,7262</td><td>+52 %</td><td>Evítala: es mejor usar un modelo más pequeño en Q4.</td></tr>
 </tbody>
 </table>
 </div>
+<p>Fuente de las cifras: repositorio <em>fedric95/Meta-Llama-3.1-8B-Instruct-GGUF</em> en Hugging Face (perplejidad medida con llama.cpp). Los modelos de la biblioteca de Ollama vienen por defecto en Q4_K_M; otras variantes se piden con la etiqueta, por ejemplo <code>ollama pull llama3.1:8b-instruct-q8_0</code>.</p>
+
+<div class="article-img">
+  <img src="ollama-cuantizacion-gguf-tamano-calidad.jpg" alt="Gráfico de barras con el tamaño de Llama 3.1 8B en BF16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_K_S y Q2_K, con su perplejidad y pérdida porcentual" width="1600" height="900" loading="lazy">
+  <div class="caption">Bajar de 16 a 5 bits casi no cuesta calidad; bajar de 4 a 2 bits la destruye. Por eso un modelo 3B en Q4 suele rendir más que un 8B en Q2.</div>
+</div>
 
 </section>
+<section id="memoria-velocidad">
+<h2>Memoria y velocidad: cuánto hardware necesitas</h2>
+
+<h3>La memoria: pesos + caché KV + búferes</h3>
+<p>Para que un modelo corra rápido, todo debe caber en la VRAM de la GPU (o en la memoria unificada de un Mac). La cuenta tiene tres partes:</p>
+<ul>
+  <li><strong>Pesos:</strong> el tamaño del archivo GGUF (tabla anterior).</li>
+  <li><strong>Caché KV:</strong> guarda la conversación ya procesada. Por token ocupa <code>2 × capas × cabezas KV × dimensión × 2 bytes</code>. En Llama 3.1 8B (32 capas, 8 cabezas KV, dimensión 128) son <strong>0,125 MiB por token</strong>: 0,5 GiB con 4.096 tokens y 4 GiB con 32.768.</li>
+  <li><strong>Búferes de cálculo:</strong> entre 0,5 y 1 GB adicionales según el modelo y el contexto.</li>
+</ul>
+<p>Si el total no cabe, Ollama reparte las capas entre GPU y CPU. Funciona, pero la parte en CPU frena todo. Lo verás en <code>ollama ps</code>: la columna PROCESSOR muestra, por ejemplo, <code>48%/52% CPU/GPU</code> en vez de <code>100% GPU</code>, y la columna CONTEXT indica el contexto que realmente se cargó.</p>
+<p>Para ahorrar memoria sin cambiar de modelo puedes activar Flash Attention y cuantizar la caché KV a 8 bits, que la reduce aproximadamente a la mitad con una pérdida mínima:</p>
+<pre><code># Linux (servicio systemd): sudo systemctl edit ollama.service
+[Service]
+Environment="OLLAMA_FLASH_ATTENTION=1"
+Environment="OLLAMA_KV_CACHE_TYPE=q8_0"
+</code></pre>
+
+<h3>La velocidad: manda el ancho de banda de memoria</h3>
+<p>Para generar cada token el equipo tiene que leer todos los pesos del modelo. Por eso el techo de velocidad es aproximadamente <strong>ancho de banda de memoria ÷ tamaño del modelo</strong>. En la práctica se obtiene entre un 60 % y un 75 % de ese techo.</p>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Hardware</th><th>Ancho de banda</th><th>Techo teórico con un 8B Q4_K_M (4,9 GB)</th><th>Esperable en la práctica</th></tr>
+</thead>
+<tbody>
+<tr><td>PC con DDR4-3200 doble canal (solo CPU)</td><td>51 GB/s</td><td>≈ 10 tokens/s</td><td>6–8 tokens/s</td></tr>
+<tr><td>Apple M1 (16 GB)</td><td>68 GB/s</td><td>≈ 14 tokens/s</td><td>9–11 tokens/s</td></tr>
+<tr><td>PC con DDR5-5600 doble canal (solo CPU)</td><td>90 GB/s</td><td>≈ 18 tokens/s</td><td>11–14 tokens/s</td></tr>
+<tr><td>Apple M4 Pro</td><td>273 GB/s</td><td>≈ 56 tokens/s</td><td>35–45 tokens/s</td></tr>
+<tr><td>NVIDIA RTX 3060 12 GB</td><td>360 GB/s</td><td>≈ 73 tokens/s</td><td>45–55 tokens/s</td></tr>
+<tr><td>NVIDIA RTX 4090 24 GB</td><td>1.008 GB/s</td><td>≈ 206 tokens/s</td><td>120–150 tokens/s</td></tr>
+</tbody>
+</table>
+</div>
+<p>Una persona lee unas 4 a 6 palabras por segundo, así que a partir de unos 10 tokens/s el chat ya se siente fluido. Para procesar documentos largos, en cambio, la GPU marca una diferencia enorme, porque la lectura inicial del texto (el <em>prompt</em>) se acelera mucho más que la generación.</p>
+
+<div class="article-img">
+  <img src="ollama-velocidad-ancho-banda.jpg" alt="Gráfico del techo teórico de tokens por segundo para un modelo de 4,9 GB según el ancho de banda de memoria de Raspberry Pi 5, PCs DDR4 y DDR5, Apple M1, M4, M4 Pro y GPUs RTX" width="1600" height="900" loading="lazy">
+  <div class="caption">La GPU no gana por "potencia de cálculo" sino por ancho de banda: una RTX 3060 lee la memoria siete veces más rápido que un PC con DDR4.</div>
+</div>
+
+</section>
+<div class="note pack-callout"><strong>¿Quieres saber qué modelo cabe en tu equipo y cuánto va a rendir antes de descargarlo?</strong> El <a href="/producto-digital/pack-ollama-ia-local">Pack IA Local con Ollama</a> trae una calculadora en Excel de memoria, contexto, velocidad y costos, una herramienta en Python para medir tokens/s, consultar tus documentos con RAG y revisar la seguridad del puerto 11434, Modelfiles y Docker listos, y una guía de 18 páginas por <span data-price-slug="pack-ollama-ia-local">$7.990</span>.</div>
 
 <section id="instalacion-uso-ollama">
-<h2>Instalación, comandos esenciales y catálogo de modelos</h2>
+<h2>Instalación, comandos esenciales y modelos recomendados</h2>
 
-<p>La instalación en Linux o macOS requiere un único comando en terminal:</p>
-<pre><code>curl -fsSL https://ollama.com/install.sh | sh
-</code></pre>
-<h3>Modelos líderes recomendados en 2026:</h3>
 <ul>
-  <li><code>ollama run llama3.1:8b</code> — El modelo de propósito general más balanceado del mundo (Meta), con ventana de contexto de 128k tokens y excelente razonamiento en español.</li>
-  <li><code>ollama run qwen2.5-coder:7b</code> — Especializado en desarrollo de software, generación de código en C++, Python y depuración de errores.</li>
-  <li><code>ollama run deepseek-r1:8b</code> — Modelo de razonamiento profundo con cadena de pensamiento (Chain of Thought) abierta para problemas matemáticos y de ingeniería.</li>
-  <li><code>ollama run phi3.5:3.8b</code> — Modelo ultra-compacto de Microsoft optimizado para laptops modestas y dispositivos Edge (Raspberry Pi 5 / Orange Pi 5).</li>
+  <li><strong>Linux:</strong> <code>curl -fsSL https://ollama.com/install.sh | sh</code>. Instala Ollama como servicio systemd. Antes de pegar un script en la terminal, revisa que la URL sea exactamente esa.</li>
+  <li><strong>macOS y Windows:</strong> descarga la aplicación desde <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a>. El script de Linux no sirve en estos sistemas.</li>
+  <li><strong>Docker:</strong> imagen oficial <code>ollama/ollama</code> (con <code>--gpus=all</code> para NVIDIA). Ver la sección de seguridad antes de publicar el puerto.</li>
 </ul>
+<pre><code>ollama pull qwen3:8b        # descarga sin abrir el chat
+ollama run qwen3:8b         # chat en la terminal (/bye para salir)
+ollama list                 # modelos descargados
+ollama ps                   # modelos cargados, % GPU/CPU y contexto
+ollama show qwen3:8b        # parámetros, plantilla y capacidades
+ollama stop qwen3:8b        # libera la memoria (por defecto se libera tras 5 min sin uso)
+ollama rm llama3.1:8b       # borra un modelo
+</code></pre>
+
+<h3>Modelos recomendados a fines de 2026</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Modelo (etiqueta)</th><th>Descarga</th><th>Para qué sirve</th><th>Memoria orientativa</th></tr>
+</thead>
+<tbody>
+<tr><td><code>llama3.2:3b</code></td><td>2,0 GB</td><td>Tareas simples, clasificar, resumir; equipos modestos.</td><td>8 GB de RAM</td></tr>
+<tr><td><code>gemma3:4b</code></td><td>3,3 GB</td><td>Compacto y con visión (describe imágenes).</td><td>8 GB de RAM o GPU de 6 GB</td></tr>
+<tr><td><code>qwen3:8b</code></td><td>5,2 GB</td><td>Uso general, buen español, herramientas y modo de razonamiento.</td><td>GPU de 8 GB o 16 GB de RAM</td></tr>
+<tr><td><code>deepseek-r1:8b</code></td><td>5,2 GB</td><td>Razonamiento paso a paso (más lento: "piensa" antes de responder).</td><td>GPU de 8 GB o 16 GB de RAM</td></tr>
+<tr><td><code>llama3.1:8b</code></td><td>4,9 GB</td><td>El clásico más descargado; sigue siendo una base sólida.</td><td>GPU de 8 GB o 16 GB de RAM</td></tr>
+<tr><td><code>gemma3:12b</code></td><td>8,1 GB</td><td>Mejor calidad con visión.</td><td>GPU de 12 GB</td></tr>
+<tr><td><code>gpt-oss:20b</code></td><td>14 GB</td><td>Modelo abierto de OpenAI (Apache 2.0): razonamiento y herramientas.</td><td>16 GB de VRAM o Mac de 24 GB</td></tr>
+<tr><td><code>qwen3-coder:30b</code></td><td>19 GB</td><td>Programación y agentes de código.</td><td>GPU de 24 GB o Mac de 32 GB</td></tr>
+</tbody>
+</table>
+</div>
+<p>Phi-3.5 y Qwen 2.5, que aparecían en la versión anterior de esta guía, ya fueron superados por Gemma 3 y Qwen3 en el mismo tamaño. Para una Raspberry Pi 5 (8 GB) apunta a modelos de 1B a 3B: con unos 17 GB/s de ancho de banda, un 8B no pasa de 2 a 3 tokens/s.</p>
 
 </section>
 <section id="personalizacion-modelfile">
-<h2>Creación de agentes y modelos especializados con Modelfile</h2>
+<h2>Modelos personalizados con Modelfile</h2>
 
-<p>Al igual que Dockerfile permite crear contenedores personalizados, el <strong>Modelfile</strong> de Ollama permite congelar instrucciones del sistema (System Prompts), parámetros de temperatura y documentos de referencia dentro de un nuevo modelo ejecutable:</p>
-<pre><code># Crear archivo "Modelfile":
-FROM llama3.1:8b-instruct-q8_0
+<p>Igual que un Dockerfile define un contenedor, un <strong>Modelfile</strong> fija sobre un modelo base el mensaje de sistema y los parámetros de inferencia. No reentrena nada: crea una variante con otra configuración.</p>
+<pre><code># Archivo: Modelfile
+FROM qwen3:8b
 
-# Configurar hiperparámetros de inferencia
-PARAMETER temperature 0.2
-PARAMETER top_p 0.9
-PARAMETER top_k 40
-PARAMETER num_ctx 16384
-PARAMETER stop "<|eot_id|>"
+PARAMETER temperature 0.3
+PARAMETER num_ctx 8192
 
-# Asignar personalidad y restricciones de ingeniería
-SYSTEM \"\"\"
-Eres un asistente de ingeniería robótica especializado en ROS 2, cinemática y control embebido.
-Tus respuestas deben ser rigurosas, incluir código funcional bien comentado en C++17 o Python,
-y respetar siempre las normativas de seguridad funcional industrial (ISO 13849-1).
-\"\"\"
-
+SYSTEM """
+Eres un asistente de ingeniería robótica especializado en ROS 2, Arduino y electrónica.
+Responde en español de Chile, con código comentado en C++17 o Python,
+y advierte cuando una conexión pueda dañar un componente o a una persona.
+"""
 </code></pre>
-<p>Para compilar y registrar el modelo localmente:</p>
-<pre><code>ollama create robotico-gpt -f ./Modelfile
-ollama run robotico-gpt
+<pre><code>ollama create robotico -f ./Modelfile
+ollama run robotico
+ollama show --modelfile robotico   # ver la configuración final
 </code></pre>
+<div class="warning"><strong>Errores comunes en Modelfile:</strong> no copies líneas <code>PARAMETER stop</code> de otros modelos: la plantilla del modelo base ya trae sus tokens de parada correctos y uno equivocado corta o alarga las respuestas. Tampoco subas <code>num_ctx</code> "por si acaso": cada token de contexto reserva memoria (0,125 MiB por token en un 8B tipo Llama) aunque no lo uses.</div>
 
 </section>
 <section id="integracion-api-webui">
 <h2>API REST local e interfaz web con Open WebUI</h2>
 
-<p>Ollama expone un servidor HTTP local en el puerto <code>11434</code> totalmente compatible con el SDK oficial de OpenAI:</p>
+<p>Ollama escucha en <code>http://127.0.0.1:11434</code> con dos API: la nativa (<code>/api/chat</code>, <code>/api/generate</code>, <code>/api/embed</code>…) y una compatible con OpenAI en <code>/v1</code>, que permite reutilizar código existente cambiando solo la URL:</p>
 <pre><code>from openai import OpenAI
 
-# Cliente apuntando al servidor Ollama local (¡Cero costos de API!)
+# Cliente apuntando al servidor Ollama local
 client = OpenAI(
     base_url="http://localhost:11434/v1",
-    api_key="ollama",  # Requerido por sintaxis pero ignorado
+    api_key="ollama",  # el SDK exige una clave; Ollama la ignora
 )
 
 response = client.chat.completions.create(
-    model="llama3.1:8b",
+    model="qwen3:8b",
     messages=[
         {"role": "system", "content": "Eres un experto en electrónica."},
         {"role": "user", "content": "Explica la diferencia entre un MOSFET canal N y canal P."},
@@ -475,12 +564,75 @@ response = client.chat.completions.create(
 print(response.choices[0].message.content)
 </code></pre>
 
-<h3>Interfaz gráfica con Open WebUI en Docker:</h3>
-<p>Para tener una experiencia idéntica a ChatGPT con soporte de carga de PDFs (RAG), gestión de usuarios y búsqueda web local:</p>
-<pre><code>docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway \
+<p>Con la API nativa puedes pedir <strong>salida estructurada</strong> con un esquema JSON y medir la velocidad real con los campos <code>eval_count</code> y <code>eval_duration</code> (en nanosegundos). Este ejemplo usa solo la biblioteca estándar de Python:</p>
+<pre><code>import json, urllib.request
+
+payload = {
+    "model": "qwen3:8b",
+    "messages": [{"role": "user", "content": "Caída de tensión y corriente típica de un LED rojo de 5 mm"}],
+    "format": {
+        "type": "object",
+        "properties": {"vf_volts": {"type": "number"}, "if_ma": {"type": "number"}},
+        "required": ["vf_volts", "if_ma"],
+    },
+    "stream": False,
+    "options": {"temperature": 0, "num_ctx": 8192},
+}
+req = urllib.request.Request(
+    "http://127.0.0.1:11434/api/chat",
+    data=json.dumps(payload).encode(),
+    headers={"Content-Type": "application/json"},
+)
+with urllib.request.urlopen(req) as r:
+    data = json.load(r)
+
+print(json.loads(data["message"]["content"]))          # p. ej. {'vf_volts': 2.0, 'if_ma': 20}
+print(round(data["eval_count"] / data["eval_duration"] * 1e9, 1), "tokens/s")
+</code></pre>
+
+<h3>Interfaz gráfica con Open WebUI en Docker</h3>
+<p>Open WebUI da una interfaz tipo ChatGPT con historial, varios usuarios, carga de documentos (RAG) y búsqueda web:</p>
+<pre><code>docker run -d -p 127.0.0.1:3000:8080 --add-host=host.docker.internal:host-gateway \
   -v open-webui:/app/backend/data --name open-webui --restart always \
   ghcr.io/open-webui/open-webui:main
 </code></pre>
+<p>Abre <code>http://localhost:3000</code> y crea la cuenta de inmediato: <strong>la primera cuenta registrada queda como administradora</strong>. El <code>127.0.0.1:</code> delante del puerto evita que otros equipos de la red entren; quítalo solo si quieres compartirla y ya tienes usuarios con contraseña.</p>
+
+</section>
+<section id="seguridad-red">
+<h2>Seguridad: no expongas el puerto 11434</h2>
+
+<p>La API de Ollama <strong>no tiene autenticación</strong>. Por defecto solo escucha en 127.0.0.1, así que únicamente tu propio equipo puede usarla. El problema empieza cuando se cambia <code>OLLAMA_HOST</code> a <code>0.0.0.0</code> para usarla desde otro PC o desde un contenedor y el puerto queda abierto hacia Internet.</p>
+<p>No es un riesgo teórico: Cisco Talos encontró más de 1.100 servidores Ollama expuestos en una búsqueda de 10 minutos en Shodan, y en enero de 2026 SentinelOne y Censys registraron unos 175.000 hosts accesibles en 130 países, muchos en conexiones domésticas. Quien encuentra uno puede usar tu GPU para generar contenido a tu costa, listar y borrar modelos o aprovechar fallas como <strong>CVE-2024-37032 ("Probllama")</strong>, que permitía ejecutar código en versiones anteriores a la 0.1.34.</p>
+
+<div class="article-img">
+  <img src="ollama-seguridad-red.jpg" alt="Comparación entre Ollama expuesto en 0.0.0.0:11434 a Internet y Ollama protegido en 127.0.0.1 detrás de una VPN o un proxy inverso con HTTPS y clave" width="1600" height="900" loading="lazy">
+  <div class="caption">Para usarlo desde otro equipo, la forma segura es una VPN (Tailscale, WireGuard) o un proxy inverso con autenticación. Nunca redirijas el puerto 11434 en el router.</div>
+</div>
+
+<p>Si de verdad necesitas acceso desde la red local en Linux, hazlo así y limita quién puede entrar:</p>
+<pre><code>sudo systemctl edit ollama.service
+# Agrega:
+[Service]
+Environment="OLLAMA_HOST=0.0.0.0:11434"
+
+sudo systemctl daemon-reload &amp;&amp; sudo systemctl restart ollama
+
+# Solo tu red local (ajusta el rango):
+sudo ufw allow from 192.168.1.0/24 to any port 11434 proto tcp
+</code></pre>
+<ul>
+  <li><strong>Docker se salta UFW:</strong> un <code>-p 11434:11434</code> publica el puerto aunque el firewall diga lo contrario. Usa <code>-p 127.0.0.1:11434:11434</code>.</li>
+  <li><strong>Comprueba desde otro equipo:</strong> <code>curl http://IP-DEL-PC:11434/api/tags</code>. Si responde y no debería, ciérralo.</li>
+  <li><strong>Actualiza:</strong> revisa tu versión con <code>ollama -v</code>; las correcciones de seguridad llegan en versiones nuevas.</li>
+</ul>
+
+</section>
+<section id="privacidad-nube">
+<h2>Privacidad: qué es local y qué no</h2>
+
+<p>Cuando ejecutas un modelo descargado, el texto se procesa en tu equipo y Ollama no ve tus conversaciones; la conexión a Internet solo se usa para descargar modelos y actualizaciones. Pero desde septiembre de 2025 Ollama también ofrece <strong>modelos en la nube</strong> (etiquetas terminadas en <code>-cloud</code>, que requieren <code>ollama signin</code>): esos sí se procesan en servidores de Ollama. Si necesitas garantizar que nada salga, usa solo modelos descargados, no inicies sesión (o usa <code>ollama signout</code>) y revisa en la documentación oficial cómo desactivar las funciones en la nube.</p>
+<p>En Chile, procesar en local reduce las transferencias de datos a terceros, pero no te exime de la ley: hoy rige la Ley 19.628, y la nueva Ley 21.719 de protección de datos personales, que iba a entrar en vigencia el 1 de diciembre de 2026, fue postergada por la Ley 21.855 hasta el <strong>15 de octubre de 2027</strong>. Si tratas datos de clientes o pacientes, consúltalo con tu asesor legal; esta guía no es asesoría jurídica.</p>
 
 </section>
 
@@ -488,11 +640,13 @@ print(response.choices[0].message.content)
 <section class="faq" id="faq" aria-label="Preguntas frecuentes">
 <h2>Preguntas Frecuentes</h2>
 <div class="faq">
-<details><summary>¿Qué hardware mínimo necesito para correr Llama 3.1 8B a buena velocidad?</summary><p>El mínimo recomendado es una CPU de 6 núcleos con 16 GB de RAM del sistema (rendimiento de ~10-15 tokens/segundo). Con una GPU dedicada NVIDIA RTX 3060 de 12GB o una Mac con chip Apple Silicon M1/M2/M3 (16GB de memoria unificada), la velocidad salta a <strong>60 a 90 tokens/segundo</strong>, superando con creces la velocidad de lectura humana.</p></details>
-<details><summary>¿Qué sucede si un modelo no cabe completamente en la VRAM de mi GPU?</summary><p>Ollama y llama.cpp implementan <strong>offloading automático por capas (Layer Offloading)</strong>: si tu GPU solo tiene 6 GB de VRAM y el modelo requiere 8 GB, cargará 22 capas en la GPU y las 10 capas restantes en la memoria RAM del sistema, funcionando sin crasheos.</p></details>
-<details><summary>¿Mis datos se envían a servidores de Ollama al usar este software?</summary><p>No. Ollama corre 100% de forma local en tu máquina. La única comunicación externa ocurre cuando descargas un modelo nuevo desde la biblioteca pública (similar a un `docker pull`). Una vez descargado, puedes desconectar el cable de red y el modelo seguirá respondiendo con total normalidad.</p></details>
-<details><summary>¿Qué es la ventana de contexto (Context Window / num_ctx)?</summary><p>Es la cantidad máxima de texto (tokens de conversación previa + documentos + respuesta) que el modelo puede recordar simultáneamente. Por defecto, Ollama utiliza 2.048 tokens; puedes aumentarlo hasta 32.768 o 128.000 tokens en el Modelfile mediante el parámetro `num_ctx 32768` (aumenta el consumo de memoria RAM/VRAM).</p></details>
-<details><summary>¿Puedo usar Ollama para hacer Function Calling (Llamadas a herramientas externas)?</summary><p>Sí. Modelos modernos como Llama 3.1 y Qwen 2.5 soportan nativamente Function Calling y salida estructurada en formato JSON estricto mediante la API de Ollama, permitiendo que el LLM ejecute comandos de bash o interactúe con sensores de Arduino y PLC.</p></details>
+<details><summary>¿Qué hardware necesito para correr un modelo 8B a buena velocidad?</summary><p>La velocidad depende sobre todo del ancho de banda de memoria: el techo es aproximadamente ancho de banda ÷ tamaño del modelo. Con un 8B en Q4_K_M (4,9 GB), un PC sin GPU con DDR4 de doble canal y 16 GB de RAM da unos 6 a 8 tokens por segundo; un Mac M1 de 16 GB, unos 9 a 11; una NVIDIA RTX 3060 de 12 GB, unos 45 a 55. A partir de unos 10 tokens por segundo el chat ya se siente fluido.</p></details>
+<details><summary>¿Qué sucede si un modelo no cabe completamente en la VRAM de mi GPU?</summary><p>Ollama reparte las capas entre la GPU y la memoria del sistema y el modelo sigue funcionando, pero más lento, porque la parte en CPU limita la velocidad. Lo puedes ver con ollama ps: la columna PROCESSOR mostrará algo como 48%/52% CPU/GPU. Para que quepa entero, usa una cuantización menor, reduce el contexto, cuantiza la caché KV a q8_0 o elige un modelo más pequeño.</p></details>
+<details><summary>¿Mis datos se envían a los servidores de Ollama?</summary><p>No cuando ejecutas modelos descargados: se procesan en tu equipo y la red solo se usa para descargar modelos y actualizaciones. La excepción son los modelos en la nube (etiquetas terminadas en -cloud, disponibles desde septiembre de 2025 tras iniciar sesión con ollama signin), que sí se procesan en servidores de Ollama. Si necesitas que nada salga, usa solo modelos locales y no inicies sesión.</p></details>
+<details><summary>¿Qué es la ventana de contexto (num_ctx) y cuál es el valor por defecto?</summary><p>Es la cantidad máxima de tokens (conversación previa, documentos y respuesta) que el modelo considera a la vez. Ollama usa por defecto 4.096 tokens en equipos con menos de 24 GB de VRAM y valores mayores en GPUs con más memoria. Se cambia con la variable OLLAMA_CONTEXT_LENGTH, con PARAMETER num_ctx en un Modelfile o con options.num_ctx en la API. Cada token cuesta memoria: en Llama 3.1 8B son 0,125 MiB, es decir, 4 GiB extra con 32.768 tokens.</p></details>
+<details><summary>¿Puedo usar Ollama para hacer Function Calling (llamadas a herramientas)?</summary><p>Sí, con modelos que lo soportan, como Qwen3, Llama 3.1 o gpt-oss. Envías la lista de herramientas en el campo tools de /api/chat y el modelo responde con tool_calls que indican qué función llamar y con qué argumentos. El modelo no ejecuta nada: es tu programa el que decide si ejecuta la función, por lo que debes validar los argumentos y nunca darle acceso libre a la terminal, a actuadores o a un PLC sin una lista de acciones permitidas.</p></details>
+<details><summary>¿Cómo uso Ollama desde otro computador de mi red?</summary><p>Cambia OLLAMA_HOST a 0.0.0.0:11434 (en Linux con sudo systemctl edit ollama.service), reinicia el servicio y limita el acceso con el firewall a tu red local. La API no tiene contraseña, así que nunca redirijas el puerto 11434 en el router; para acceso desde fuera usa una VPN como Tailscale o WireGuard, o un proxy inverso con autenticación y HTTPS.</p></details>
+<details><summary>¿Ejecutar un modelo local me libera de la ley de datos personales en Chile?</summary><p>No. Procesar en local evita enviar datos a terceros, pero el tratamiento sigue sujeto a la ley. Hoy rige la Ley 19.628 y la nueva Ley 21.719 entrará en vigencia el 15 de octubre de 2027, tras la postergación aprobada por la Ley 21.855. Si manejas datos de clientes o pacientes, consúltalo con un asesor legal.</p></details>
 </div>
 </section>
 
@@ -514,12 +668,21 @@ print(response.choices[0].message.content)
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
 <p style="font-size:.9rem;color:#57534a;">Hojas de datos oficiales, estándares internacionales de ingeniería y documentación técnica citada en este artículo.</p>
 <ul>
-<li><a href="https://ollama.com/" target="_blank" rel="noopener noreferrer">Ollama Official Documentation & Open-Source Repository</a></li>
-<li><a href="https://github.com/ggerganov/llama.cpp" target="_blank" rel="noopener noreferrer">Gerganov, Georgi — llama.cpp: Port of Facebook's LLaMA model in pure C/C++</a></li>
-<li><a href="https://ai.meta.com/research/publications/the-llama-3-herd-of-models/" target="_blank" rel="noopener noreferrer">Meta AI — The Llama 3 Herd of Models Technical Report</a></li>
-<li><a href="https://openwebui.com/" target="_blank" rel="noopener noreferrer">Open WebUI Project Documentation — Self-Hosted AI Interface</a></li>
+<li><a href="https://docs.ollama.com/faq" target="_blank" rel="noopener noreferrer">Ollama — FAQ oficial (contexto, OLLAMA_HOST, caché KV, privacidad)</a></li>
+<li><a href="https://docs.ollama.com/context-length" target="_blank" rel="noopener noreferrer">Ollama — Context length: valor por defecto según VRAM y ollama ps</a></li>
+<li><a href="https://docs.ollama.com/modelfile" target="_blank" rel="noopener noreferrer">Ollama — Referencia de Modelfile</a></li>
+<li><a href="https://docs.ollama.com/api" target="_blank" rel="noopener noreferrer">Ollama — Referencia de la API REST</a></li>
+<li><a href="https://ollama.com/blog/cloud-models" target="_blank" rel="noopener noreferrer">Ollama — Cloud models (septiembre de 2025)</a></li>
+<li><a href="https://ollama.com/library" target="_blank" rel="noopener noreferrer">Ollama — Biblioteca de modelos (tamaños de qwen3, gemma3, gpt-oss, llama3.x)</a></li>
+<li><a href="https://huggingface.co/fedric95/Meta-Llama-3.1-8B-Instruct-GGUF" target="_blank" rel="noopener noreferrer">fedric95 — Meta-Llama-3.1-8B-Instruct-GGUF: tamaños y perplejidad por cuantización</a></li>
+<li><a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">ggml-org — llama.cpp</a></li>
+<li><a href="https://blogs.cisco.com/security/detecting-exposed-llm-servers-shodan-case-study-on-ollama" target="_blank" rel="noopener noreferrer">Cisco Talos — Detecting Exposed LLM Servers: A Shodan Case Study on Ollama</a></li>
+<li><a href="https://www.sentinelone.com/labs/silent-brothers-ollama-hosts-form-anonymous-ai-network-beyond-platform-guardrails/" target="_blank" rel="noopener noreferrer">SentinelLABS y Censys — 175.000 hosts Ollama expuestos (enero de 2026)</a></li>
+<li><a href="https://nvd.nist.gov/vuln/detail/CVE-2024-37032" target="_blank" rel="noopener noreferrer">NVD — CVE-2024-37032 (Probllama)</a></li>
+<li><a href="https://docs.openwebui.com/" target="_blank" rel="noopener noreferrer">Open WebUI — Documentación oficial</a></li>
+<li><a href="https://www.garrigues.com/es_ES/noticia/chile-aplaza-octubre-2027-entrada-vigencia-nueva-ley-proteccion-datos-personales-modifica" target="_blank" rel="noopener noreferrer">Garrigues — Chile aplaza a octubre de 2027 la nueva ley de datos personales (Ley 21.855)</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces y especificaciones revisadas: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces y especificaciones revisadas: 18 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -583,5 +746,6 @@ print(response.choices[0].message.content)
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
