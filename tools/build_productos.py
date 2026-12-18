@@ -221,7 +221,7 @@ page = f'''<!DOCTYPE html>
 
 <header class="site-header">
   <div class="nav-inner">
-    <a href="/" class="logo" aria-label="Inicio: Robótica e Inteligencia Artificial">Robótica <span>e IA</span></a>
+    <a href="/" class="logo" aria-label="Inicio: Robótica e Inteligencia Artificial">Robótica <span>e IA</span></a><a class="ig-link" href="https://www.instagram.com/ukrabot.ia/" target="_blank" rel="noopener" aria-label="Síguenos en Instagram" title="Síguenos en Instagram"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.4" cy="6.6" r="1.25" fill="currentColor"/></svg><span class="ig-txt">Síguenos</span></a>
     <button type="button" class="mnav-btn" id="mnav-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span><span></span></button>
     <nav class="nav-links mnav" id="nav-links" aria-label="Navegación principal">
       <a href="/">Inicio</a>
