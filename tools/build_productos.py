@@ -221,7 +221,7 @@ page = f'''<!DOCTYPE html>
 
 <header class="site-header">
   <div class="nav-inner">
-    <a href="/" class="logo" aria-label="Inicio Blog de Ingeniería Robótica">Robótica <span>Ingeniería</span></a>
+    <a href="/" class="logo" aria-label="Inicio: Robótica e Inteligencia Artificial">Robótica <span>e IA</span></a>
     <button type="button" class="mnav-btn" id="mnav-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span><span></span></button>
     <nav class="nav-links mnav" id="nav-links" aria-label="Navegación principal">
       <a href="/">Inicio</a>
