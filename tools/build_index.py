@@ -130,7 +130,7 @@ drawers = '\n'.join(
 
 HOME = f'''<!-- HOME:START (generado por tools/build_index.py; no editar a mano) -->
   <section class="hero" aria-label="Portada principal">
-    <img class="hero-bg" src="robotic_arm_hero.jpg" alt="Brazo robótico industrial de 6 ejes soldando una pieza metálica con chispas, en un entorno de manufactura" loading="eager" fetchpriority="high" />
+    <img class="hero-bg" src="robotica-ia-hero.jpg" alt="Ilustración de un brazo robótico con cámara de visión artificial que reconoce piezas sobre una mesa de trabajo (engranaje, tornillo, caja y placa de circuito) con su nivel de confianza, con una red neuronal de fondo" loading="eager" fetchpriority="high" />
     <div class="hero-inner" id="main">
       <h1>Ingeniería robótica aplicada</h1>
       <p class="sub">Guías técnicas en español para construir robots, programar Arduino y ESP32, armar baterías y elegir bien qué comprar para la casa. Con fuentes primarias y precios de Chile.</p>
@@ -277,6 +277,7 @@ section.home-archive{padding:0 24px 30px}
 @media (max-width:860px){.recent-grid,section.home-columns{grid-template-columns:1fr}section.home-columns{gap:48px}}
 @media (max-width:640px){
  .hero-inner{padding:72px 16px 56px}
+ .hero img.hero-bg{object-position:66% center}
  .hero::after{background:linear-gradient(180deg,rgba(12,15,20,.78) 0%,rgba(12,15,20,.86) 60%,rgba(12,15,20,.94) 100%)}
  .hero p.sub{color:rgba(245,243,238,.9)}
  .home-search{flex-direction:column;border-radius:18px;padding:8px}
@@ -399,7 +400,7 @@ page = f'''<!DOCTYPE html>
 <meta property="og:title" content="{esc(TITLE)}">
 <meta property="og:description" content="{esc(DESC)}">
 <meta property="og:url" content="{SITE}/blog/">
-<meta property="og:image" content="{SITE}/robotic_arm_hero.jpg">
+<meta property="og:image" content="{SITE}/robotica-ia-hero.jpg">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Blog de Ingeniería Robótica">
 <meta name="twitter:card" content="summary_large_image">
