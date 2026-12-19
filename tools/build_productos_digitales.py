@@ -20,6 +20,7 @@ fmt = lambda n: '$' + f'{n:,}'.replace(',', '.')
 cards = []
 for p in products:
     name = p['name'].split(':')[0].strip()
+    guide_link = f'<a class="dp-guide" href="{esc(p["article"])}">Leer la guía gratuita</a>' if p.get('article') else ''
     cards.append(f'''<article class="dp-card" id="{esc(p['slug'])}">
   <a class="dp-img" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p.get('cover', p['img']))}" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
@@ -28,7 +29,7 @@ for p in products:
     <p>{esc(p.get('desc', ''))}</p>
     <div class="dp-price"><strong data-price-slug="{esc(p['slug'])}">{fmt(p['price'])}</strong><span>Pago único</span></div>
     <a class="dp-btn" href="{esc(p['url'])}">Ver el pack</a>
-    <a class="dp-guide" href="{esc(p['article'])}">Leer la guía gratuita</a>
+    {guide_link}
   </div>
 </article>''')
 
@@ -166,11 +167,16 @@ for k, p in enumerate(products):
     head = p['headline'].split(':', 1)
     sub = head[1].strip() if len(head) > 1 else ''
     sub = sub[:1].upper() + sub[1:]
-    intro = re.sub(r'^Todo lo de esta guía', f'Todo lo de la guía <a href="{esc(p["article"])}">«{esc(p["article_title"])}»</a>', p['intro'])
+    intro = re.sub(r'^Todo lo de esta guía', f'Todo lo de la guía <a href="{esc(p["article"])}">«{esc(p["article_title"])}»</a>', p['intro']) if p.get('article') else p['intro']
     others = [products[(k + i) % len(products)] for i in (1, 2, 3)]
     more = ''.join(f'<a href="{esc(o["url"])}"><img src="{esc(o["img"])}" alt="" width="600" height="400" loading="lazy"><span>{esc(o["short"])}</span></a>' for o in others)
-    art_slug = p['article'].rsplit('/', 1)[1]
-    thumb = f'/blog/thumbs/{art_slug}.webp' if os.path.exists(f'blog/thumbs/{art_slug}.webp') else p['img']
+    art_slug = p['article'].rsplit('/', 1)[1] if p.get('article') else ''
+    thumb = f'/blog/thumbs/{art_slug}.webp' if art_slug and os.path.exists(f'blog/thumbs/{art_slug}.webp') else p['img']
+    guide_sec = f'''<section class="pd-sec" aria-labelledby="pd-g">
+  <h2 id="pd-g">Basado en una guía gratuita</h2>
+  <a class="pd-guide" href="{esc(p['article'])}"><img src="{esc(thumb)}" alt="" width="600" height="338" loading="lazy"><div><b>{esc(p['article_title'])}</b><span>Leer la guía en el blog →</span></div></a>
+</section>
+''' if art_slug else ''
     cover = p.get('cover', p['img'])
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Product", "name": name, "description": p['desc'], "image": [SITE + cover], "sku": slug,
@@ -202,11 +208,7 @@ for k, p in enumerate(products):
   <ul class="pd-list">{items}</ul>
   <p class="dp-fine">{p['fine']}</p>
 </section>
-<section class="pd-sec" aria-labelledby="pd-g">
-  <h2 id="pd-g">Basado en una guía gratuita</h2>
-  <a class="pd-guide" href="{esc(p['article'])}"><img src="{esc(thumb)}" alt="" width="600" height="338" loading="lazy"><div><b>{esc(p['article_title'])}</b><span>Leer la guía en el blog →</span></div></a>
-</section>
-{STEPS}
+{guide_sec}{STEPS}
 <section class="pd-plain" aria-labelledby="pd-o">
   <h2 id="pd-o">Otros packs digitales</h2>
   <div class="pd-more">{more}</div>

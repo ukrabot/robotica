@@ -30,6 +30,8 @@ CSS = '''<style>
 </style>'''
 
 for p in json.load(open('tools/digital_products.json', encoding='utf-8')):
+    if not p.get('article'):
+        continue  # pack independiente, sin artículo asociado
     f = p['article'].lstrip('/') + '.html'
     s = open(f, encoding='utf-8').read()
     u, slug = p['url'], p['slug']
