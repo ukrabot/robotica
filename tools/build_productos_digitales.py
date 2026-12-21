@@ -21,14 +21,16 @@ cards = []
 for p in products:
     name = p['name'].split(':')[0].strip()
     guide_link = f'<a class="dp-guide" href="{esc(p["article"])}">Leer la guía gratuita</a>' if p.get('article') else ''
+    price_html = ('<div class="dp-price"><strong>Gratis</strong><span>Sin pago ni registro</span></div>' if p.get('free') else
+                  f'<div class="dp-price"><strong data-price-slug="{esc(p["slug"])}">{fmt(p["price"])}</strong><span>Pago único</span></div>')
     cards.append(f'''<article class="dp-card" id="{esc(p['slug'])}">
   <a class="dp-img" href="{esc(p['url'])}" tabindex="-1" aria-hidden="true"><img src="{esc(p.get('cover', p['img']))}" alt="" width="1200" height="800" loading="lazy"></a>
   <div class="dp-body">
-    <span class="dp-tag">Descarga inmediata</span>
+    <span class="dp-tag">{'Gratis · descarga directa' if p.get('free') else 'Descarga inmediata'}</span>
     <h2><a href="{esc(p['url'])}">{esc(name)}</a></h2>
     <p>{esc(p.get('desc', ''))}</p>
-    <div class="dp-price"><strong data-price-slug="{esc(p['slug'])}">{fmt(p['price'])}</strong><span>Pago único</span></div>
-    <a class="dp-btn" href="{esc(p['url'])}">Ver el pack</a>
+    {price_html}
+    <a class="dp-btn" href="{esc(p['url'])}">{'Ver y descargar' if p.get('free') else 'Ver el pack'}</a>
     {guide_link}
   </div>
 </article>''')
@@ -128,6 +130,11 @@ pd_css = page_css + """
 .pd{max-width:1120px;margin:0 auto;padding:22px 24px 70px}
 .pd-crumbs{font-size:.84rem;color:#8b8577;margin:0 0 18px}
 .pd-crumbs a{color:#57534a;text-decoration:none}
+.pd-dl{display:inline-block;padding:13px 26px;margin-top:4px;font-size:1.02rem}
+.pd-howto h3{font-size:1.08rem;margin:22px 0 6px}
+.pd-howto pre{background:#14181f;color:#e9e3d3;padding:12px 16px;border-radius:10px;overflow-x:auto;font-size:.92rem;margin:8px 0}
+.pd-howto code{font-family:'DejaVu Sans Mono',Consolas,monospace}
+.pd-howto p code,.pd-howto li code{background:#f3efe4;padding:1px 6px;border-radius:5px;font-size:.9em}
 .pd-crumbs a:hover{text-decoration:underline}
 .pd-top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:start}
 .pd-media img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(30,25,15,.1);box-shadow:0 18px 40px rgba(30,25,15,.08)}
@@ -167,7 +174,7 @@ for k, p in enumerate(products):
     head = p['headline'].split(':', 1)
     sub = head[1].strip() if len(head) > 1 else ''
     sub = sub[:1].upper() + sub[1:]
-    intro = re.sub(r'^Todo lo de esta guía', f'Todo lo de la guía <a href="{esc(p["article"])}">«{esc(p["article_title"])}»</a>', p['intro']) if p.get('article') else p['intro']
+    intro = re.sub(r'^Todo lo de esta guía', f'Todo lo de la guía <a href="{esc(p["article"])}">«{esc(p["article_title"])}»</a>', p.get('intro', '')) if p.get('article') else p.get('intro', '')
     others = [products[(k + i) % len(products)] for i in (1, 2, 3)]
     more = ''.join(f'<a href="{esc(o["url"])}"><img src="{esc(o["img"])}" alt="" width="600" height="400" loading="lazy"><span>{esc(o["short"])}</span></a>' for o in others)
     art_slug = p['article'].rsplit('/', 1)[1] if p.get('article') else ''
@@ -187,28 +194,39 @@ for k, p in enumerate(products):
             {"@type": "ListItem", "position": 1, "name": "Inicio", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": "Productos digitales", "item": SITE + "/productos-digitales"},
             {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]}
-    items = ''.join(f'<li>{i}</li>' for i in p['items'])
+    free = bool(p.get('free'))
+    if free:
+        buy_html = (f'<div class="dp-price"><strong>Gratis</strong><span>Sin pago ni registro · archivo .zip</span></div>\n'
+                    f'    <a class="dp-btn pd-dl" href="{esc(p["download"])}"' + (' target="_blank" rel="noopener"' if p['download'].startswith('http') else ' download') + '>Descargar gratis (.zip)</a>')
+        main_sec = f'''<section class="pd-sec pd-howto" aria-labelledby="pd-inc">
+  <h2 id="pd-inc">Cómo ponerlo a funcionar</h2>
+{p['steps_html']}
+</section>'''
+    else:
+        items = ''.join(f'<li>{i}</li>' for i in p['items'])
+        buy_html = f'''<div class="dp-price"><strong data-price-slug="{esc(slug)}">{fmt(p['price'])}</strong><span>Pago único · archivo .zip</span></div>
+    <div class="ukr-buy" data-ukr-buy="{esc(slug)}" aria-label="Comprar {esc(p['short'])}"></div>
+    <ul class="pd-trust"><li>Pago único, sin suscripción</li><li>Descarga apenas se confirma el pago</li><li>Vuelve a descargar cuando quieras desde el enlace de tu pedido</li></ul>'''
+        main_sec = f'''<section class="pd-sec" aria-labelledby="pd-inc">
+  <h2 id="pd-inc">Qué incluye</h2>
+  <p>{intro}</p>
+  <ul class="pd-list">{items}</ul>
+  <p class="dp-fine">{p['fine']}</p>
+</section>'''
     pbody = f'''<main id="main" class="pd">
 <nav class="pd-crumbs" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/productos-digitales">Productos digitales</a> › <span>{esc(name)}</span></nav>
 <section class="pd-top">
   <div class="pd-media"><img src="{esc(cover)}" alt="{esc(p['cover_alt'])}" width="1200" height="800"></div>
   <div class="pd-buy">
-    <span class="dp-tag">Pack digital · descarga inmediata</span>
+    <span class="dp-tag">{'Pack digital gratuito · descarga directa' if free else 'Pack digital · descarga inmediata'}</span>
     <h1>{esc(name)}</h1>
     <p class="pd-sub">{sub}</p>
     <p>{esc(p['desc'])}</p>
-    <div class="dp-price"><strong data-price-slug="{esc(slug)}">{fmt(p['price'])}</strong><span>Pago único · archivo .zip</span></div>
-    <div class="ukr-buy" data-ukr-buy="{esc(slug)}" aria-label="Comprar {esc(p['short'])}"></div>
-    <ul class="pd-trust"><li>Pago único, sin suscripción</li><li>Descarga apenas se confirma el pago</li><li>Vuelve a descargar cuando quieras desde el enlace de tu pedido</li></ul>
+    {buy_html}
   </div>
 </section>
-<section class="pd-sec" aria-labelledby="pd-inc">
-  <h2 id="pd-inc">Qué incluye</h2>
-  <p>{intro}</p>
-  <ul class="pd-list">{items}</ul>
-  <p class="dp-fine">{p['fine']}</p>
-</section>
-{guide_sec}{STEPS}
+{main_sec}
+{guide_sec}{'' if free else STEPS}
 <section class="pd-plain" aria-labelledby="pd-o">
   <h2 id="pd-o">Otros packs digitales</h2>
   <div class="pd-more">{more}</div>
