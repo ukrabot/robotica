@@ -896,5 +896,37 @@
   "headline": "Agente de IA para WhatsApp: pruébalo en tu computador en minutos",
   "steps_html": "<h3>1. Instala Node.js</h3>\n<p>Descárgalo de <a href=\"https://nodejs.org\" target=\"_blank\" rel=\"noopener\">https://nodejs.org</a> (botón LTS) e instálalo con todo por defecto.</p>\n<h3>2. Descomprime el zip</h3>\n<p>Por ejemplo en <code>Documentos</code>. Te queda la carpeta <code>agente-whatsapp-clinica</code>.</p>\n<h3>3. Abre PowerShell en esa carpeta</h3>\n<p>Entra a la carpeta, haz clic en la barra de direcciones, escribe <code>powershell</code> y presiona Enter.</p>\n<h3>4. Instala las librerías</h3>\n<pre><code>npm install</code></pre>\n<h3>5. Crea tu archivo de configuración</h3>\n<pre><code>Copy-Item .env.example .env</code></pre>\n<pre><code>notepad .env</code></pre>\n<h3>6. Pega tu llave de OpenRouter (es lo único obligatorio para empezar)</h3>\n<ul>\n<li>Crea una cuenta en <a href=\"https://openrouter.ai\" target=\"_blank\" rel=\"noopener\">https://openrouter.ai</a>, carga unos USD 5 en Credits y crea una llave en Keys.</li>\n<li>En el Bloc de notas, pégala así y guarda:</li>\n</ul>\n<pre><code>OPENROUTER_API_KEY=sk-or-tu-llave</code></pre>\n<h3>7. Pruébalo</h3>\n<pre><code>npm run simular</code></pre>\n<p>Escríbele como paciente, por ejemplo \"¿tienen hora el jueves?\". Sin Cal.com usa una agenda de prueba.</p>\n<p>Después, cuando quieras ir más allá (cada parte está detallada en <code>TUTORIAL.md</code>):</p>\n<ul>\n<li>Agenda real: pega en <code>.env</code> <code>CAL_API_KEY</code> y <code>CAL_EVENT_TYPE_ID</code> de Cal.com (Paso 6).</li>\n<li>WhatsApp: pega <code>WHATSAPP_TOKEN</code> y <code>WHATSAPP_PHONE_NUMBER_ID</code> de Meta, corre <code>npm start</code> y conecta el webhook (Paso 8).</li>\n<li>24/7: súbelo a un servidor VPS (Paso 9).</li>\n</ul>",
   "cover_alt": "Portada del pack gratuito Agente de IA para WhatsApp"
+ },
+ {
+  "slug": "pack-arcade-desde-cero",
+  "name": "Pack Arcade desde Cero: planificador en Excel + planos 1:1 (DXF/SVG) + encoder USB con Arduino + guía en PDF",
+  "short": "Pack Arcade desde Cero (Excel + planos + Arduino + PDF)",
+  "price": 7990,
+  "img": "/blog/pack-arcade-desde-cero-thumb.jpg",
+  "url": "/producto-digital/pack-arcade-desde-cero",
+  "digital": true,
+  "desc": "Construye tu arcade upright de dos jugadores sin adivinar medidas: planos del lateral y del panel a tamaño real, lista de corte, presupuesto en pesos, cableado y un encoder USB con Arduino listo para cargar.",
+  "includes": [
+   "Planificador en Excel con 8 hojas: ergonomía según la estatura del jugador, gabinete con lista de corte, planchas, costo y peso, coordenadas del panel con control de separación entre botones, presupuesto por fases, consumo eléctrico, cableado por encoder y checklist de montaje",
+   "Planos listos: lateral y panel en SVG y DXF a escala 1:1 para la maderera o una CNC, y plantilla del panel a tamaño real en 6 hojas A4",
+   "Generador de planos en Python (arcade_planos.py) para recalcular lateral, panel y lista de corte con tus medidas, monitor y número de botones",
+   "Encoder USB para Arduino Leonardo o Pro Micro: gamepad sin drivers, modo 4 direcciones, antirrebote y limpieza de direcciones opuestas",
+   "Guía en PDF de 18 páginas y cinco diagramas",
+   "Se entrega en un archivo .zip con instrucciones"
+  ],
+  "cover": "/blog/pack-arcade-desde-cero.jpg",
+  "headline": "Pack Arcade desde Cero: la guía, convertida en planos, planillas y código para construir tu máquina",
+  "intro": "Todo lo de esta guía, listo para el taller: mides a quien va a jugar, generas los planos con esas medidas, llevas el DXF a la maderera, perforas el panel con una plantilla a tamaño real y conectas los controles a un encoder que ya viene programado.",
+  "items": [
+   "<strong>Planificador en Excel (8 hojas):</strong> calcula la altura del panel y del monitor desde la estatura; arma la lista de corte con área, planchas de MDF, costo y peso; entrega las coordenadas de las 18 perforaciones y avisa si dos botones quedan muy juntos; suma el presupuesto por fases descontando lo que ya tienes; calcula consumo y costo eléctrico; mapea cada microswitch a su pin según tengas Zero Delay, I-PAC 2 o Leonardo; y lleva el avance del montaje.",
+   "<strong>Planos 1:1:</strong> lateral de una upright de 1,80 m y panel de 644 × 260 mm para dos jugadores con 6 botones cada uno, en SVG (imprimible) y DXF (CNC, LibreCAD, Fusion 360), con regla de control de 100 mm, más la plantilla del panel repartida en 6 hojas A4 con marcas para unirlas.",
+   "<strong>arcade_planos.py:</strong> cambia altura del panel, inclinación, monitor (con aviso si no cabe), espesor del MDF, 3 a 8 botones y diámetro de agujeros, y vuelve a generar lateral, panel, lista de corte y resumen. Solo usa la biblioteca estándar de Python.",
+   "<strong>Encoder con Arduino Leonardo o Pro Micro:</strong> aparece como gamepad USB en Windows, Linux, Batocera y RetroPie; modo 4 direcciones con un puente para juegos de laberinto, antirrebote de 5 ms, limpieza de direcciones opuestas, botón hotkey opcional y LED para probar el cableado. Compila sin advertencias y su lógica está probada.",
+   "<strong>Guía de 18 páginas:</strong> formato, ergonomía, materiales, corte y armado, perforación del panel, joysticks y botones (encaje o rosca), cableado sin soldar, elección del encoder, monitor, PC o Raspberry Pi 5, Batocera paso a paso, configuración de mandos, juegos legales, electricidad segura, presupuesto y solución de problemas."
+  ],
+  "fine": "Al pagar descargas un archivo .zip con el planificador (.xlsx), la guía (.pdf), los planos (.svg, .dxf y .pdf), el generador de planos (.py), el programa del encoder (.ino), cinco diagramas (.png) y las instrucciones. El Excel se abre en Excel, LibreOffice y Google Sheets. No incluye materiales, componentes ni juegos. Licencia de uso personal. Por ser contenido digital de descarga inmediata, no tiene derecho a retracto; si un archivo llega dañado o no abre, te lo reponemos o devolvemos el dinero.",
+  "cover_alt": "Portada del Pack Arcade desde Cero: planificador en Excel, guía en PDF y planos con Arduino",
+  "article": "/blog/construccion-de-una-maquina-recreativa-arcade-desde-cero-guia-completa-para-makers",
+  "article_title": "Construcción de una Máquina Recreativa Arcade desde Cero: Guía Completa para Makers"
  }
 ]
