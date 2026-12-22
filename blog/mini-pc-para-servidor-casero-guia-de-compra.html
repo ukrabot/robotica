@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Mini PC para Servidor Casero: Guía de Compra y Comparativa</title>
-<meta name="description" content="Guía técnica de mini PC para homelab: N100 vs Ryzen, Quick Sync para transcodificación, RAM y almacenamiento, consumo 24/7, puertos y precios 2026.">
+<meta name="description" content="Mini PC para servidor casero en Chile: N150, Ryzen o usado, precios de diciembre 2026, RAM, video, gasto de luz al año y respaldo.">
 <meta name="keywords" content="mini pc servidor casero, mini pc homelab, intel n100 mini pc, beelink minisforum, mini pc proxmox, mini pc plex jellyfin, servidor casero bajo consumo, mini pc vs raspberry pi">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,23 +13,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mini PC para Servidor Casero: Guía de Compra y Comparativa">
-<meta property="og:description" content="N100 o Ryzen, por qué Quick Sync lo decide todo para video, cuánta RAM necesitas y qué consume al año: la guía antes de comprar tu mini PC servidor.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/mini-pc-para-servidor-casero-guia-de-compra-hero.jpg?v=2">
+<meta property="og:description" content="N150, Ryzen o uno usado: precios en Chile, cuánta RAM, cuándo importa Quick Sync y cuánto gasta al año tu servidor de casa.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/mini-pc-servidor-casero-router-disco-respaldo.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/mini-pc-para-servidor-casero-guia-de-compra">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mini PC para Servidor Casero: Guía de Compra y Comparativa">
-<meta name="twitter:description" content="N100 o Ryzen, por qué Quick Sync lo decide todo para video, cuánta RAM necesitas y qué consume al año: la guía antes de comprar tu mini PC servidor.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/mini-pc-para-servidor-casero-guia-de-compra-hero.jpg?v=2">
+<meta name="twitter:description" content="N150, Ryzen o uno usado: precios en Chile, cuánta RAM, cuándo importa Quick Sync y cuánto gasta al año tu servidor de casa.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/mini-pc-servidor-casero-router-disco-respaldo.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Mini PC para Servidor Casero: Guía de Compra y Comparativa",
-  "description":"Guía de compra técnica de mini PC para servidor doméstico y homelab: diferencia entre procesadores Intel N100/N305 y AMD Ryzen para uso 24/7, por qué Quick Sync decide si puedes transcodificar video, cuánta RAM necesitas según los servicios que vas a correr, almacenamiento NVMe y SATA, consumo eléctrico real y su costo anual, puertos y expansión, mini PC frente a Raspberry Pi y frente a un NAS comercial, y tabla de decisión por carga de trabajo y presupuesto.",
+  "description":"Mini PC para servidor casero en Chile: N150, Ryzen o usado, precios de diciembre 2026, RAM, video, gasto de luz al año y respaldo.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -44,12 +44,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-09-09",
-  "dateModified":"2026-09-09",
+  "dateModified":"2026-12-22",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/mini-pc-para-servidor-casero-guia-de-compra"},
-  "image":"https://www.ukrabot.cl/blog/mini-pc-para-servidor-casero-guia-de-compra-hero.jpg?v=2",
+  "image":"https://www.ukrabot.cl/blog/mini-pc-servidor-casero-router-disco-respaldo.jpg",
   "proficiencyLevel":"Intermedio",
-  "dependencies":"Conexión Ethernet disponible en el router o switch, y conocimiento básico de qué servicios quieres correr (media server, domótica, NAS, contenedores) para dimensionar correctamente",
-  "wordCount":"2550",
+  "dependencies":"Router con un puerto Ethernet libre, un disco externo para respaldo y un pendrive para instalar el sistema",
+  "wordCount":"2023",
   "inLanguage":"es-CL"
 }
 </script>
@@ -66,19 +66,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Un mini PC con Intel N100 aguanta Plex, Home Assistant y Frigate a la vez?","acceptedAnswer":{"@type":"Answer","text":"Sí, con 16 GB de RAM es una carga perfectamente manejable. El N100 tiene cuatro núcleos y la transcodificación de video se descarga al bloque Quick Sync sin tocar la CPU, mientras que Home Assistant y Frigate con dos o tres cámaras consumen recursos moderados. La limitación aparece con muchas cámaras en Frigate (más de 6-8 con detección de objetos) o con varias máquinas virtuales completas, donde conviene un N305 o más RAM."}},
-    {"@type":"Question","name":"¿Qué sistema operativo instalo en un mini PC servidor?","acceptedAnswer":{"@type":"Answer","text":"Las opciones habituales: Proxmox si quieres virtualizar y correr varias máquinas o contenedores LXC aislados; Ubuntu Server o Debian si prefieres un sistema simple con Docker encima; TrueNAS Scale si el foco es almacenamiento con ZFS más contenedores; o directamente Home Assistant OS si el mini PC va a dedicarse solo a domótica. Para empezar, Debian con Docker es la combinación más simple y flexible."}},
-    {"@type":"Question","name":"¿Puedo usar un mini PC como NAS principal?","acceptedAnswer":{"@type":"Answer","text":"Sí, instalando TrueNAS u OpenMediaVault, pero con una limitación física: los mini PC tienen espacio para uno o dos discos internos como máximo, normalmente M.2 y un SATA de 2,5\". Para capacidades grandes necesitas discos externos USB o una carcasa DAS, que es menos elegante y menos confiable que un NAS comercial con bahías de 3,5\" hot-swap. Si el almacenamiento masivo es la prioridad, un NAS dedicado es mejor herramienta."}},
-    {"@type":"Question","name":"¿Cuánto cuesta tener un mini PC encendido todo el año?","acceptedAnswer":{"@type":"Answer","text":"Un mini PC con Intel N100 consume entre 6 y 15 W según la carga, lo que equivale a unos 90-130 kWh al año. Con una tarifa de referencia de $150 por kWh, son aproximadamente $14.000-$20.000 al año. Es menos de lo que consume un decodificador de TV cable en standby, y mucho menos que reutilizar un PC de escritorio antiguo, que puede superar los $100.000 anuales."}},
-    {"@type":"Question","name":"¿Vale la pena un mini PC si ya tengo una Raspberry Pi?","acceptedAnswer":{"@type":"Answer","text":"Depende de si la Pi se te está quedando corta. Si corre Home Assistant y un par de servicios sin problemas, no hay razón para cambiar. Si notas lentitud al agregar servicios, si quieres transcodificar video, o si necesitas correr contenedores que solo existen para x86 (bastantes no tienen versión ARM), el mini PC resuelve esas tres limitaciones. Muchos homelabs terminan con ambos: la Pi para proyectos con GPIO y el mini PC para los servicios pesados."}}
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Un mini PC con Intel N100 aguanta Jellyfin, Home Assistant y Frigate a la vez?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con 16 GB de RAM y entre dos y seis cámaras. El chip de video se encarga de convertir películas y de analizar las cámaras. Con más cámaras, o con varias máquinas virtuales, busca un procesador mayor."}}, {"@type": "Question", "name": "¿N100 o N150?", "acceptedAnswer": {"@type": "Answer", "text": "El que esté más barato. El N150 sube la velocidad máxima de 3,4 a 3,6 GHz y mejora un poco la gráfica. En el enchufe gastan casi lo mismo. Mira antes la RAM, el SSD y la red de cada equipo."}}, {"@type": "Question", "name": "¿Un Ryzen puede transcodificar video?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, por hardware, con los controladores VAAPI en Linux. Jellyfin lo soporta, pero no lo recomienda para una compra nueva por la calidad de imagen y los controladores. Plex probaba en diciembre de 2026 una versión con mejor soporte para AMD."}}, {"@type": "Question", "name": "¿Qué sistema operativo instalo?", "acceptedAnswer": {"@type": "Answer", "text": "Debian con Docker, para empezar. Proxmox, si quieres máquinas virtuales. Home Assistant OS, si el equipo será solo para domótica. TrueNAS, si lo principal son los archivos: pide al menos 8 GB de RAM y discos internos."}}, {"@type": "Question", "name": "¿Puedo usar un mini PC como NAS principal?", "acceptedAnswer": {"@type": "Answer", "text": "Para uno o dos terabytes, sí. Para más, el límite es físico: caben uno o dos discos chicos. Los USB sirven para copias, no como almacenamiento principal. Con muchos archivos conviene un NAS con bahías de 3,5 pulgadas."}}, {"@type": "Question", "name": "¿Cuánto cuesta tenerlo encendido todo el año?", "acceptedAnswer": {"@type": "Answer", "text": "Unos $26.000 al año con un N100 o N150 que promedie 12 W y la luz a $250 por kWh. Uno de oficina, cerca de $35.000. Una torre antigua de 60 W pasa de $130.000."}}, {"@type": "Question", "name": "¿Vale la pena si ya tengo una Raspberry Pi?", "acceptedAnswer": {"@type": "Answer", "text": "Si corre bien lo que usas, no la cambies. Pásate a un mini PC cuando quieras convertir video, sumar cámaras o usar programas que solo existen para x86. La Pi puede quedar para proyectos con sensores."}}, {"@type": "Question", "name": "¿Es seguro dejarlo conectado siempre?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, si lo actualizas, usas claves distintas por servicio y no abres puertos en el router. Déjalo ventilado y sin cosas encima. Una UPS chica evita que se apague de golpe."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -219,6 +207,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -252,177 +258,207 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="mini-pc-para-servidor-casero-guia-de-compra-hero.jpg?v=2" alt="Ilustración de un mini PC compacto funcionando como servidor casero 24/7, conectado por cable de red y ejecutando varios servicios en contenedores" fetchpriority="high">
+  <img src="mini-pc-servidor-casero-router-disco-respaldo.jpg" alt="Mini PC usado como servidor casero sobre una mesa, conectado por cable de red al router y con un disco externo de respaldo" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Redes y Seguridad · Publicado el <time datetime="2026-09-09">9 de septiembre de 2026</time></div>
+    <div class="eyebrow">Redes y Seguridad · Actualizado el <time datetime="2026-12-22">22 de diciembre de 2026</time></div>
     <h1>Mini PC para Servidor Casero: Guía de Compra y Comparativa</h1>
-    <p>Intel N100 o Ryzen, por qué Quick Sync decide si puedes transcodificar video, cuánta RAM necesitas de verdad, y cuánto te va a costar al año tenerlo encendido las 24 horas.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 12 min de lectura</p>
+    <p>N150, Ryzen o uno de oficina usado: qué comprar en Chile, cuánta RAM poner, cuándo importa el chip de video y cuánto cuesta tenerlo encendido todo el año.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 9 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="mini-pc-para-servidor-casero-guia-de-compra-hero.jpg?v=2" alt="Ilustración de un mini PC compacto funcionando como servidor casero 24/7, conectado por cable de red y ejecutando varios servicios en contenedores" loading="lazy">
-  <div class="caption">Un mini PC con Intel N100 consume entre 6 y 15 W en operación normal: menos que una ampolleta incandescente, corriendo domótica, media server y contenedores simultáneamente.</div>
-</div>
-
 <div class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
     <li><a href="#para-que">Para qué sirve un mini PC servidor</a></li>
-    <li><a href="#procesador">Procesador: N100, N305 y Ryzen</a></li>
-    <li><a href="#quicksync">Quick Sync: la especificación que decide todo para video</a></li>
+    <li><a href="#procesador">Procesador: N100, N150, Ryzen o uno de oficina usado</a></li>
+    <li><a href="#quicksync">Quick Sync: cuándo importa y cuándo no</a></li>
     <li><a href="#ram">RAM: cuánta necesitas según los servicios</a></li>
-    <li><a href="#almacenamiento">Almacenamiento: NVMe, SATA y expansión</a></li>
+    <li><a href="#almacenamiento">Almacenamiento y respaldo</a></li>
     <li><a href="#consumo">Consumo 24/7 y su costo real</a></li>
     <li><a href="#vs">Mini PC vs Raspberry Pi vs NAS comercial</a></li>
-    <li><a href="#tabla">Tabla de decisión por carga y presupuesto</a></li>
+    <li><a href="#tabla">Qué comprar según tu uso, con precios en Chile</a></li>
+    <li><a href="#instalar">La primera hora: instalarlo sin abrir la puerta</a></li>
     <li><a href="#errores">Errores al comprar</a></li>
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </div>
 
+<aside id="pack" class="pack-link" data-ukr-pack="pack-mini-pc-servidor" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-mini-pc-servidor" tabindex="-1" aria-hidden="true"><img src="/blog/pack-mini-pc-servidor.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-mini-pc-servidor">Pack Mini PC Servidor: de la compra al respaldo diario</a></h2>
+    <p>Monta tu servidor de casa con Pi-hole, Home Assistant, Jellyfin, Frigate y Uptime Kuma. Incluye archivos de Docker, seis scripts con respaldo y restauración, y un planificador para elegir el equipo.</p>
+    <ul><li>Archivos de Docker Compose para cinco servicios: instalas solo los que elijas</li><li>Seis scripts comentados en español: revisar, preparar, respaldar, restaurar, estado y respaldo diario</li><li>Ayudante (.html) para celular o computador, sin internet: crea tu configuración con claves nuevas y calcula memoria y luz</li><li>Planificador en Excel con 12 hojas: elegir, servicios, modelos, video, consumo, costo total, disco, red, UPS, mantención, fallas y lista</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-mini-pc-servidor">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-mini-pc-servidor">Ver el pack completo</a>
+  </div>
+</aside>
 
+<p><strong>Respuesta corta:</strong> para la mayoría de las casas basta un <strong>mini PC con Intel N150 o N100 y 16 GB de RAM</strong>, desde unos $283.000 en Chile. Uno de oficina reacondicionado con Core i5 de 8ª generación cuesta parecido y admite más memoria. Encendido todo el año gasta cerca de $26.000 en luz. Suma siempre un disco externo para el respaldo.</p>
 
 <section id="para-que">
 <h2>Para qué sirve un mini PC servidor</h2>
-<p>Un mini PC encendido permanentemente en un rincón de la casa puede reemplazar varios servicios de suscripción y centralizar toda la infraestructura doméstica. Los usos más habituales:</p>
+<p>Es un computador chico que queda siempre encendido y atiende a los demás aparatos de la casa. Estos son los usos que más se justifican:</p>
 <ul>
-<li><strong>Servidor multimedia:</strong> Plex o Jellyfin sirviendo tu biblioteca de películas y series a televisores, tablets y teléfonos dentro y fuera de casa.</li>
-<li><strong>Domótica:</strong> <a href="/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">Home Assistant</a> corriendo de forma local, controlando toda la casa sin depender de la nube.</li>
-<li><strong>Videovigilancia con IA:</strong> <a href="/blog/vision-por-computadora-con-frigate-en-un-mini-pc">Frigate</a> procesando las <a href="/blog/camaras-de-seguridad-ip-para-casa-poe-nvr-y-almacenamiento-local">cámaras IP</a> con detección de objetos local, sin suscripción.</li>
-<li><strong>Almacenamiento en red:</strong> TrueNAS u OpenMediaVault convirtiéndolo en un <a href="/blog/nas-synology-vs-qnap-vs-casero-cual-elegir">NAS</a> con respaldo automático de fotos y archivos.</li>
-<li><strong>Contenedores y virtualización:</strong> Docker o Proxmox corriendo decenas de servicios aislados: bloqueador de publicidad de red (Pi-hole), VPN propia (WireGuard), gestor de descargas, servidor de juegos, y lo que se te ocurra.</li>
+<li><strong>Domótica:</strong> <a href="/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">Home Assistant</a> maneja luces, enchufes y sensores sin depender de la nube.</li>
+<li><strong>Películas y series:</strong> Jellyfin o Plex reparten tu biblioteca a televisores y celulares.</li>
+<li><strong>Cámaras:</strong> <a href="/blog/vision-por-computadora-con-frigate-en-un-mini-pc">Frigate</a> graba tus <a href="/blog/camaras-de-seguridad-ip-para-casa-poe-nvr-y-almacenamiento-local">cámaras IP</a> y reconoce personas, sin suscripción.</li>
+<li><strong>Bloquear publicidad:</strong> Pi-hole filtra los anuncios de toda la red.</li>
+<li><strong>Archivos y fotos:</strong> sirve para una colección chica. Para muchos terabytes conviene un <a href="/blog/nas-synology-vs-qnap-vs-casero-cual-elegir">NAS</a>.</li>
 </ul>
-<p>La ventaja frente a una Raspberry Pi es la potencia bruta: un mini PC x86 moderno puede correr todo lo anterior de forma simultánea sin despeinarse, mientras que una Pi empieza a quedarse corta cuando se acumulan servicios.</p>
+<p>Parte con un solo servicio. Cuando lleve un mes andando y tenga respaldo, agrega el siguiente.</p>
 </section>
 
 <section id="procesador">
-<h2>Procesador: N100, N305 y Ryzen</h2>
+<h2>Procesador: N100, N150, Ryzen o uno de oficina usado</h2>
+<figure class="article-img"><img src="mini-pc-n150-usado-raspberry-pi-nas-comparacion.jpg" alt="Cuatro equipos para servidor casero con su precio en Chile: mini PC N150 desde 283.000 pesos, mini PC de oficina usado desde 250.000, Raspberry Pi 5 y NAS comercial" loading="lazy" width="1600" height="900"><div class="caption">Precios vistos en diciembre de 2026.</div></figure>
 <ul>
-<li><strong>Intel N100:</strong> es el procesador que domina el segmento de mini PC de bajo consumo en 2026. Cuatro núcleos, TDP de apenas 6 W, rendimiento suficiente para media server, domótica, contenedores y NAS de forma simultánea. Su relación rendimiento/consumo/precio es la mejor del mercado para homelab doméstico, y es la recomendación por defecto para la mayoría de los casos.</li>
-<li><strong>Intel N305:</strong> el hermano mayor del N100, con ocho núcleos y algo más de TDP. Tiene sentido si vas a correr varias máquinas virtuales simultáneas o cargas que aprovechen más hilos.</li>
-<li><strong>AMD Ryzen (serie 5000/7000 móvil en mini PC):</strong> significativamente más potencia bruta de CPU, más núcleos y mejor GPU integrada para cargas gráficas. La contrapartida es un consumo notoriamente mayor (25-45 W frente a 6-15 W del N100) y, crucialmente, <strong>no tiene Quick Sync de Intel</strong>, lo que cambia todo si tu uso principal es transcodificar video.</li>
+<li><strong>Intel N100 y N150:</strong> cuatro núcleos y muy bajo consumo. El N150 es una versión apenas más rápida del N100, así que elige por precio. Alcanzan para domótica, películas y un par de cámaras a la vez.</li>
+<li><strong>Intel N305 y N355:</strong> ocho núcleos de la misma familia. Valen la pena con muchas cámaras o varias máquinas virtuales livianas.</li>
+<li><strong>De oficina, reacondicionado:</strong> HP EliteDesk Mini, Lenovo Tiny o Dell Micro con Core i5 de 8ª generación o más. Tienen más procesador que un N100 y dos ranuras de RAM. En reposo gastan 11 o 12 W, solo un poco más.</li>
+<li><strong>AMD Ryzen:</strong> mucha más potencia para máquinas virtuales. Es una buena compra si no vas a convertir video.</li>
 </ul>
-<p>Para un servidor doméstico que va a estar encendido 24/7 corriendo servicios ligeros, la potencia bruta importa mucho menos que el consumo y la eficiencia. Por eso el N100 se convirtió en el estándar del homelab de bajo costo.</p>
+<p>En un servidor de casa, el procesador pasa casi todo el día sin hacer nada. Por eso pesan más el consumo en reposo, la memoria y el chip de video.</p>
 </section>
 
 <section id="quicksync">
-<h2>Quick Sync: la especificación que decide todo para video</h2>
-<p>Si vas a correr un servidor multimedia (Plex, Jellyfin, Emby), esta es la especificación más importante de todas, y la que más gente pasa por alto al comparar mini PCs.</p>
-<p>La <strong>transcodificación</strong> es convertir un archivo de video de un formato a otro en tiempo real, para que un dispositivo que no soporta el formato original pueda reproducirlo. Si guardas una película en H.265 4K y la reproduces en un dispositivo que solo entiende H.264 1080p, el servidor tiene que convertirla sobre la marcha.</p>
+<h2>Quick Sync: cuándo importa y cuándo no</h2>
+<figure class="article-img"><img src="transcodificar-video-quick-sync-amd-jellyfin.jpg" alt="Diferencia entre reproducir directo y transcodificar, y qué chip conviene: Intel N100 o más nuevo primero, AMD solo si ya lo tienes, Raspberry Pi 5 solo directo" loading="lazy" width="1600" height="900"><div class="caption">Si tu televisor entiende el archivo, el servidor casi no trabaja.</div></figure>
+<p><strong>Transcodificar</strong> es convertir un video mientras lo ves, porque el aparato no entiende el formato o porque la conexión es lenta. Si tu televisor lee el archivo tal cual, no hay nada que convertir y cualquier equipo sirve.</p>
+<p>Cuando hay que convertir, lo decide el chip de video. Quick Sync es el de Intel, y es la opción con menos problemas.</p>
 <ul>
-<li><strong>Transcodificación por software (CPU):</strong> usa los núcleos del procesador. Es muy exigente: un solo stream 4K puede saturar un procesador modesto, y varios streams simultáneos son imposibles.</li>
-<li><strong>Transcodificación por hardware (Quick Sync):</strong> los procesadores Intel incluyen un bloque de silicio dedicado exclusivamente a codificar y decodificar video. Descarga completamente a la CPU, consume poquísima energía, y permite <strong>varios streams 4K simultáneos</strong> en un procesador de 6 W.</li>
+<li><strong>Un N100 convierte uno o dos videos 4K con HDR a la vez.</strong> Hay pruebas publicadas que hablan de tres o cuatro. Depende del archivo y de los subtítulos.</li>
+<li><strong>AMD también convierte por hardware.</strong> Jellyfin lo permite, pero no lo recomienda para comprar: la calidad es peor y los controladores dan más trabajo. Si ya tienes un Ryzen, pruébalo antes de cambiarlo.</li>
+<li><strong>Los Intel de 7ª a 10ª generación siguen sirviendo.</strong> Jellyfin los sacó de su lista de compra porque Intel dejó de renovar ese software.</li>
+<li><strong>Plex cobra por usar el chip.</strong> Necesitas Plex Pass, que en 2026 cuesta US$6,99 al mes. En Jellyfin es gratis.</li>
 </ul>
-<div class="note">
-<strong>La consecuencia práctica:</strong> un mini PC con Intel N100 y Quick Sync transcodifica múltiples streams 4K sin esfuerzo. Un mini PC con Ryzen, mucho más potente en CPU bruta, tendría que hacerlo por software y se ahogaría con uno o dos streams. Si el media server es parte de tu plan, <strong>Intel con Quick Sync</strong> no es una preferencia, es un requisito.
-</div>
 </section>
-
 
 <section id="ram">
 <h2>RAM: cuánta necesitas según los servicios</h2>
-<p>La RAM es el recurso que más rápido se agota en un homelab, porque cada servicio adicional consume su parte:</p>
-<ul>
-<li><strong>8 GB:</strong> suficiente para un uso acotado: Home Assistant + algunos contenedores ligeros, o un media server solo. Es el mínimo razonable en 2026.</li>
-<li><strong>16 GB:</strong> el punto dulce para la mayoría de los homelabs domésticos. Permite correr Home Assistant, Frigate con un par de cámaras, Jellyfin, Pi-hole y varios contenedores más, con margen.</li>
-<li><strong>32 GB:</strong> necesario si vas a virtualizar con Proxmox corriendo varias máquinas virtuales completas, o si usas TrueNAS con ZFS (que aprovecha agresivamente la RAM como caché de lectura).</li>
-</ul>
-<p>Verifica si la RAM del mini PC es <strong>reemplazable (SODIMM)</strong> o está soldada. Muchos modelos económicos con N100 traen la RAM soldada, lo que significa que no puedes ampliarla después. Si crees que tu uso va a crecer, un modelo con zócalos SODIMM da esa flexibilidad.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>RAM</th><th>Alcanza para</th><th>Ojo con</th></tr></thead>
+<tbody>
+<tr><td>8 GB</td><td>Home Assistant, Pi-hole y Jellyfin</td><td>Quedas justo si agregas cámaras o fotos</td></tr>
+<tr><td>16 GB</td><td>Lo anterior más Frigate con 2 a 6 cámaras, o Immich para las fotos</td><td>Es lo que trae la mayoría</td></tr>
+<tr><td>32 GB</td><td>Varias máquinas virtuales completas</td><td>Elige un equipo con dos ranuras</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Intel fija 16 GB como máximo para el N100</strong>, con un solo canal de memoria. Hay usuarios que le ponen 32 GB y funciona, pero no está garantizado.</p>
+<p>Pregunta si la RAM va en una ranura (SODIMM) o viene <strong>soldada</strong>. La soldada no se amplía ni se cambia. En 2026 importa el doble: la memoria subió tanto de precio que conviene comprar el equipo con la RAM que vas a usar.</p>
 </section>
 
 <section id="almacenamiento">
-<h2>Almacenamiento: NVMe, SATA y expansión</h2>
+<h2>Almacenamiento y respaldo</h2>
 <ul>
-<li><strong>NVMe (M.2):</strong> para el sistema operativo y los contenedores. Un SSD NVMe de 256-512 GB es más que suficiente para el sistema y las aplicaciones, y su velocidad hace que todo responda de forma instantánea.</li>
-<li><strong>SATA 2,5":</strong> muchos mini PC incluyen una bahía para un disco de 2,5", útil para almacenamiento adicional de datos.</li>
-<li><strong>Discos externos USB:</strong> la forma habitual de agregar capacidad grande (películas, respaldos) a un mini PC. Funciona bien, aunque es menos elegante que un NAS con bahías internas.</li>
+<li><strong>SSD NVMe de 256 a 500 GB</strong> para el sistema y los servicios.</li>
+<li><strong>Un segundo disco</strong> para películas y grabaciones. Dos cámaras a 4 Mb/s que graben todo el día ocupan unos 86 GB diarios.</li>
+<li><strong>Un disco externo solo para respaldo.</strong> No es opcional: presupuéstalo junto con el equipo.</li>
 </ul>
-<p>Un punto a verificar antes de comprar: <strong>cuántos slots M.2 tiene</strong>. Los modelos con dos slots permiten separar sistema y datos, o montar un espejo RAID 1 para redundancia. Si vas a usar el mini PC como NAS principal, la cantidad de almacenamiento interno disponible es una limitación real frente a un NAS comercial con bahías de 3,5".</p>
+<figure class="article-img"><img src="respaldo-3-2-1-servidor-casero.jpg" alt="Regla de respaldo 3-2-1: el original en el SSD del servidor, una copia en un disco USB en casa y otra en casa de un familiar o en la nube" loading="lazy" width="1600" height="900"><div class="caption">Tres copias, en dos discos distintos y una fuera de la casa.</div></figure>
+<p>Un espejo RAID 1 mantiene el servidor andando si falla un disco. <strong>No es un respaldo:</strong> si borras una carpeta, se borra en los dos.</p>
+<p>Los discos USB van bien para películas y copias. TrueNAS desaconseja usarlos como almacenamiento principal. Si quieres un NAS serio, busca bahías internas. La estrategia completa está en <a href="/blog/respaldos-automaticos-y-raid-en-un-nas-domestico">respaldos automáticos y RAID</a>.</p>
 </section>
 
 <section id="consumo">
 <h2>Consumo 24/7 y su costo real</h2>
-<p>Un servidor encendido permanentemente tiene un costo eléctrico que conviene calcular antes de comprar, usando la misma fórmula de nuestra guía de <a href="/blog/como-bajar-la-cuenta-de-la-luz-medir-y-reducir-el-consumo-electrico">consumo eléctrico doméstico</a>:</p>
-<div class="table-wrap">
-<table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Costo anual estimado con un valor de referencia de $150 CLP por kWh.</caption>
-<thead><tr><th>Equipo</th><th>Consumo típico</th><th>kWh/año</th><th>Costo anual aprox.</th></tr></thead>
-<tbody>
-<tr><td>Raspberry Pi 5</td><td>4-8 W</td><td>~52 kWh</td><td>$7.800</td></tr>
-<tr><td>Mini PC Intel N100</td><td>6-15 W</td><td>~92 kWh</td><td>$13.800</td></tr>
-<tr><td>Mini PC Ryzen</td><td>25-45 W</td><td>~306 kWh</td><td>$46.000</td></tr>
-<tr><td>PC de escritorio reciclado</td><td>60-120 W</td><td>~788 kWh</td><td>$118.000</td></tr>
-</tbody>
-</table>
-</div>
-<p>El dato que sorprende: <strong>reutilizar un PC de escritorio viejo como servidor es una mala idea económicamente</strong>. La diferencia de consumo frente a un mini PC N100 puede superar los $100.000 al año, lo que significa que el mini PC nuevo se paga solo en dos o tres años, además de ser silencioso y ocupar una fracción del espacio.</p>
+<figure class="article-img"><img src="consumo-electrico-mini-pc-servidor-24-7-chile.jpg" alt="Costo anual de luz a 250 pesos el kWh: Raspberry Pi 5 13.100 pesos, mini PC N100 26.300, mini PC de oficina 35.000, Ryzen 43.800 y PC de escritorio antiguo 131.400" loading="lazy" width="1600" height="900"><div class="caption">Con la luz a $250 por kWh. Los consumos típicos son estimaciones nuestras.</div></figure>
+<p>El N100 se anuncia con 6 W, pero ese número es solo del chip. Medido en el enchufe, un mini PC completo gasta 8 a 9 W en reposo y unos 20 W a plena carga. Con varios servicios andando, calcula 12 W.</p>
+<p>La cuenta es simple: <strong>cada watt encendido todo el año son 8,76 kWh</strong>, unos $2.190. El método para medir está en nuestra guía para <a href="/blog/como-bajar-la-cuenta-de-la-luz-medir-y-reducir-el-consumo-electrico">bajar la cuenta de la luz</a>.</p>
+<p><strong>¿Y reutilizar una torre antigua?</strong> Sirve para aprender, sin gastar nada. Si gasta 60 W, cuesta unos $105.000 más al año que un N150. A ese ritmo, un mini PC de $285.000 se paga en casi tres años.</p>
 </section>
 
 <section id="vs">
 <h2>Mini PC vs Raspberry Pi vs NAS comercial</h2>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Comparación de las tres plataformas habituales para un servidor doméstico.</caption>
-<thead><tr><th>Criterio</th><th>Raspberry Pi 5</th><th>Mini PC N100</th><th>NAS comercial</th></tr></thead>
+<thead><tr><th>Criterio</th><th>Raspberry Pi 5</th><th>Mini PC N150</th><th>NAS comercial</th></tr></thead>
 <tbody>
-<tr><td>Potencia de CPU</td><td>Baja</td><td>Media-alta</td><td>Baja-media</td></tr>
-<tr><td>Transcodificación 4K</td><td>Limitada</td><td>Excelente (Quick Sync)</td><td>Según modelo</td></tr>
-<tr><td>Consumo</td><td>Mínimo</td><td>Bajo</td><td>Bajo</td></tr>
-<tr><td>Almacenamiento interno</td><td>microSD/NVMe con HAT</td><td>NVMe + SATA</td><td>Bahías 3,5" (el fuerte)</td></tr>
-<tr><td>Software</td><td>Linux ARM</td><td>Cualquier SO x86</td><td>SO propietario del fabricante</td></tr>
-<tr><td>Facilidad de uso</td><td>Media</td><td>Media</td><td>Alta</td></tr>
-<tr><td>GPIO / hardware</td><td>Sí (el fuerte)</td><td>No</td><td>No</td></tr>
+<tr><td>Convertir video</td><td>No tiene codificador</td><td>Sí, con Quick Sync</td><td>Según el modelo</td></tr>
+<tr><td>Consumo en reposo</td><td>Unos 3 W</td><td>8 a 9 W</td><td>Más, por los discos</td></tr>
+<tr><td>Discos</td><td>microSD, o SSD con accesorio</td><td>NVMe, y a veces uno de 2,5"</td><td>Dos o más de 3,5"</td></tr>
+<tr><td>Configuración</td><td>Terminal</td><td>Terminal</td><td>Con botones</td></tr>
+<tr><td>Pines para electrónica</td><td>Sí</td><td>No</td><td>No</td></tr>
+<tr><td>Precio de partida</td><td>US$175 la placa de 8 GB, sin fuente ni SSD</td><td>Desde $283.000, completo</td><td>Aparte de los discos</td></tr>
 </tbody>
 </table>
 </div>
-<p>La regla práctica: <strong>Raspberry Pi</strong> si necesitas GPIO para proyectos de hardware o el consumo absolutamente mínimo; <strong>mini PC</strong> si quieres potencia x86 y transcodificación de video en un paquete pequeño y eficiente; <strong>NAS comercial</strong> si tu prioridad es almacenamiento con múltiples discos y un software pulido sin tener que configurar nada. Comparamos las opciones de almacenamiento en detalle en <a href="/blog/nas-synology-vs-qnap-vs-casero-cual-elegir">NAS: Synology vs QNAP vs Casero</a>, y las plataformas embebidas en <a href="/blog/raspberry-pi-vs-arduino-cual-elegir-para-tu-proyecto">Raspberry Pi vs Arduino</a>.</p>
+<ul>
+<li><strong>Raspberry Pi:</strong> si vas a conectar sensores o ya tienes una. La placa de 8 GB pasó de US$80 a US$175 en menos de un año: dejó de ser la opción barata. Mira <a href="/blog/raspberry-pi-vs-arduino-cual-elegir-para-tu-proyecto">Raspberry Pi vs Arduino</a>.</li>
+<li><strong>Mini PC:</strong> si quieres varios servicios y video en un equipo silencioso.</li>
+<li><strong>NAS:</strong> si lo principal son los archivos y prefieres no usar la terminal. Compáralos en <a href="/blog/nas-synology-vs-qnap-vs-casero-cual-elegir">Synology, QNAP o casero</a>.</li>
+</ul>
 </section>
 
 <section id="tabla">
-<h2>Tabla de decisión por carga y presupuesto</h2>
+<h2>Qué comprar según tu uso, con precios en Chile</h2>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Rangos orientativos en USD de 2026 para el mini PC con RAM y SSD incluidos.</caption>
-<thead><tr><th>Carga de trabajo</th><th>Procesador</th><th>RAM</th><th>Rango precio</th></tr></thead>
+<thead><tr><th>Uso</th><th>Equipo</th><th>RAM</th><th>Desde</th></tr></thead>
 <tbody>
-<tr><td>Home Assistant + Pi-hole + contenedores ligeros</td><td>Intel N100</td><td>8 GB</td><td>US$ 130–200</td></tr>
-<tr><td>Lo anterior + Jellyfin/Plex con transcodificación</td><td>Intel N100</td><td>16 GB</td><td>US$ 180–280</td></tr>
-<tr><td>Lo anterior + Frigate con varias cámaras</td><td>Intel N100/N305</td><td>16 GB</td><td>US$ 220–350</td></tr>
-<tr><td>Proxmox con varias máquinas virtuales</td><td>N305 o Ryzen</td><td>32 GB</td><td>US$ 350–600</td></tr>
+<tr><td>Domótica y Pi-hole</td><td>De oficina reacondicionado, o N150</td><td>8 GB</td><td>$250.000</td></tr>
+<tr><td>Lo anterior y películas</td><td>N150 o N100</td><td>16 GB</td><td>$283.000</td></tr>
+<tr><td>Lo anterior y 2 a 6 cámaras</td><td>N150, más un disco para grabar</td><td>16 GB</td><td>$283.000 más el disco</td></tr>
+<tr><td>Varias máquinas virtuales</td><td>De oficina con Core i5, o Ryzen</td><td>32 GB</td><td>$331.000 más la RAM</td></tr>
 </tbody>
 </table>
 </div>
+<p>Los vimos en diciembre de 2026: un GMKtec G3 Plus con N150 a $222.375 más unos $60.500 de importación, un Beelink S13 a $285.309, un Lenovo Tiny reacondicionado a $249.990 y un HP EliteDesk 800 G4 Mini a $299.990 por transferencia.</p>
+<ul>
+<li><strong>Los precios subieron.</strong> En agosto de 2025, un N150 costaba US$169 afuera. Hoy pasa de US$240, por la escasez mundial de memoria.</li>
+<li><strong>Si importas</strong>, hasta US$500 pagas 19 % de IVA. Sobre ese monto se suma 6 % de arancel. Revisa si el precio ya lo incluye.</li>
+<li><strong>Garantía:</strong> un equipo nuevo comprado en Chile tiene 6 meses de garantía legal. En uno usado, pide el plazo por escrito.</li>
+</ul>
+<div class="note pack-callout"><strong>¿Ya tienes el equipo, o casi?</strong> El <a href="/producto-digital/pack-mini-pc-servidor">Pack Mini PC Servidor</a> trae los archivos de Docker para cinco servicios, el respaldo automático y un planificador para comparar equipos. Vale <span data-price-slug="pack-mini-pc-servidor">$7.990</span>.</div>
+</section>
+
+<section id="instalar">
+<h2>La primera hora: instalarlo sin abrir la puerta</h2>
+<figure class="article-img"><img src="red-domestica-servidor-vpn-docker-puertos.jpg" alt="Esquema de una red de casa: el celular entra por VPN, el router reserva la IP y el servidor corre Pi-hole, Home Assistant, Jellyfin, Frigate y Uptime Kuma" loading="lazy" width="1600" height="900"><div class="caption">Los servicios quedan dentro de la casa. Desde afuera se entra por VPN.</div></figure>
+<ol>
+<li><strong>Borra el sistema que trae.</strong> En 2024 se descubrieron mini PC AceMagic con programas espía de fábrica. Instala uno limpio, bajado de su página oficial.</li>
+<li><strong>Pon Debian o Ubuntu Server con Docker.</strong> Es lo más simple para empezar. Proxmox conviene si quieres máquinas virtuales.</li>
+<li><strong>Conéctalo por cable</strong> y reserva su IP en el router.</li>
+<li><strong>No abras puertos.</strong> Para entrar desde afuera usa una VPN como Tailscale o WireGuard.</li>
+<li><strong>En la BIOS</strong>, activa el encendido automático al volver la luz.</li>
+<li><strong>Programa el respaldo ese mismo día</strong> y prueba restaurar un servicio.</li>
+</ol>
+<p>Si instalas Pi-hole, deja anotado cómo volver el router a DNS automático. Con el servidor apagado, la casa entera se queda sin navegar.</p>
 </section>
 
 <section id="errores">
 <h2>Errores al comprar</h2>
 <ul>
-<li><strong>Comprar Ryzen para un media server:</strong> es el error más costoso. Sin Quick Sync, la transcodificación por software satura incluso procesadores potentes. Para video, Intel.</li>
-<li><strong>Elegir un modelo con RAM soldada sin verificarlo:</strong> te deja sin posibilidad de ampliar cuando el homelab crezca, que es lo que siempre pasa.</li>
-<li><strong>Reutilizar un PC de escritorio antiguo:</strong> el ahorro inicial se pierde en el primer año de consumo eléctrico, además del ruido y el espacio.</li>
-<li><strong>No verificar el puerto de red:</strong> algunos modelos económicos traen Ethernet de 100 Mbps en vez de gigabit, lo que limita seriamente las transferencias de archivos. Verifica que sea al menos 1 GbE; los modelos con 2,5 GbE dan más margen.</li>
-<li><strong>Olvidar el respaldo:</strong> un mini PC servidor concentra fotos, documentos y configuraciones. Un disco que falla sin respaldo se lleva todo. Revisa <a href="/blog/respaldos-automaticos-y-raid-en-un-nas-domestico">Respaldos Automáticos y RAID</a> para plantear la estrategia desde el inicio.</li>
+<li><strong>Fiarse de "Core i5" a secas.</strong> Puede ser de 2015 o de 2022. Pide el modelo exacto.</li>
+<li><strong>Pagar N150 y recibir un Celeron viejo.</strong> Los N3350, N4020 y J4125 son mucho más lentos.</li>
+<li><strong>No mirar la red.</strong> Debe ser de 1 Gb/s o más. Descarta los de 100 Mb/s.</li>
+<li><strong>Comprar con 4 GB soldados.</strong> No hay arreglo posible.</li>
+<li><strong>Elegir Ryzen pensando en Jellyfin o Plex.</strong> Funciona, pero un Intel de menor precio lo hace mejor.</li>
+<li><strong>Olvidar el disco de respaldo</strong> y el cargador original, si es usado.</li>
 </ul>
 </section>
-
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Un mini PC con Intel N100 aguanta Plex, Home Assistant y Frigate a la vez?</summary><p>Sí, con 16 GB de RAM es una carga perfectamente manejable. El N100 tiene cuatro núcleos y la transcodificación de video se descarga al bloque Quick Sync sin tocar la CPU, mientras que Home Assistant y Frigate con dos o tres cámaras consumen recursos moderados. La limitación aparece con muchas cámaras en Frigate (más de 6-8 con detección de objetos) o con varias máquinas virtuales completas, donde conviene un N305 o más RAM.</p></details>
-<details><summary>¿Qué sistema operativo instalo en un mini PC servidor?</summary><p>Las opciones habituales: Proxmox si quieres virtualizar y correr varias máquinas o contenedores LXC aislados; Ubuntu Server o Debian si prefieres un sistema simple con Docker encima; TrueNAS Scale si el foco es almacenamiento con ZFS más contenedores; o directamente Home Assistant OS si el mini PC va a dedicarse solo a domótica. Para empezar, Debian con Docker es la combinación más simple y flexible.</p></details>
-<details><summary>¿Puedo usar un mini PC como NAS principal?</summary><p>Sí, instalando TrueNAS u OpenMediaVault, pero con una limitación física: los mini PC tienen espacio para uno o dos discos internos como máximo, normalmente M.2 y un SATA de 2,5". Para capacidades grandes necesitas discos externos USB o una carcasa DAS, que es menos elegante y menos confiable que un NAS comercial con bahías de 3,5" hot-swap. Si el almacenamiento masivo es la prioridad, un NAS dedicado es mejor herramienta.</p></details>
-<details><summary>¿Cuánto cuesta tener un mini PC encendido todo el año?</summary><p>Un mini PC con Intel N100 consume entre 6 y 15 W según la carga, lo que equivale a unos 90-130 kWh al año. Con una tarifa de referencia de $150 por kWh, son aproximadamente $14.000-$20.000 al año. Es menos de lo que consume un decodificador de TV cable en standby, y mucho menos que reutilizar un PC de escritorio antiguo, que puede superar los $100.000 anuales.</p></details>
-<details><summary>¿Vale la pena un mini PC si ya tengo una Raspberry Pi?</summary><p>Depende de si la Pi se te está quedando corta. Si corre Home Assistant y un par de servicios sin problemas, no hay razón para cambiar. Si notas lentitud al agregar servicios, si quieres transcodificar video, o si necesitas correr contenedores que solo existen para x86 (bastantes no tienen versión ARM), el mini PC resuelve esas tres limitaciones. Muchos homelabs terminan con ambos: la Pi para proyectos con GPIO y el mini PC para los servicios pesados.</p></details>
+<details><summary>¿Un mini PC con Intel N100 aguanta Jellyfin, Home Assistant y Frigate a la vez?</summary><p>Sí, con 16 GB de RAM y entre dos y seis cámaras. El chip de video se encarga de convertir películas y de analizar las cámaras. Con más cámaras, o con varias máquinas virtuales, busca un procesador mayor.</p></details>
+<details><summary>¿N100 o N150?</summary><p>El que esté más barato. El N150 sube la velocidad máxima de 3,4 a 3,6 GHz y mejora un poco la gráfica. En el enchufe gastan casi lo mismo. Mira antes la RAM, el SSD y la red de cada equipo.</p></details>
+<details><summary>¿Un Ryzen puede transcodificar video?</summary><p>Sí, por hardware, con los controladores VAAPI en Linux. Jellyfin lo soporta, pero no lo recomienda para una compra nueva por la calidad de imagen y los controladores. Plex probaba en diciembre de 2026 una versión con mejor soporte para AMD.</p></details>
+<details><summary>¿Qué sistema operativo instalo?</summary><p>Debian con Docker, para empezar. Proxmox, si quieres máquinas virtuales. Home Assistant OS, si el equipo será solo para domótica. TrueNAS, si lo principal son los archivos: pide al menos 8 GB de RAM y discos internos.</p></details>
+<details><summary>¿Puedo usar un mini PC como NAS principal?</summary><p>Para uno o dos terabytes, sí. Para más, el límite es físico: caben uno o dos discos chicos. Los USB sirven para copias, no como almacenamiento principal. Con muchos archivos conviene un NAS con bahías de 3,5 pulgadas.</p></details>
+<details><summary>¿Cuánto cuesta tenerlo encendido todo el año?</summary><p>Unos $26.000 al año con un N100 o N150 que promedie 12 W y la luz a $250 por kWh. Uno de oficina, cerca de $35.000. Una torre antigua de 60 W pasa de $130.000.</p></details>
+<details><summary>¿Vale la pena si ya tengo una Raspberry Pi?</summary><p>Si corre bien lo que usas, no la cambies. Pásate a un mini PC cuando quieras convertir video, sumar cámaras o usar programas que solo existen para x86. La Pi puede quedar para proyectos con sensores.</p></details>
+<details><summary>¿Es seguro dejarlo conectado siempre?</summary><p>Sí, si lo actualizas, usas claves distintas por servicio y no abres puertos en el router. Déjalo ventilado y sin cosas encima. Una <a href="/blog/ups-y-estabilizador-de-voltaje-para-casa-guia-de-compra-potencia-y-autonomia">UPS</a> chica evita que se apague de golpe.</p></details>
 </div>
 </section>
-
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. El código, las conexiones y los precios son referenciales y deben verificarse con tu proveedor y tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Los precios y consumos son referenciales: confírmalos en la tienda y mide tu equipo. No probamos los equipos mencionados. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -437,13 +473,25 @@ details p{padding-top:10px;margin-bottom:0}
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Referencias que sustentan los conceptos generales de la guía. Los valores exactos pueden variar según el fabricante.</p>
+<p style="font-size:.9rem;color:#57534a;">Los precios se consultaron en diciembre de 2026 y cambian seguido. Los costos de luz son cálculos propios.</p>
 <ul>
-<li><a href="https://www.intel.com/content/www/us/en/architecture-and-technology/quick-sync-video/quick-sync-video-general.html" target="_blank" rel="noopener noreferrer">Intel — Tecnología Quick Sync Video</a></li>
-<li><a href="https://www.proxmox.com/en/proxmox-virtual-environment/overview" target="_blank" rel="noopener noreferrer">Proxmox VE — Documentación oficial</a></li>
-<li><a href="https://jellyfin.org/docs/general/administration/hardware-acceleration/" target="_blank" rel="noopener noreferrer">Jellyfin — Aceleración por hardware</a></li>
+<li><a href="https://www.intel.com/content/www/us/en/products/sku/231803/specifications.html" target="_blank" rel="noopener noreferrer">Intel — Ficha del procesador N100: memoria máxima y Quick Sync (en inglés)</a></li>
+<li><a href="https://jellyfin.org/docs/general/administration/hardware-acceleration/" target="_blank" rel="noopener noreferrer">Jellyfin — Aceleración por hardware (en inglés)</a></li>
+<li><a href="https://github.com/jellyfin/jellyfin.org/blob/master/docs/general/administration/hardware-selection.md" target="_blank" rel="noopener noreferrer">Jellyfin — Qué hardware elegir (en inglés)</a></li>
+<li><a href="https://forums.plex.tv/t/transcoder-upgrade-and-improved-support-for-amd-gpus-forum-preview/945605" target="_blank" rel="noopener noreferrer">Plex — Versión de prueba con mejor soporte para AMD (en inglés)</a></li>
+<li><a href="https://docs.frigate.video/frigate/hardware/" target="_blank" rel="noopener noreferrer">Frigate — Hardware recomendado (en inglés)</a></li>
+<li><a href="https://www.starryhope.com/minipcs/intel-n100-vs-n150/" target="_blank" rel="noopener noreferrer">Starry Hope — N100 frente a N150, con consumo medido (en inglés)</a></li>
+<li><a href="https://computingforgeeks.com/best-used-tiny-pc-homelab/" target="_blank" rel="noopener noreferrer">ComputingForGeeks — Mini PC de oficina usados (en inglés)</a></li>
+<li><a href="https://terminalbytes.com/raspberry-pi-5-vs-n100-mini-pc-2026/" target="_blank" rel="noopener noreferrer">TerminalBytes — Raspberry Pi 5 frente a N100: precios de 2026 (en inglés)</a></li>
+<li><a href="https://www.truenas.com/docs/scale/25.04/gettingstarted/scalehardwareguide/" target="_blank" rel="noopener noreferrer">TrueNAS — Guía de hardware (en inglés)</a></li>
+<li><a href="https://www.theregister.com/2024/02/29/acemagic_chinese_pc_malware_infection/" target="_blank" rel="noopener noreferrer">The Register — Mini PC AceMagic con programas espía (en inglés)</a></li>
+<li><a href="https://www.mercadolibre.cl/gmktec-mini-pc-intel-twin-lake-n150-n100-mejorado-16g/p/MLC2017051779" target="_blank" rel="noopener noreferrer">Mercado Libre — GMKtec G3 Plus con N150</a></li>
+<li><a href="https://listado.mercadolibre.cl/mini-pc-lenovo" target="_blank" rel="noopener noreferrer">Mercado Libre — Mini PC Lenovo reacondicionados</a></li>
+<li><a href="https://www.smartdeal.cl/producto/hp-elitedesk-800-g4-mini-i5-8500t-16gb-ram-256gb-ssd-win10-pro-keyboard-mouse/" target="_blank" rel="noopener noreferrer">SmartDeal — HP EliteDesk 800 G4 Mini reacondicionado</a></li>
+<li><a href="https://www.aduana.cl/desde-cuando-y-a-quien-aplica/aduana/2025-10-20/120230.html" target="_blank" rel="noopener noreferrer">Aduanas de Chile — IVA y arancel en compras internacionales</a></li>
+<li><a href="https://sernac.cl/portal/604/w3-propertyvalue-66795.html" target="_blank" rel="noopener noreferrer">SERNAC — Garantía legal y derecho a retracto</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 9 de septiembre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 22 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -507,5 +555,6 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
