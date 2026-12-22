@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cómo Construir un Robot con Arduino Paso a Paso: de Cero a Autónomo</title>
-<meta name="description" content="Guía completa para construir un robot móvil con Arduino: chasis, motores, driver L298N, sensor ultrasónico HC-SR04, código de evasión de obstáculos y mejoras.">
+<meta name="description" content="Construye un robot con Arduino paso a paso: chasis 2WD, L298N, HC-SR04 y servo, conexiones, batería correcta y código para esquivar obstáculos.">
 <meta name="keywords" content="robot con arduino, carro robot arduino, construir robot arduino, robot evita obstaculos arduino, robot arduino paso a paso, robot movil arduino, robot arduino hc-sr04">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,23 +13,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cómo Construir un Robot con Arduino Paso a Paso: de Cero a Autónomo">
-<meta property="og:description" content="Chasis, motores, driver, sensor ultrasónico y código: todo lo que necesitas para construir tu primer robot autónomo con Arduino, de principio a fin.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/como-construir-un-robot-con-arduino-paso-a-paso-hero.jpg?v=2">
+<meta property="og:description" content="Chasis, motores, L298N, sensor ultrasónico, batería y código: tu primer robot autónomo con Arduino, con precios en Chile.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/robot-arduino-2wd-l298n-hc-sr04-armado.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/como-construir-un-robot-con-arduino-paso-a-paso">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cómo Construir un Robot con Arduino Paso a Paso: de Cero a Autónomo">
-<meta name="twitter:description" content="Chasis, motores, driver, sensor ultrasónico y código: todo lo que necesitas para construir tu primer robot autónomo con Arduino, de principio a fin.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/como-construir-un-robot-con-arduino-paso-a-paso-hero.jpg?v=2">
+<meta name="twitter:description" content="Chasis, motores, L298N, sensor ultrasónico, batería y código: tu primer robot autónomo con Arduino, con precios en Chile.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/robot-arduino-2wd-l298n-hc-sr04-armado.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Cómo Construir un Robot con Arduino Paso a Paso: de Cero a Autónomo",
-  "description":"Guía paso a paso para construir tu primer robot móvil autónomo con Arduino: selección del chasis y los motores, conexión del driver L298N, integración del sensor ultrasónico HC-SR04 para evasión de obstáculos, código completo con explicación de la lógica de navegación, alimentación segura del sistema, y una hoja de ruta de mejoras progresivas (seguidor de línea, Bluetooth, cámara) para seguir aprendiendo.",
+  "description":"Construye un robot con Arduino paso a paso: chasis 2WD, L298N, HC-SR04 y servo, conexiones, batería correcta y código para esquivar obstáculos.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -44,12 +44,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-09-07",
-  "dateModified":"2026-09-07",
+  "dateModified":"2026-12-22",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/como-construir-un-robot-con-arduino-paso-a-paso"},
-  "image":"https://www.ukrabot.cl/blog/como-construir-un-robot-con-arduino-paso-a-paso-hero.jpg?v=2",
+  "image":"https://www.ukrabot.cl/blog/robot-arduino-2wd-l298n-hc-sr04-armado.jpg",
   "proficiencyLevel":"Principiante",
-  "dependencies":"Arduino Uno o compatible, chasis 2WD con motores DC y rueda loca, driver L298N, sensor ultrasónico HC-SR04, pack de baterías (4×AA o LiPo 7,4V), cables jumper, protoboard pequeña, destornillador",
-  "wordCount":"2700",
+  "dependencies":"Arduino Uno o compatible, chasis 2WD con motores DC y rueda loca, driver L298N, sensor ultrasónico HC-SR04, dos celdas 18650 con protección (7,4 V), cables jumper, protoboard pequeña, destornillador",
+  "wordCount":"1786",
   "inLanguage":"es-CL"
 }
 </script>
@@ -66,19 +66,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Puedo construir este robot sin saber programar?","acceptedAnswer":{"@type":"Answer","text":"El código de este artículo está completo y comentado: puedes copiarlo y cargarlo en tu Arduino tal cual, y el robot se moverá y esquivará obstáculos. No necesitas escribir código desde cero. Lo que sí necesitas es tener el IDE de Arduino instalado y saber cómo subir un sketch a la placa, algo que cubrimos en Primeros Pasos con Arduino. Entender qué hace cada línea es el siguiente paso, y viene naturalmente al modificar los valores y ver cómo cambia el comportamiento."}},
-    {"@type":"Question","name":"¿Cuánto cuesta construir este robot?","acceptedAnswer":{"@type":"Answer","text":"Con componentes importados de AliExpress o tiendas de electrónica online, el costo total ronda los US$ 25-50: chasis 2WD con motores ($8-15), Arduino Uno compatible ($4-8), L298N ($3-5), HC-SR04 ($2-3), servo SG90 ($2-3), pilas o pack de baterías ($5-10), y cables ($2-3). En tiendas locales en Chile los precios pueden ser el doble, pero sigue siendo uno de los proyectos de robótica más accesibles que existen."}},
-    {"@type":"Question","name":"¿Por qué mi robot gira en círculos en vez de ir recto?","acceptedAnswer":{"@type":"Answer","text":"Las dos causas más comunes: motores con velocidad distinta de fábrica (se soluciona ajustando el valor de PWM de cada motor individualmente hasta que ambas ruedas giren a la misma velocidad), o una rueda loca que no gira libremente y genera fricción desigual (se soluciona lubricando el eje o reemplazándola por una de mejor calidad). Encoders con control PID es la solución definitiva."}},
-    {"@type":"Question","name":"¿Puedo usar un ESP32 en vez de Arduino para este robot?","acceptedAnswer":{"@type":"Answer","text":"Sí, y ganarias WiFi y Bluetooth integrados, lo que permite controlarlo desde el celular sin hardware adicional. El código necesita adaptaciones menores (los pines PWM se configuran distinto en ESP32) pero la lógica es la misma. Si planeas agregar visión o IoT al robot más adelante, el ESP32 es una mejor base que el Arduino Uno desde el inicio."}},
-    {"@type":"Question","name":"¿Este robot puede funcionar sobre alfombra?","acceptedAnswer":{"@type":"Answer","text":"Sobre alfombra de pelo corto sí, aunque más lento que en piso duro. Sobre alfombra de pelo largo, las ruedas pueden patinar y la rueda loca puede atascarse. Si tu superficie principal es alfombra, un chasis 4WD con neumáticos de goma da mucha mejor tracción que un 2WD con rueda loca, a cambio de más consumo y más peso."}}
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Puedo construir este robot sin saber programar?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Puedes copiar el código y cargarlo con el IDE de Arduino. Lo que sí debes ajustar es el tiempo de giro y, si hace falta, la velocidad de una rueda. Son dos números al inicio del programa."}}, {"@type": "Question", "name": "¿Cuánto cuesta construir este robot en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "En diciembre de 2026, los kits completos parten cerca de $24.000. Por piezas sueltas, con celdas recargables y cargador, calcula alrededor de $50.000. La batería y el cargador se llevan cerca del 40 % de ese total, pero sirven para otros proyectos."}}, {"@type": "Question", "name": "¿Por qué mi robot gira en círculos en vez de ir recto?", "acceptedAnswer": {"@type": "Answer", "text": "Porque dos motores iguales no giran a la misma velocidad. Baja el PWM de la rueda más rápida, de a 5 puntos. Revisa también que la rueda loca gire libre y que ninguna rueda roce el chasis. La solución definitiva son encoders con control PID."}}, {"@type": "Question", "name": "¿Por qué el Arduino se reinicia cuando parten los motores?", "acceptedAnswer": {"@type": "Answer", "text": "Casi siempre es la batería: al partir, los motores piden mucha corriente y la tensión cae. Pasa seguido con 4 pilas AA. Usa dos celdas 18650, agrega condensadores de 100 nF en los motores y revisa que las tierras estén bien unidas."}}, {"@type": "Question", "name": "¿Puedo usar un ESP32 en vez de Arduino?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, y ganas Wi-Fi y Bluetooth. Pero no basta con cambiar los números de los pines: el ESP32 trabaja a 3,3 V y la salida ECHO del HC-SR04 entrega 5 V. Necesitas un divisor de tensión en ese cable. La biblioteca del servo también es otra."}}, {"@type": "Question", "name": "¿Puedo cargar la batería con un módulo TP4056?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si es de una celda. Este robot usa dos en serie, y el TP4056 no sirve para eso. Carga las 18650 por separado en un cargador de celdas o usa un cargador 2S con balance."}}, {"@type": "Question", "name": "¿Este robot puede funcionar sobre alfombra?", "acceptedAnswer": {"@type": "Answer", "text": "Sobre alfombra de pelo corto sí, más lento. En pelo largo, las ruedas patinan y la rueda loca se atasca. Para alfombra conviene un chasis 4WD, que consume más."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -219,6 +207,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -252,22 +258,17 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="como-construir-un-robot-con-arduino-paso-a-paso-hero.jpg?v=2" alt="Ilustración de un robot móvil de dos ruedas armado con Arduino, sensor ultrasónico al frente, driver de motores y portapilas sobre un chasis" fetchpriority="high">
+  <img src="robot-arduino-2wd-l298n-hc-sr04-armado.jpg" alt="Ilustración de un robot de dos ruedas con Arduino Uno, driver L298N, dos celdas 18650 y sensor ultrasónico sobre un servo" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Robótica Móvil · Publicado el <time datetime="2026-09-07">7 de septiembre de 2026</time></div>
+    <div class="eyebrow">Robótica Móvil · Actualizado el <time datetime="2026-12-22">22 de diciembre de 2026</time></div>
     <h1>Cómo Construir un Robot con Arduino Paso a Paso: de Cero a Autónomo</h1>
-    <p>Del chasis vacío al robot que esquiva paredes solo: selección de componentes, cableado completo, código explicado línea por línea, y las mejoras que lo convierten en un proyecto que crece contigo.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 14 min de lectura</p>
+    <p>Del chasis vacío a un robot que esquiva paredes solo: qué comprar en Chile, cómo conectarlo, qué batería usar y un código que puedes ajustar a tu robot.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 8 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
-
-<div class="article-img">
-  <img src="como-construir-un-robot-con-arduino-paso-a-paso-hero.jpg?v=2" alt="Ilustración de un robot móvil de dos ruedas armado con Arduino, sensor ultrasónico al frente, driver de motores y portapilas sobre un chasis" loading="lazy">
-  <div class="caption">Un robot 2WD con Arduino, L298N y HC-SR04 es el proyecto que une todo lo que un principiante aprende por separado: programación, electrónica, motores y sensores, en algo que se mueve.</div>
-</div>
 
 <div class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
@@ -283,199 +284,210 @@ details p{padding-top:10px;margin-bottom:0}
   </ol>
 </div>
 
-
+<aside id="pack" class="pack-link" data-ukr-pack="pack-robot-arduino" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-robot-arduino" tabindex="-1" aria-hidden="true"><img src="/blog/pack-robot-arduino.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-robot-arduino">Pack Robot Arduino: del chasis al robot que esquiva solo</a></h2>
+    <p>Arma un robot 2WD que esquiva obstáculos: cinco programas para Arduino Uno, plantilla del chasis para cortar, un simulador para probar ajustes en el computador y una planilla que calcula batería, velocidad y giro.</p>
+    <ul><li>Cinco programas para Arduino Uno o Nano: motores, sensor, calibración, robot evasor y control por Bluetooth</li><li>Plantilla del chasis (210 × 110 mm) en PDF de tamaño real, DXF y SVG</li><li>Simulador en Python para comparar ajustes y ver el recorrido</li><li>Planificador en Excel con batería, velocidad, distancia, pines, calibración, costos, diagnóstico y lista</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-robot-arduino">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-robot-arduino">Ver el pack completo</a>
+  </div>
+</aside>
 
 <section id="componentes">
 <h2>Componentes: qué necesitas y por qué</h2>
-<p>Este proyecto usa componentes estándar que se consiguen en cualquier tienda de electrónica o por importación, y que además se reutilizan en proyectos futuros. Si ya compraste un <a href="/blog/mejores-kits-de-arduino-para-principiantes-guia-de-compra">kit de Arduino para principiantes</a>, probablemente ya tengas algunos de estos:</p>
+<p>Todo lo de esta lista se consigue en tiendas de electrónica y sirve para otros proyectos. Si ya tienes un <a href="/blog/mejores-kits-de-arduino-para-principiantes-guia-de-compra">kit de Arduino para principiantes</a>, revisa qué piezas trae.</p>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Lista de componentes con su función específica en el robot.</caption>
 <thead><tr><th>Componente</th><th>Función en el robot</th><th>Alternativa</th></tr></thead>
 <tbody>
-<tr><td>Arduino Uno (o compatible)</td><td>Cerebro: lee sensores, toma decisiones, controla motores</td><td>Arduino Nano, ESP32 (si quieres WiFi)</td></tr>
-<tr><td>Chasis 2WD con motores DC</td><td>Cuerpo y tracción</td><td>Chasis 4WD (más tracción, más consumo)</td></tr>
-<tr><td>Driver L298N</td><td>Puente H que controla dirección y velocidad de cada motor</td><td>TB6612FNG (más eficiente)</td></tr>
-<tr><td>Sensor HC-SR04</td><td>Mide distancia al obstáculo frente al robot</td><td>VL53L0X (láser ToF, más preciso)</td></tr>
-<tr><td>Servo SG90</td><td>Gira el sensor para "mirar" a los lados antes de decidir</td><td>Opcional: sin servo, solo mide al frente</td></tr>
-<tr><td>Pack de baterías</td><td>Alimentación independiente del USB</td><td>4×AA, LiPo 7,4V o pack 18650</td></tr>
-<tr><td>Cables jumper + protoboard mini</td><td>Conexiones sin soldadura</td><td>—</td></tr>
+<tr><td>Arduino Uno o compatible</td><td>Lee el sensor, decide y manda los motores</td><td>Arduino Nano. ESP32, con cambios</td></tr>
+<tr><td>Chasis 2WD con dos motores TT</td><td>Cuerpo y tracción</td><td>Chasis 4WD</td></tr>
+<tr><td>Driver L298N</td><td>Da corriente a los motores e invierte su giro</td><td>TB6612FNG o DRV8833: pierden mucha menos tensión</td></tr>
+<tr><td>Sensor HC-SR04</td><td>Mide la distancia al frente</td><td>VL53L0X, láser</td></tr>
+<tr><td>Servo SG90</td><td>Gira el sensor para mirar a los lados</td><td>—</td></tr>
+<tr><td>Dos celdas 18650 con protección y portapilas</td><td>Mueve el robot sin cable USB</td><td>LiPo 2S, o 6 pilas AA</td></tr>
+<tr><td>Cables dupont y mini protoboard</td><td>Conexiones sin soldar</td><td>Placa de expansión para sensores</td></tr>
 </tbody>
 </table>
 </div>
-<p>Si es tu primera vez con Arduino en general, puede valer la pena completar antes un par de proyectos básicos con LEDs y sensores para familiarizarte con el IDE y el cableado. Nuestra guía de <a href="/blog/primeros-pasos-con-arduino-uno-de-cero-a-tu-primer-sketch">Primeros Pasos con Arduino</a> cubre eso. Si estás evaluando qué placa usar, la comparación entre <a href="/blog/raspberry-pi-vs-arduino-cual-elegir-para-tu-proyecto">Raspberry Pi y Arduino</a> te ayuda a decidir — y para profundizar en el contexto de robótica específicamente, este <a href="https://roboticsengineeringlab.com/articles/arduino-vs-raspberry-pi-robotics" target="_blank" rel="noopener noreferrer">análisis de Arduino vs Raspberry Pi para robótica (en inglés)</a> complementa bien la comparativa.</p>
+<p><strong>Precios vistos en Chile en diciembre de 2026:</strong> chasis con motores $10.207, placa compatible con Uno $8.000, L298N $3.000 y HC-SR04 $1.500. Un kit completo parte cerca de $24.000. Reserva aparte la batería y su cargador: suelen ser lo más caro.</p>
+<p>Si nunca has cargado un programa, empieza por <a href="/blog/primeros-pasos-con-arduino-uno-de-cero-a-tu-primer-sketch">Primeros Pasos con Arduino</a>. Y si dudas de la placa, revisa <a href="/blog/raspberry-pi-vs-arduino-cual-elegir-para-tu-proyecto">Raspberry Pi o Arduino</a> o este <a href="https://roboticsengineeringlab.com/articles/arduino-vs-raspberry-pi-robotics" target="_blank" rel="noopener noreferrer">análisis para robótica (en inglés)</a>.</p>
 </section>
 
 <section id="chasis">
 <h2>El chasis 2WD: ensamblaje y motores</h2>
-<p>Un chasis <strong>2WD (two-wheel drive)</strong> tiene dos motores DC con ruedas en la parte trasera y una rueda loca (caster) en la parte delantera. La dirección se logra por <strong>diferencial de velocidad</strong>: ambos motores adelante = avanza recto; solo el derecho = gira a la izquierda; ambos en reversa = retrocede; uno adelante y otro atrás = gira sobre su eje.</p>
-<p>Los kits de chasis 2WD de acrílico son los más comunes y económicos. Vienen con las plataformas precortadas, los motores con caja reductora, tornillos, separadores y la rueda loca. El ensamblaje toma unos 20-30 minutos y solo requiere un destornillador. Para ver la evolución de un robot de este tipo desde la versión más simple hasta una con múltiples sensores, este <a href="https://roboticsengineeringlab.com/articles/arduino-robot-car-evolution-four-versions" target="_blank" rel="noopener noreferrer">recorrido por cuatro versiones de un robot car con Arduino (en inglés)</a> muestra cómo un mismo chasis crece con cada iteración.</p>
-<div class="note">
-<strong>Consejo de ensamblaje:</strong> atornilla el driver L298N, el Arduino y la protoboard en la plataforma superior del chasis <em>antes</em> de montar la plataforma sobre los motores. Es mucho más fácil acceder a los tornillos y al cableado con el chasis abierto que intentar meter un destornillador entre las dos plataformas ya montadas.
-</div>
+<p>Un chasis <strong>2WD</strong> tiene dos ruedas con motor y una rueda loca. No hay dirección como en un auto: el robot gira porque sus ruedas van a distinta velocidad.</p>
+<ul>
+<li><strong>Las dos adelante:</strong> avanza.</li>
+<li><strong>Las dos atrás:</strong> retrocede.</li>
+<li><strong>Una adelante y otra atrás:</strong> gira en el lugar.</li>
+<li><strong>Solo la derecha:</strong> dobla hacia la izquierda.</li>
+</ul>
+<p>Los motores amarillos <strong>TT</strong> trabajan de 3 a 6 V. En vacío consumen unos 150 mA cada uno, y trabados pasan de 1 A. Dos motores iguales nunca giran exactamente igual: es normal que el robot se desvíe hasta que lo calibres.</p>
+<p>El armado toma cerca de media hora con un destornillador. Atornilla el Arduino y el L298N a la placa <em>antes</em> de poner las ruedas: después cuesta llegar a las tuercas. Si quieres ver cómo crece un robot así, este <a href="https://roboticsengineeringlab.com/articles/arduino-robot-car-evolution-four-versions" target="_blank" rel="noopener noreferrer">recorrido por cuatro versiones (en inglés)</a> es un buen ejemplo.</p>
+<div class="note"><strong>Menos ruido eléctrico:</strong> suelda un condensador cerámico de 100 nF entre los dos bornes de cada motor. Reduce los reinicios y las lecturas falsas del sensor.</div>
 </section>
 
 <section id="driver">
 <h2>Driver L298N: conectar los motores</h2>
-<p>El L298N es el driver que traduce las señales de bajo consumo de Arduino en la corriente y el voltaje que los motores necesitan para girar. Lo cubrimos en detalle en <a href="/blog/control-de-motores-dc-con-arduino-y-l298n-guia-completa">Control de Motores DC con Arduino y L298N</a>, pero aquí va el resumen de conexión para el robot:</p>
-<ul>
-<li><strong>Motor izquierdo → OUT1 y OUT2</strong> del L298N.</li>
-<li><strong>Motor derecho → OUT3 y OUT4</strong> del L298N.</li>
-<li><strong>IN1, IN2 → pines digitales de Arduino</strong> (dirección del motor izquierdo).</li>
-<li><strong>IN3, IN4 → pines digitales de Arduino</strong> (dirección del motor derecho).</li>
-<li><strong>ENA, ENB → pines PWM (~) de Arduino</strong> (velocidad de cada motor). Retira los jumpers de ENA/ENB para habilitar control de velocidad por software.</li>
-<li><strong>12V del L298N → positivo de la batería</strong>; <strong>GND → negativo de la batería Y GND de Arduino</strong>.</li>
-</ul>
-<div class="warning">
-<strong>El GND de la batería debe estar conectado también al GND de Arduino.</strong> Es el error de cableado más frecuente en el primer robot: sin tierra común, las señales de control no tienen referencia válida y los motores no responden o responden de forma errática.
+<p>Un pin de Arduino entrega unos 20 mA. Un motor necesita muchas veces más. El L298N recibe las órdenes del Arduino y entrega la corriente de la batería. El detalle está en <a href="/blog/control-de-motores-dc-con-arduino-y-l298n-guia-completa">Control de Motores DC con Arduino y L298N</a>.</p>
+
+<figure class="article-img"><img src="conexiones-robot-arduino-l298n-hc-sr04-servo.jpg" alt="Diagrama de conexiones del robot: batería, interruptor, L298N, Arduino Uno, motores, sensor HC-SR04, servo SG90 y botón" loading="lazy" width="1600" height="900"><div class="caption">Conexiones completas. El botón es opcional y lo usa el programa del pack.</div></figure>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>L298N</th><th>Va a</th><th>Detalle</th></tr></thead>
+<tbody>
+<tr><td>OUT1 y OUT2</td><td>Motor izquierdo</td><td>Si gira al revés, cruza sus dos cables</td></tr>
+<tr><td>OUT3 y OUT4</td><td>Motor derecho</td><td>Lo mismo</td></tr>
+<tr><td>ENA, IN1, IN2</td><td>Pines 5, 7 y 8</td><td>ENA necesita PWM. Quita su puente</td></tr>
+<tr><td>ENB, IN3, IN4</td><td>Pines 6, 12 y 11</td><td>ENB necesita PWM. Quita su puente</td></tr>
+<tr><td>12V</td><td>Positivo de la batería y VIN del Arduino</td><td>Con interruptor</td></tr>
+<tr><td>GND</td><td>Negativo de la batería y GND del Arduino</td><td>Tierra común</td></tr>
+<tr><td>5V</td><td>Nada</td><td>Con el puente de 5 V puesto y el Arduino en VIN</td></tr>
+</tbody>
+</table>
 </div>
+<div class="warning"><strong>Une las tierras.</strong> El GND de la batería, el del L298N y el del Arduino deben estar conectados. Es el error más frecuente: sin esa referencia, los motores no responden o lo hacen de forma errática.</div>
+<p><strong>Dos detalles de pines.</strong> El 13 parpadea cuando la placa enciende, así que no conviene para un motor. Y la biblioteca <code>Servo</code> anula el PWM de los pines 9 y 10 en el Uno: por eso las velocidades van en 5 y 6.</p>
 </section>
 
 <section id="sensor">
 <h2>Sensor HC-SR04: medir la distancia</h2>
-<p>El HC-SR04 emite un pulso ultrasónico, espera el eco, y la duración del eco indica la distancia al objeto frente al sensor. Lo cubrimos en detalle en <a href="/blog/sensor-ultrasonico-hc-sr04-medicion-de-distancias-paso-a-paso">Sensor Ultrasónico HC-SR04: Medición de Distancias</a>. Para una demostración práctica de cómo el HC-SR04 controla LEDs según la proximidad, este <a href="https://roboticsengineeringlab.com/articles/hc-sr04-ultrasonic-led-proximity-alert" target="_blank" rel="noopener noreferrer">tutorial de alerta de proximidad con HC-SR04 y LEDs (en inglés)</a> es un buen ejercicio previo a montarlo en el robot.</p>
-<p>En el robot, el sensor se monta al frente, apuntando hacia adelante. Las conexiones: VCC → 5V de Arduino, GND → GND, TRIG → un pin digital, ECHO → otro pin digital. Si montas el sensor sobre un servo SG90, el robot puede "mirar" a la izquierda y a la derecha antes de decidir hacia dónde girar cuando detecta un obstáculo al frente.</p>
-<pre><code>// Función para medir distancia con HC-SR04
-long medirDistancia(int pinTrig, int pinEcho) {
-  digitalWrite(pinTrig, LOW);
-  delayMicroseconds(2);
-  digitalWrite(pinTrig, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(pinTrig, LOW);
-  long duracion = pulseIn(pinEcho, HIGH, 25000); // timeout 25ms ≈ 4m
-  if (duracion == 0) return 999; // sin eco = sin obstáculo cercano
-  return duracion * 0.034 / 2;  // distancia en cm
-}
-</code></pre>
-</section>
+<p>El sensor emite un sonido que no oímos y mide cuánto tarda el eco. Se conecta así: VCC a 5V, GND a GND, TRIG al pin 3 y ECHO al 4. Va al frente, <strong>horizontal</strong> y sobre el servo. Lo explicamos a fondo en <a href="/blog/sensor-ultrasonico-hc-sr04-medicion-de-distancias-paso-a-paso">Sensor Ultrasónico HC-SR04</a>, y este <a href="https://roboticsengineeringlab.com/articles/hc-sr04-ultrasonic-led-proximity-alert" target="_blank" rel="noopener noreferrer">ejercicio con LED (en inglés)</a> sirve para probarlo antes de montarlo.</p>
 
+<figure class="article-img"><img src="que-ve-sensor-hc-sr04-robot-obstaculos.jpg" alt="Cuatro situaciones del sensor HC-SR04 en un robot: muro de frente, muro inclinado, pata de silla fuera del cono y cortina que absorbe el sonido" loading="lazy" width="1600" height="900"><div class="caption">El sensor escucha en un cono de unos 15°.</div></figure>
+
+<p>Conocer sus límites evita horas de frustración: un muro muy inclinado puede no devolver el eco, una pata de silla queda fuera del cono y una cortina absorbe el sonido. Tampoco ve escaleras. Usa el robot <strong>siempre en el suelo</strong>, lejos de desniveles.</p>
+</section>
 
 <section id="codigo">
 <h2>Código completo: evasión de obstáculos</h2>
-<p>La lógica de navegación autónoma más simple y efectiva para un primer robot:</p>
-<ol>
-<li>Avanza recto.</li>
-<li>Mide la distancia al frente continuamente.</li>
-<li>Si la distancia es menor a 25 cm → detente, retrocede un poco, mide a la derecha y a la izquierda (con el servo si lo tienes), y gira hacia el lado con más espacio.</li>
-<li>Repite.</li>
-</ol>
-<pre><code>// Robot evasor de obstáculos - Arduino + L298N + HC-SR04
+<p>El robot avanza y mide. Si encuentra algo a menos de 25 cm, se detiene, retrocede, mira a los dos lados y gira hacia el que tiene más espacio. Agrega dos reglas para no quedar atrapado: da media vuelta si ambos lados están cerca, y maniobra si la distancia no cambia en 3 segundos.</p>
+<pre><code>// Robot evasor de obstáculos - Arduino Uno + L298N + HC-SR04 + SG90
 #include &lt;Servo.h&gt;
 
-// Pines del motor (L298N)
-const int IN1 = 7, IN2 = 8;    // Motor izquierdo
-const int IN3 = 12, IN4 = 13;  // Motor derecho
-const int ENA = 5, ENB = 6;    // PWM velocidad
+const int ENA = 5, IN1 = 7,  IN2 = 8;    // motor izquierdo (ENA con PWM)
+const int ENB = 6, IN3 = 12, IN4 = 11;   // motor derecho (ENB con PWM)
+const int TRIG = 3, ECHO = 4, PIN_SERVO = 9;
 
-// Pines del HC-SR04
-const int TRIG = 3, ECHO = 4;
+const int VEL = 180;          // velocidad, 0 a 255
+const int DIST_MIN = 25;      // cm para empezar a esquivar
+const int MS_GIRO = 250;      // tiempo para girar 90 grados: AJÚSTALO en tu robot
+const int SIN_ECO = 999;
 
-// Servo para girar el sensor
 Servo servoSensor;
-const int PIN_SERVO = 9;
+int referencia = 0;             // última distancia distinta
+unsigned long tCambio = 0;      // cuándo cambió
 
-const int VEL = 180;           // Velocidad PWM (0-255)
-const int DIST_MIN = 25;       // Distancia mínima en cm
-
-void setup() {
-  pinMode(IN1, OUTPUT); pinMode(IN2, OUTPUT);
-  pinMode(IN3, OUTPUT); pinMode(IN4, OUTPUT);
-  pinMode(ENA, OUTPUT); pinMode(ENB, OUTPUT);
-  pinMode(TRIG, OUTPUT); pinMode(ECHO, INPUT);
-  servoSensor.attach(PIN_SERVO);
-  servoSensor.write(90); // Sensor al frente
-  delay(500);
-}
-
-long medirDistancia() {
-  digitalWrite(TRIG, LOW);  delayMicroseconds(2);
+int medirDistancia() {
+  digitalWrite(TRIG, LOW);  delayMicroseconds(3);
   digitalWrite(TRIG, HIGH); delayMicroseconds(10);
   digitalWrite(TRIG, LOW);
-  long dur = pulseIn(ECHO, HIGH, 25000);
-  return dur == 0 ? 999 : dur * 0.034 / 2;
+  unsigned long us = pulseIn(ECHO, HIGH, 25000);   // espera máxima: unos 4 m
+  return us == 0 ? SIN_ECO : us / 58;              // cm
 }
 
-void avanzar()   { digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW);
-                   digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW);
-                   analogWrite(ENA,VEL);   analogWrite(ENB,VEL); }
-void retroceder(){ digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH);
-                   digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH);
-                   analogWrite(ENA,VEL);   analogWrite(ENB,VEL); }
-void girarDer()  { digitalWrite(IN1,HIGH); digitalWrite(IN2,LOW);
-                   digitalWrite(IN3,LOW);  digitalWrite(IN4,HIGH);
-                   analogWrite(ENA,VEL);   analogWrite(ENB,VEL); }
-void girarIzq()  { digitalWrite(IN1,LOW);  digitalWrite(IN2,HIGH);
-                   digitalWrite(IN3,HIGH); digitalWrite(IN4,LOW);
-                   analogWrite(ENA,VEL);   analogWrite(ENB,VEL); }
-void detener()   { analogWrite(ENA,0);     analogWrite(ENB,0); }
+// De -255 (atrás) a 255 (adelante)
+void ruedas(int izq, int der) {
+  digitalWrite(IN1, izq &gt; 0); digitalWrite(IN2, izq &lt; 0);
+  digitalWrite(IN3, der &gt; 0); digitalWrite(IN4, der &lt; 0);
+  analogWrite(ENA, abs(izq)); analogWrite(ENB, abs(der));
+}
+
+int mirar(int angulo) {
+  servoSensor.write(angulo); delay(400);
+  return medirDistancia();
+}
+
+void esquivar() {
+  ruedas(0, 0);       delay(150);
+  ruedas(-VEL, -VEL); delay(350);
+  ruedas(0, 0);
+  int der = mirar(30);
+  int izq = mirar(150);
+  mirar(90);
+  int cuartos = (der &lt; DIST_MIN &amp;&amp; izq &lt; DIST_MIN) ? 2 : 1;   // encerrado: media vuelta
+  if (der &gt; izq) ruedas(VEL, -VEL); else ruedas(-VEL, VEL);
+  delay(MS_GIRO * cuartos);
+  ruedas(0, 0); delay(100);
+  tCambio = millis();
+}
+
+void setup() {
+  int salidas[] = {ENA, ENB, IN1, IN2, IN3, IN4, TRIG};
+  for (int p : salidas) { digitalWrite(p, LOW); pinMode(p, OUTPUT); }
+  pinMode(ECHO, INPUT);
+  servoSensor.attach(PIN_SERVO);
+  servoSensor.write(90);
+  delay(5000);                  // tiempo para ponerlo en el suelo
+  tCambio = millis();
+}
 
 void loop() {
-  long distFrente = medirDistancia();
+  int frente = medirDistancia();
+  if (abs(frente - referencia) &gt; 3) { referencia = frente; tCambio = millis(); }
 
-  if (distFrente > DIST_MIN) {
-    avanzar();
-  } else {
-    detener(); delay(200);
-    retroceder(); delay(400);
-    detener(); delay(200);
+  if (frente &lt; DIST_MIN) esquivar();
+  else if (millis() - tCambio &gt; 3000) esquivar();   // la distancia no cambia: está trabado
+  else ruedas(VEL, VEL);
 
-    // Mirar a la derecha
-    servoSensor.write(30); delay(400);
-    long distDer = medirDistancia();
-
-    // Mirar a la izquierda
-    servoSensor.write(150); delay(400);
-    long distIzq = medirDistancia();
-
-    // Volver al frente
-    servoSensor.write(90); delay(200);
-
-    // Girar hacia el lado con más espacio
-    if (distDer > distIzq) {
-      girarDer(); delay(500);
-    } else {
-      girarIzq(); delay(500);
-    }
-    detener(); delay(100);
-  }
-  delay(50);
+  delay(40);
 }
 </code></pre>
-<p>Este código es un punto de partida funcional, no un destino. Una vez que el robot se mueve y esquiva paredes, las mejoras naturales son: ajustar <code>DIST_MIN</code> para reaccionar más lejos o más cerca, cambiar <code>VEL</code> para ir más rápido o más lento, y agregar más sensores para cubrir los flancos.</p>
+<p><strong>Antes de soltarlo:</strong></p>
+<ol>
+<li>Pon el robot sobre una caja, con las ruedas en el aire, y revisa que ambas giren hacia adelante.</li>
+<li>Comprueba que con <code>mirar(30)</code> el sensor apunte a la derecha. Si apunta a la izquierda, intercambia los valores 30 y 150.</li>
+<li>Ajusta <code>MS_GIRO</code> hasta que un giro sea cercano a 90°. Con 5,4 V en los motores y ruedas de 65 mm, el cálculo da unos 250 ms. Tu batería y tu piso lo cambian.</li>
+<li>Si se desvía al avanzar, baja un poco la velocidad de la rueda que va más rápido.</li>
+</ol>
+<div class="note"><strong>Sin eco no es lo mismo que camino libre.</strong> Si el cable del sensor se suelta, este programa cree que no hay nada adelante y solo reacciona a los 3 segundos. Acompaña las primeras pruebas y ten el interruptor a mano.</div>
+<div class="note pack-callout"><strong>¿Quieres un robot que salga solo de los rincones?</strong> El <a href="/producto-digital/pack-robot-arduino">Pack Robot Arduino</a> trae cinco programas, con calibración guardada y control desde Android, un simulador para probar ajustes, la plantilla del chasis y la planilla de batería y giro. Vale <span data-price-slug="pack-robot-arduino">$7.990</span>.</div>
 </section>
 
 <section id="alimentacion">
 <h2>Alimentación: cómo no quemar nada</h2>
-<p>La regla de oro: <strong>nunca alimentes los motores desde el pin de 5V de Arduino</strong>. Los motores se alimentan desde la batería a través del L298N; el Arduino se alimenta por USB durante la programación y, una vez desconectado del computador, desde el pin VIN con la misma batería o con un regulador separado.</p>
-<p>Opciones de batería razonables para este robot:</p>
+<p>La regla principal: <strong>los motores nunca se alimentan del pin 5V del Arduino</strong>. Van a la batería, a través del L298N.</p>
+
+<figure class="article-img"><img src="bateria-robot-arduino-l298n-pilas-aa-18650.jpg" alt="Comparación de baterías para un robot con L298N: 4 pilas AA, 2 celdas 18650 y 6 pilas AA, con la tensión que llega al motor" loading="lazy" width="1600" height="900"><div class="caption">Tensiones nominales, con una caída aproximada de 2 V en el L298N.</div></figure>
+
+<p>El L298N es un driver antiguo y se queda con parte de la tensión: entre 1,8 y 3,2 V cerca de 1 A. Además, Arduino recomienda de 7 a 12 V en VIN. Por eso el portapilas de <strong>4 AA que traen muchos kits se queda corto</strong>: deja unos 4 V a los motores y menos de lo que pide el Arduino.</p>
 <ul>
-<li><strong>4 pilas AA:</strong> la opción más simple y accesible. 6V nominales, suficiente para los motores y para alimentar el Arduino vía el regulador del L298N. Autonomía limitada (30-60 minutos de movimiento continuo).</li>
-<li><strong>Pack LiPo 7,4V (2S):</strong> más liviano, más potencia, recargable. Requiere cuidado con la descarga; revisa nuestra guía de <a href="/blog/modulo-de-carga-tp4056-cargar-baterias-lipo-de-forma-segura">Módulo de Carga TP4056</a> para carga segura.</li>
+<li><strong>Dos 18650 en serie (7,4 V):</strong> la opción más equilibrada. Usa celdas iguales, con protección.</li>
+<li><strong>LiPo 2S (7,4 V):</strong> más liviana. No la descargues bajo 3,2 V por celda.</li>
+<li><strong>6 pilas AA (9 V):</strong> simple, pero limita la velocidad en el programa para no pasar de 6 V en los motores.</li>
+<li><strong>4 pilas AA:</strong> solo para los motores, con el Arduino en una batería USB y las tierras unidas.</li>
 </ul>
-<p>Para elegir el cable y la sección adecuados entre la batería, el L298N y los motores, revisa <a href="/blog/que-cable-y-conector-usar-segun-corriente">Qué Cable y Conector Usar Según la Corriente</a>.</p>
+<div class="warning"><strong>No cargues una batería de dos celdas con un TP4056.</strong> Ese módulo es para <strong>una sola celda</strong>. Carga las 18650 de a una, en un cargador para celdas, o usa un cargador 2S con balance. Hazlo fuera del robot, sobre una superficie que no se queme y sin dejarlas solas. Más detalles en <a href="/blog/modulo-de-carga-tp4056-cargar-baterias-lipo-de-forma-segura">la guía del TP4056</a>.</div>
+<p>Al cargar un programa, deja las ruedas en el aire: el robot puede partir apenas termina la carga. Para elegir cables, revisa <a href="/blog/que-cable-y-conector-usar-segun-corriente">Qué Cable y Conector Usar Según la Corriente</a>.</p>
 </section>
 
 <section id="mejoras">
 <h2>Hoja de ruta de mejoras progresivas</h2>
-<p>Lo mejor de este proyecto es que crece contigo. Cada mejora enseña un concepto nuevo:</p>
 <ul>
-<li><strong>Seguidor de línea:</strong> agrega sensores infrarrojos bajo el chasis para seguir una línea negra. Revisa nuestra guía de <a href="/blog/sensores-infrarrojos-para-robots-siguelineas">Sensores Infrarrojos para Robots Siguelíneas</a>.</li>
-<li><strong>Control por Bluetooth:</strong> agrega un módulo HC-05 o usa un <a href="/blog/placas-esp32-cual-elegir-para-tu-proyecto-guia-de-compra">ESP32</a> con BLE para controlarlo desde el celular.</li>
-<li><strong>Encoders de rueda:</strong> mide cuánto avanza realmente cada rueda para hacer giros precisos de 90° exactos. Revisa <a href="/blog/guia-definitiva-para-elegir-entre-encoder-rotativo-incremental-y-absoluto">Encoders para Motores DC</a>.</li>
-<li><strong>Control PID:</strong> una vez con encoders, implementa un controlador PID para que ambas ruedas giren a la misma velocidad y el robot avance realmente recto. Lo cubrimos en <a href="/blog/control-pid-con-arduino-sintonia-ziegler-nichols">Control PID con Arduino</a>.</li>
-<li><strong>Visión y navegación:</strong> reemplaza el Arduino por una Raspberry Pi, agrega una cámara, y entra en el mundo de la navegación autónoma con visión. La evolución desde un robot simple hasta uno con percepción completa se puede explorar también en este <a href="https://roboticsengineeringlab.com/articles/arduino-robot-car-evolution-four-versions" target="_blank" rel="noopener noreferrer">análisis de la evolución de un robot car en cuatro versiones (en inglés)</a>.</li>
+<li><strong>Seguidor de línea:</strong> agrega sensores infrarrojos bajo el chasis. Guía: <a href="/blog/sensores-infrarrojos-para-robots-siguelineas">Sensores Infrarrojos para Robots Siguelíneas</a>.</li>
+<li><strong>Control por Bluetooth:</strong> un módulo HC-05 o HC-06 funciona con Android. Con iPhone necesitas Bluetooth LE, por ejemplo con un <a href="/blog/placas-esp32-cual-elegir-para-tu-proyecto-guia-de-compra">ESP32</a>.</li>
+<li><strong>Encoders:</strong> miden cuánto gira cada rueda. Son la base para giros exactos. Guía: <a href="/blog/guia-definitiva-para-elegir-entre-encoder-rotativo-incremental-y-absoluto">Encoders para Motores DC</a>.</li>
+<li><strong>Control PID:</strong> con encoders, mantiene las dos ruedas a la misma velocidad. Guía: <a href="/blog/control-pid-con-arduino-sintonia-ziegler-nichols">Control PID con Arduino</a>.</li>
+<li><strong>Sensor de borde:</strong> un infrarrojo que mire al piso evita caídas por escaleras.</li>
+<li><strong>Visión:</strong> una Raspberry Pi con cámara puede decidir, y el Arduino seguir a cargo de los motores.</li>
 </ul>
 </section>
-
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Puedo construir este robot sin saber programar?</summary><p>El código de este artículo está completo y comentado: puedes copiarlo y cargarlo en tu Arduino tal cual, y el robot se moverá y esquivará obstáculos. No necesitas escribir código desde cero. Lo que sí necesitas es tener el IDE de Arduino instalado y saber cómo subir un sketch a la placa, algo que cubrimos en Primeros Pasos con Arduino. Entender qué hace cada línea es el siguiente paso, y viene naturalmente al modificar los valores y ver cómo cambia el comportamiento.</p></details>
-<details><summary>¿Cuánto cuesta construir este robot?</summary><p>Con componentes importados de AliExpress o tiendas de electrónica online, el costo total ronda los US$ 25-50: chasis 2WD con motores ($8-15), Arduino Uno compatible ($4-8), L298N ($3-5), HC-SR04 ($2-3), servo SG90 ($2-3), pilas o pack de baterías ($5-10), y cables ($2-3). En tiendas locales en Chile los precios pueden ser el doble, pero sigue siendo uno de los proyectos de robótica más accesibles que existen.</p></details>
-<details><summary>¿Por qué mi robot gira en círculos en vez de ir recto?</summary><p>Las dos causas más comunes: motores con velocidad distinta de fábrica (se soluciona ajustando el valor de PWM de cada motor individualmente hasta que ambas ruedas giren a la misma velocidad), o una rueda loca que no gira libremente y genera fricción desigual (se soluciona lubricando el eje o reemplazándola por una de mejor calidad). Encoders con control PID es la solución definitiva.</p></details>
-<details><summary>¿Puedo usar un ESP32 en vez de Arduino para este robot?</summary><p>Sí, y ganarias WiFi y Bluetooth integrados, lo que permite controlarlo desde el celular sin hardware adicional. El código necesita adaptaciones menores (los pines PWM se configuran distinto en ESP32) pero la lógica es la misma. Si planeas agregar visión o IoT al robot más adelante, el ESP32 es una mejor base que el Arduino Uno desde el inicio.</p></details>
-<details><summary>¿Este robot puede funcionar sobre alfombra?</summary><p>Sobre alfombra de pelo corto sí, aunque más lento que en piso duro. Sobre alfombra de pelo largo, las ruedas pueden patinar y la rueda loca puede atascarse. Si tu superficie principal es alfombra, un chasis 4WD con neumáticos de goma da mucha mejor tracción que un 2WD con rueda loca, a cambio de más consumo y más peso.</p></details>
+<details><summary>¿Puedo construir este robot sin saber programar?</summary><p>Sí. Puedes copiar el código y cargarlo con el IDE de Arduino. Lo que sí debes ajustar es el tiempo de giro y, si hace falta, la velocidad de una rueda. Son dos números al inicio del programa.</p></details>
+<details><summary>¿Cuánto cuesta construir este robot en Chile?</summary><p>En diciembre de 2026, los kits completos parten cerca de $24.000. Por piezas sueltas, con celdas recargables y cargador, calcula alrededor de $50.000. La batería y el cargador se llevan cerca del 40 % de ese total, pero sirven para otros proyectos.</p></details>
+<details><summary>¿Por qué mi robot gira en círculos en vez de ir recto?</summary><p>Porque dos motores iguales no giran a la misma velocidad. Baja el PWM de la rueda más rápida, de a 5 puntos. Revisa también que la rueda loca gire libre y que ninguna rueda roce el chasis. La solución definitiva son encoders con control PID.</p></details>
+<details><summary>¿Por qué el Arduino se reinicia cuando parten los motores?</summary><p>Casi siempre es la batería: al partir, los motores piden mucha corriente y la tensión cae. Pasa seguido con 4 pilas AA. Usa dos celdas 18650, agrega condensadores de 100 nF en los motores y revisa que las tierras estén bien unidas.</p></details>
+<details><summary>¿Puedo usar un ESP32 en vez de Arduino?</summary><p>Sí, y ganas Wi-Fi y Bluetooth. Pero no basta con cambiar los números de los pines: el ESP32 trabaja a 3,3 V y la salida ECHO del HC-SR04 entrega 5 V. Necesitas un divisor de tensión en ese cable. La biblioteca del servo también es otra.</p></details>
+<details><summary>¿Puedo cargar la batería con un módulo TP4056?</summary><p>Solo si es de una celda. Este robot usa dos en serie, y el TP4056 no sirve para eso. Carga las 18650 por separado en un cargador de celdas o usa un cargador 2S con balance.</p></details>
+<details><summary>¿Este robot puede funcionar sobre alfombra?</summary><p>Sobre alfombra de pelo corto sí, más lento. En pelo largo, las ruedas patinan y la rueda loca se atasca. Para alfombra conviene un chasis 4WD, que consume más.</p></details>
 </div>
 </section>
 
@@ -494,13 +506,21 @@ void loop() {
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Referencias que sustentan los conceptos generales de la guía. Los valores exactos pueden variar según el fabricante.</p>
+<p style="font-size:.9rem;color:#57534a;">Los precios se consultaron en diciembre de 2026 y pueden cambiar.</p>
 <ul>
-<li><a href="https://docs.arduino.cc/" target="_blank" rel="noopener noreferrer">Arduino — Documentación oficial</a></li>
-<li><a href="https://roboticsengineeringlab.com/articles/arduino-robot-car-evolution-four-versions" target="_blank" rel="noopener noreferrer">Robotics Engineering Lab — Evolución del robot car con Arduino</a></li>
-<li><a href="https://roboticsengineeringlab.com/articles/hc-sr04-ultrasonic-led-proximity-alert" target="_blank" rel="noopener noreferrer">Robotics Engineering Lab — Tutorial HC-SR04 con alertas LED</a></li>
+<li><a href="https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf" target="_blank" rel="noopener noreferrer">Arduino — Ficha del UNO R3</a></li>
+<li><a href="https://docs.arduino.cc/retired/boards/arduino-uno-rev3-with-long-pins" target="_blank" rel="noopener noreferrer">Arduino — Alimentación externa del Uno</a></li>
+<li><a href="https://reference.arduino.cc/reference/en/libraries/servo" target="_blank" rel="noopener noreferrer">Arduino — Biblioteca Servo</a></li>
+<li><a href="https://lastminuteengineers.com/l298n-dc-stepper-driver-arduino-tutorial/" target="_blank" rel="noopener noreferrer">Last Minute Engineers — L298N y su caída de tensión</a></li>
+<li><a href="https://www.az-delivery.de/en/products/dual-h-bridge-dc-motor-controller" target="_blank" rel="noopener noreferrer">AZ-Delivery — Módulo L298N y regulador de 5 V</a></li>
+<li><a href="https://www.adafruit.com/products/3777" target="_blank" rel="noopener noreferrer">Adafruit — Motor TT de 3 a 6 V</a></li>
+<li><a href="https://www-users.cs.york.ac.uk/~mjf/roach/Datasheets/HCSR04_Manual.pdf" target="_blank" rel="noopener noreferrer">HC-SR04 — Manual del sensor</a></li>
+<li><a href="https://www.mikrocontroller.net/attachment/273612/TP4056.pdf" target="_blank" rel="noopener noreferrer">TP4056 — Ficha del cargador de una celda</a></li>
+<li><a href="https://altronics.cl/kit-chasis-2wd-1" target="_blank" rel="noopener noreferrer">Altronics — Kit de chasis 2WD</a></li>
+<li><a href="https://afel.cl/collections/compra-rapida" target="_blank" rel="noopener noreferrer">Afel — Precios de placa, L298N y HC-SR04</a></li>
+<li><a href="https://www.activatecnologia.cl/products/kit-arduino-diy-robot-auto-2wd" target="_blank" rel="noopener noreferrer">Activatecnología — Kit de robot 2WD</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 7 de septiembre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 22 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -564,5 +584,6 @@ void loop() {
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
