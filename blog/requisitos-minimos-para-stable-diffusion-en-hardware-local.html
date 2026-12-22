@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Requisitos Mínimos para Stable Diffusion en Hardware Local</title>
-<meta name="description" content="Requisitos mínimos de hardware para Stable Diffusion en local: VRAM por modelo (SD 1.5, SDXL), GPU NVIDIA/AMD/Apple, RAM, disco y configuración.">
+<meta name="description" content="Qué PC necesitas para Stable Diffusion en 2026: VRAM por modelo, tarjetas con precio en Chile, AMD con ROCm y si conviene comprar o arrendar.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/requisitos-minimos-para-stable-diffusion-en-hardware-local">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Requisitos Mínimos para Stable Diffusion en Hardware Local">
-<meta property="og:description" content="VRAM por modelo, GPUs NVIDIA vs AMD vs Apple, RAM, disco y cómo ejecutar SD 1.5 con solo 4 GB: la guía de hardware definitiva.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/stable_diffusion_hero.jpg">
+<meta property="og:description" content="VRAM por modelo, tarjetas con precio en Chile y cuándo conviene arrendar en vez de comprar.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/pc-generando-imagen-con-stable-diffusion-tarjeta-de-video.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/requisitos-minimos-para-stable-diffusion-en-hardware-local">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Requisitos Mínimos para Stable Diffusion en Hardware Local">
-<meta name="twitter:description" content="¿Puede tu PC correr Stable Diffusion? VRAM, GPU y configuración: la guía de requisitos mínimos.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/stable_diffusion_hero.jpg">
+<meta name="twitter:description" content="VRAM por modelo, tarjetas con precio en Chile y cuándo conviene arrendar en vez de comprar.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/pc-generando-imagen-con-stable-diffusion-tarjeta-de-video.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Requisitos Mínimos para Stable Diffusion en Hardware Local",
-  "description":"Guía de requisitos mínimos de hardware para ejecutar Stable Diffusion en local: qué es Stable Diffusion y su arquitectura de difusión latente (CLIP, UNet, VAE) y por qué la VRAM de la GPU es el recurso crítico, tabla de requisitos por tarea (generación SD 1.5 a 512x512, SDXL a 1024x1024, fine-tuning con LoRA, generación de video), comparativa de plataformas (NVIDIA con CUDA, AMD con ROCm, Apple Silicon con MPS, CPUs sin GPU), recomendaciones de GPU por presupuesto (4 GB, 6 GB, 8 GB, 12 GB, 16 GB y 24 GB), requisitos de RAM y almacenamiento (peso de los modelos), configuración de software (Automatic1111, ComfyUI, Fooocus, optimizaciones xformers, fp16, modos --medvram y --lowvram, cuantización), cómo ejecutar SD 1.5 con solo 4 GB de VRAM, y cuándo conviene usar servicios en la nube en lugar de hardware local.",
+  "description":"Qué PC necesitas para Stable Diffusion en 2026: VRAM por modelo, tarjetas con precio en Chile, AMD con ROCm y si conviene comprar o arrendar.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -43,12 +43,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-08-15",
-  "dateModified":"2026-08-15",
+  "dateModified":"2026-12-22",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/requisitos-minimos-para-stable-diffusion-en-hardware-local"},
-  "image":"https://www.ukrabot.cl/blog/stable_diffusion_hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/pc-generando-imagen-con-stable-diffusion-tarjeta-de-video.jpg",
   "proficiencyLevel":"Intermedio",
-  "dependencies":"GPU NVIDIA (recomendada) o AMD/Apple Silicon, 8-16 GB de RAM, 10-30 GB de espacio libre, Windows/Linux con controladores actualizados",
-  "wordCount":"2700",
+  "dependencies":"Tarjeta de video con 8 GB de VRAM o más, 16 GB de RAM, 50 GB libres en SSD y ComfyUI",
+  "wordCount":"2088",
   "inLanguage":"es-CL"
 }
 </script>
@@ -67,9 +67,58 @@
 
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[{"@type":"Question","name":"¿Cuál es el requisito mínimo real para ejecutar Stable Diffusion?","acceptedAnswer":{"@type":"Answer","text":"Para generar SD 1.5 a 512×512 con una experiencia usable: una GPU NVIDIA con 6 GB de VRAM (o 4 GB con optimizaciones como xformers y --medvram), 16 GB de RAM y unos 20 GB de disco. Para SDXL a 1024×1024, el mínimo realista son 8 GB de VRAM con optimizaciones y 12 GB para fluidez. Sin GPU, se puede generar en CPU (1–5 minutos por imagen) o usar la nube. Estos mínimos asumen fp16 y las optimizaciones estándar de las interfaces modernas."}},{"@type":"Question","name":"¿Sirve una tarjeta de video de 4 GB para Stable Diffusion?","acceptedAnswer":{"@type":"Answer","text":"Sí, limitada a SD 1.5 con optimizaciones: con xformers, --medvram (o --lowvram) y resolución 512×512, una GTX 1650/1660 de 4–6 GB genera una imagen en 15–60 segundos. No podrás correr SDXL (falla o va a memoria compartida, con tiempos de minutos), el batch se limita a 1 y el hi-res fix debe ser moderado. Es la puerta de entrada perfecta para probar el mundo SD; si te engancha, el salto a 12 GB es transformador."}},{"@type":"Question","name":"¿NVIDIA o AMD para Stable Diffusion en 2026?","acceptedAnswer":{"@type":"Answer","text":"NVIDIA sigue siendo la recomendación general: CUDA es el estándar de facto, xformers y la mayoría de las optimizaciones funcionan solo allí, y la instalación es un clic. AMD funciona con ROCm en Linux (y DirectML en Windows con menor rendimiento), con 10–30 % menos rendimiento que NVIDIA equivalente y más fricción de configuración; es una opción válida solo si ya tienes la GPU o el presupuesto la hace irresistible (por ejemplo, una RX 6700 XT de 12 GB usada). En igualdad de precios, NVIDIA gana para IA."}},{"@type":"Question","name":"¿Cuánto espacio en disco necesito realmente?","acceptedAnswer":{"@type":"Answer","text":"Para empezar, 20–30 GB libres son suficientes: la interfaz (~2 GB), el modelo base SD 1.5 (~2–4 GB) o SDXL (~7 GB), un par de LoRA (~100–300 MB cada uno) y los archivos temporales. El espacio se dispara con el hábito: los usuarios activos acumulan decenas de checkpoints (2–7 GB cada uno), resultados PNG, modelos de entrenamiento y cachés que llenan 100–500 GB. Usa un SSD NVMe para la carga de modelos y la carpeta de resultados; el disco es el componente que más se subestima."}},{"@type":"Question","name":"¿Vale la pena generar en la nube en lugar de comprar una GPU?","acceptedAnswer":{"@type":"Answer","text":"Depende del volumen y la privacidad. Si generas menos de ~1.500–2.500 imágenes al mes, la nube por uso (RunPod, Vast.ai, Colab) puede costar menos que una GPU de 400–600 USD, sin mantenimiento y con GPUs de gama alta (RTX 4090) por hora. Si generas a diario, entrenas LoRA o trabajas con datos sensibles, la GPU local se paga sola en meses y te da control total. El híbrido — GPU local modesta + nube para picos — es la estrategia más racional para la mayoría."}}]
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuál es el requisito mínimo real para ejecutar Stable Diffusion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Para SD 1.5, una tarjeta NVIDIA de 4 GB y 8 GB de RAM. Para usar modelos actuales como SDXL o FLUX.2 klein con comodidad, 8 GB de VRAM, 16 GB de RAM y unos 50 GB libres en un SSD."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve una tarjeta de video de 4 GB para Stable Diffusion?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. SD 1.5 cabe completo a 512 × 512. SDXL también puede funcionar en ComfyUI, porque lee una parte del modelo desde la RAM, pero demora mucho más. Sirve para aprender; no compres una de 4 GB para esto."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿NVIDIA o AMD para Stable Diffusion en 2026?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "NVIDIA, si el precio es parecido: tiene más herramientas y ayuda. AMD ya funciona en Windows 11 con ROCm en las series RX 6000, 7000 y 9000. DirectML, el método antiguo, fue eliminado de ComfyUI en noviembre de 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto espacio en disco necesito?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Deja 50 GB libres para partir y piensa en un SSD de 500 GB si vas a probar varios modelos. Cada variante de SDXL pesa cerca de 7 GB, y Z-Image Turbo baja unos 21 GB con todos sus archivos."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Vale la pena generar en la nube en vez de comprar una GPU?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, si la usas menos de unas 30 horas al mes. Con 20 horas, arrendar cuesta cerca de $17.000 mensuales, y una tarjeta de $649.990 demora más de tres años en pagarse. Con uso diario conviene comprar."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Puedo vender las imágenes que genero?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende del modelo. Z-Image Turbo y FLUX.2 klein 4B usan la licencia Apache 2.0, que lo permite. SD 1.5 y SDXL también, con usos prohibidos. SD 3.5 es gratis hasta US$1 millón de ingresos al año. FLUX.1 dev tiene licencia no comercial."
+      }
+    }
+  ]
 }
 </script>
 
@@ -212,6 +261,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -245,34 +312,29 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="stable_diffusion_hero.jpg" alt="Estación de trabajo con tarjeta gráfica NVIDIA de gran tamaño instalada y un monitor mostrando una imagen generada por IA" fetchpriority="high">
+  <img src="pc-generando-imagen-con-stable-diffusion-tarjeta-de-video.jpg" alt="Computador de escritorio abierto con su tarjeta de video y un monitor donde el ruido se convierte en un paisaje" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Inteligencia artificial y hardware · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Inteligencia artificial y hardware · Actualizado el <time datetime="2026-12-22">22 de diciembre de 2026</time></div>
     <h1>Requisitos Mínimos para Stable Diffusion en Hardware Local</h1>
-    <p>La VRAM manda: qué necesita cada modelo, qué GPU comprar según presupuesto y cómo generar SD 1.5 con solo 4 GB.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 15 min de lectura</p>
+    <p>Qué puedes generar con tu computador, qué tarjeta comprar en Chile y cuándo conviene más arrendar.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 9 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="stable_diffusion_pipeline.svg" alt="Diagrama del pipeline de Stable Diffusion: prompt, CLIP, UNet, VAE e imagen, con tabla de VRAM necesaria por modelo y resolución" loading="lazy">
-  <div class="caption">El pipeline completo de Stable Diffusion: el UNet consume la mayor parte de la VRAM durante los pasos de difusión.</div>
-</div>
-
 <div class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
     <li><a href="#que-es">Qué es Stable Diffusion y por qué la GPU manda</a></li>
-    <li><a href="#modelos">Modelos: SD 1.5, SDXL y sus variantes</a></li>
+    <li><a href="#modelos">Modelos: SD 1.5, SDXL y los nuevos</a></li>
     <li><a href="#vram">VRAM: el recurso crítico</a></li>
     <li><a href="#gpu-nvidia">GPU NVIDIA: la ruta más fácil</a></li>
     <li><a href="#amd-apple">AMD y Apple Silicon</a></li>
     <li><a href="#cpu-sin-gpu">¿Se puede sin GPU? CPU y alternativas</a></li>
     <li><a href="#resto-hardware">RAM, disco y el resto del equipo</a></li>
-    <li><a href="#software">Software: Automatic1111, ComfyUI y Fooocus</a></li>
+    <li><a href="#software">Software: ComfyUI, Forge y Automatic1111</a></li>
     <li><a href="#optimizar">Optimizar para poca VRAM</a></li>
     <li><a href="#cuando-nube">¿Local o nube?</a></li>
     <li><a href="#conclusion">Conclusión</a></li>
@@ -280,154 +342,213 @@ details p{padding-top:10px;margin-bottom:0}
   </ol>
 </div>
 
+<aside id="pack" class="pack-link" data-ukr-pack="pack-stable-diffusion-pc" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-stable-diffusion-pc" tabindex="-1" aria-hidden="true"><img src="/blog/pack-stable-diffusion-pc.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-stable-diffusion-pc">Pack Stable Diffusion en tu PC: decide, instala y mide sin gastar de más</a></h2>
+    <p>Descubre qué modelos de IA de imagen puede mover tu computador, qué tarjeta conviene comprar en Chile y si te sale mejor arrendar. Con herramientas que revisan tu equipo y miden su velocidad.</p>
+    <ul><li>Tres herramientas en Python: revisar tu PC, ordenar tu carpeta de modelos y medir segundos por imagen</li><li>Cuatro flujos listos para ComfyUI: SD 1.5, SDXL, FLUX.2 klein 4B y Z-Image Turbo</li><li>Ayudante (.html) para celular o computador, sin internet: qué puedes generar, qué tarjeta comprar, comprar o arrendar y errores comunes</li><li>Planificador en Excel con 12 hojas: elegir, tarjetas, memoria, tiempo, local o nube, tu PC, disco, luz, usadas, licencias, fallas y lista</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-stable-diffusion-pc">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-stable-diffusion-pc">Ver el pack completo</a>
+  </div>
+</aside>
+
+<p><strong>Respuesta corta:</strong> para partir hoy necesitas una tarjeta con <strong>8 GB de VRAM y 16 GB de RAM</strong>: alcanza para SDXL y FLUX.2 klein. Con 4 GB corre SD 1.5. Si vas a comprar, la <strong>RTX 3060 de 12 GB</strong> (desde $357.990) es la entrada razonable y la <strong>RTX 5060 Ti de 16 GB</strong> (desde $649.990), la que más dura. Si la usarás menos de 30 horas al mes, sale mejor arrendar una por hora.</p>
 
 <section id="que-es">
 <h2>Qué es Stable Diffusion y por qué la GPU manda</h2>
-<p><strong>Stable Diffusion</strong> es un modelo de difusión latente de código abierto: parte de ruido aleatorio y, guiado por un texto (el prompt), elimina el ruido en decenas de pasos hasta formar una imagen. A diferencia de los modelos generativos anteriores, no trabaja directamente sobre píxeles, sino sobre un <strong>espacio latente comprimido</strong> — de ahí su eficiencia relativa.</p>
-<p>El pipeline tiene tres componentes que cargan en memoria:</p>
+<p><strong>Stable Diffusion</strong> es una familia de modelos que crea imágenes desde un texto. Parte de puro ruido y lo limpia paso a paso. Se puede bajar y usar en tu propio computador, sin pagar por imagen. Cada paso son miles de millones de cálculos, y ahí una tarjeta de video es más de diez veces más rápida que el procesador.</p>
+<div class="article-img">
+  <img src="como-funciona-stable-diffusion-vram-ram-disco.jpg" alt="Recorrido de Stable Diffusion: texto, codificador, modelo de imagen, VAE e imagen final, y qué parte ocupa la VRAM, la RAM y el disco" loading="lazy" width="1600" height="900">
+  <div class="caption">El modelo de imagen es lo que ocupa la tarjeta. El resto espera en la RAM.</div>
+</div>
+<p>Trabajan tres piezas, una después de otra:</p>
 <ul>
-<li><strong>CLIP:</strong> convierte el texto en "embeddings" numéricos (una red pequeña, unos cientos de MB).</li>
-<li><strong>UNet:</strong> la red grande que hace el denoising paso a paso — <strong>el mayor consumidor de VRAM</strong>, con ~1,7–2,5 GB solo en pesos para SD 1.5, y 5–7 GB para SDXL.</li>
-<li><strong>VAE:</strong> decodifica el latente final en píxeles (unos 300–500 MB).</li>
+<li><strong>Codificador de texto:</strong> convierte tus palabras en números. En SDXL pesa 1,6 GB; en FLUX o Z-Image es un modelo de lenguaje completo, de 4 a 10 GB.</li>
+<li><strong>Modelo de imagen:</strong> hace todos los pasos. Pesa 1,7 GB en SD 1.5 y 5,1 GB en SDXL. Es el que debe caber en la tarjeta.</li>
+<li><strong>VAE:</strong> pasa el resultado a píxeles. Pesa poco, pero pide un golpe de memoria al final. Por eso algunos equipos fallan al 100 %.</li>
 </ul>
-<p>Durante la generación, además de los pesos, la GPU necesita espacio para los <strong>activaciones y buffers de cada paso</strong> (que crecen con la resolución de la imagen) y para los estados intermedios del optimizador si entrenas. Por eso el requisito de VRAM no es el tamaño del modelo, sino modelo + activaciones + resolución + (si aplica) entrenamiento.</p>
 </section>
+
 <section id="modelos">
-<h2>Modelos: SD 1.5, SDXL y sus variantes</h2>
-<p>Elegir el modelo base es la primera decisión de hardware, porque define el piso de VRAM:</p>
+<h2>Modelos: SD 1.5, SDXL y los nuevos</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Modelo</th><th>Tamaño de pesos</th><th>Resolución nativa</th><th>VRAM mínima (generación)</th><th>Notas</th></tr></thead>
+<thead><tr><th>Modelo</th><th>Peso del modelo</th><th>Tamaño</th><th>VRAM cómoda</th><th>¿Puedes vender lo que haces?</th></tr></thead>
 <tbody>
-<tr><td>SD 1.5</td><td>~2 GB (fp16)</td><td>512×512</td><td>4 GB (optimizado)</td><td>El estándar de la comunidad; miles de checkpoints y LoRA</td></tr>
-<tr><td>SD 2.x</td><td>~2,5 GB</td><td>768×768</td><td>6 GB</td><td>Menos popular en la comunidad</td></tr>
-<tr><td>SDXL</td><td>~7 GB (fp16)</td><td>1024×1024</td><td>8 GB (optimizado)</td><td>Calidad superior; requiere 8 GB cómodos o 12 para fluidez</td></tr>
-<tr><td>SD 3.5 / Flux</td><td>7–24 GB</td><td>1024×1024</td><td>12–24 GB</td><td>Modelos nuevos; Flux necesita 16 GB+ cómodos (o cuantizado)</td></tr>
-<tr><td>Video (SVD, AnimateDiff)</td><td>+1–3 GB</td><td>576×1024</td><td>12–16 GB</td><td>El video multiplica la memoria por pasos</td></tr>
+<tr><td>SD 1.5</td><td>1,7 GB</td><td>512 px</td><td>3 GB</td><td>Sí, con usos prohibidos</td></tr>
+<tr><td>SDXL</td><td>5,1 GB</td><td>1024 px</td><td>7 GB</td><td>Sí, con usos prohibidos</td></tr>
+<tr><td>FLUX.2 klein 4B, en 8 bits</td><td>3,9 GB</td><td>1024 px</td><td>7 GB</td><td>Sí</td></tr>
+<tr><td>Z-Image Turbo, en 8 bits</td><td>6,2 GB</td><td>1024 px</td><td>9 GB</td><td>Sí</td></tr>
+<tr><td>SD 3.5 Large, en 8 bits</td><td>8,1 GB</td><td>1024 px</td><td>11 GB</td><td>Hasta US$1 millón al año</td></tr>
+<tr><td>Z-Image Turbo original</td><td>12,3 GB</td><td>1024 px</td><td>15 GB</td><td>Sí</td></tr>
+<tr><td>FLUX.1 dev, en 8 bits</td><td>11,9 GB</td><td>1024 px</td><td>15 GB</td><td>Licencia no comercial</td></tr>
 </tbody>
 </table>
 </div>
-<p>Para decidir el hardware, piensa en el modelo <em>que querrás dentro de un año</em>, no el de hoy. Comprar una GPU con 8 GB hoy te deja en SDXL optimizado; con 12–16 GB tienes margen para SD 3.5 y video; con 4–6 GB, te quedas en SD 1.5 — que sigue siendo increíblemente capaz con los checkpoints y LoRA correctos.</p>
+<p>"VRAM cómoda" es la que deja el modelo de imagen completo en la tarjeta, contando lo que ocupa Windows. Los pesos salen de contar los parámetros en el código de ComfyUI; el resto es una estimación.</p>
+<ul>
+<li><strong>SD 1.5</strong> es de 2022. Sigue vivo por sus miles de estilos y porque corre en casi todo.</li>
+<li><strong>SDXL</strong> tiene la mayor colección de variantes y <a href="/blog/fine-tuning-de-modelos-de-imagen-con-lora-en-hardware-local">LoRA</a>.</li>
+<li><strong>FLUX.2 klein y Z-Image Turbo</strong> son de 2025 y 2026. Generan en 4 y 8 pasos en vez de 30, y entienden mejor lo que pides.</li>
+</ul>
 </section>
+
 <section id="vram">
 <h2>VRAM: el recurso crítico</h2>
-<p>La VRAM (memoria de la GPU) es el cuello de botella: sin suficiente, la generación se vuelve lenta (el sistema cae a memoria compartida del sistema) o falla con el clásico error <code>CUDA out of memory</code>. Reglas generales por cantidad:</p>
+<div class="article-img">
+  <img src="cuanta-vram-necesita-stable-diffusion-sdxl-flux.jpg" alt="Gráfico de VRAM por modelo: SD 1.5 pide 2,9 GB, SDXL 6,7, FLUX.2 klein 6,3, Z-Image Turbo 8,6 en 8 bits y FLUX.1 dev 14,9 GB" loading="lazy" width="1600" height="900">
+  <div class="caption">VRAM para tener el modelo completo en la tarjeta mientras genera.</div>
+</div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>VRAM</th><th>Puedes hacer</th><th>Con limitaciones</th></tr></thead>
+<thead><tr><th>Tu VRAM</th><th>Va bien</th><th>Va justo o lento</th></tr></thead>
 <tbody>
-<tr><td>4 GB</td><td>SD 1.5 a 512×512 con optimizaciones</td><td>Sin SDXL; batch 1; resolución limitada</td></tr>
-<tr><td>6 GB</td><td>SD 1.5 cómodo, 768×768, LoRA de entrenamiento corto</td><td>SDXL solo con mucha optimización y lento</td></tr>
-<tr><td>8 GB</td><td>SDXL básico con optimizaciones, SD 1.5 a gusto</td><td>SDXL sin xformers puede agotarse; entrenamiento limitado</td></tr>
-<tr><td>12 GB</td><td>SDXL fluido, LoRA de entrenamiento, video corto</td><td>Flux completo, no; batch grandes, no</td></tr>
-<tr><td>16 GB</td><td>SDXL a toda velocidad, Flux cuantizado, video corto</td><td>Entrenamiento completo de modelos, no</td></tr>
-<tr><td>24 GB</td><td>Todo lo anterior + Flux completo + entrenamiento serio</td><td>Casi nada, salvo clústeres de investigación</td></tr>
+<tr><td>4 GB</td><td>SD 1.5</td><td>SDXL y klein, con parte del modelo en la RAM</td></tr>
+<tr><td>6 GB</td><td>SD 1.5</td><td>SDXL, klein y Z-Image en 8 bits</td></tr>
+<tr><td>8 GB</td><td>SDXL y FLUX.2 klein</td><td>Z-Image en 8 bits</td></tr>
+<tr><td>12 GB</td><td>Todo en 8 bits, salvo FLUX.1</td><td>FLUX.1 dev y Z-Image original, con 32 GB de RAM</td></tr>
+<tr><td>16 GB</td><td>Todos los de la tabla</td><td>Modelos de 16 bits más grandes</td></tr>
+<tr><td>24 GB</td><td>Lo anterior, y entrenar con calma</td><td>Casi nada</td></tr>
 </tbody>
 </table>
 </div>
-<p>El salto de 8 GB a 12 GB es el más importante en valor: separa "SDXL optimizado y lento" de "SDXL fluido". El salto de 12 a 16 abre el video; de 16 a 24, el entrenamiento y los modelos nuevos.</p>
+<p><strong>Que no quepa ya no significa que falle.</strong> ComfyUI lee por partes lo que no entra, desde la RAM o el disco. Declara que así funciona hasta con 4 GB de VRAM y 8 GB de RAM. El costo es tiempo: cada paso demora más.</p>
+<div class="note pack-callout"><strong>¿Quieres saberlo con tu propio equipo?</strong> El <a href="/producto-digital/pack-stable-diffusion-pc">Pack Stable Diffusion en tu PC</a> revisa tu tarjeta y tu RAM, te dice qué modelos puedes usar, trae cuatro flujos listos y calcula si conviene comprar o arrendar. Vale <span data-price-slug="pack-stable-diffusion-pc">$7.990</span>.</div>
 </section>
+
 <section id="gpu-nvidia">
 <h2>GPU NVIDIA: la ruta más fácil</h2>
-<p>NVIDIA domina la generación local de imágenes porque <strong>todo el ecosistema está optimizado para CUDA</strong>: PyTorch, xformers, los aceleradores de cada interfaz y la mayoría de los tutoriales asumen una GPU NVIDIA. Cualquier compra debería partir aquí.</p>
+<p>Casi todos los programas y tutoriales suponen una NVIDIA. A igual precio, elige esa.</p>
+<div class="article-img">
+  <img src="mejor-tarjeta-de-video-stable-diffusion-chile-precios.jpg" alt="Precios en Chile de siete tarjetas para Stable Diffusion con su costo por GB y segundos por imagen en SDXL; destacan la RTX 3060 de 12 GB y la RTX 5060 Ti de 16 GB" loading="lazy" width="1600" height="900">
+  <div class="caption">Precio más bajo encontrado el 22 de diciembre de 2026.</div>
+</div>
 <div class="table-wrap">
 <table>
-<thead><tr><th>GPU (rango de precio 2026, aprox.)</th><th>VRAM</th><th>Perfil de uso</th></tr></thead>
+<thead><tr><th>Tarjeta</th><th>VRAM</th><th>Desde</th><th>SDXL, 30 pasos</th><th>FLUX.1 dev, 8 bits</th></tr></thead>
 <tbody>
-<tr><td>GTX 1650/1660 Super (usada, 100–150 USD)</td><td>4–6 GB</td><td>SD 1.5 básico con optimizaciones; entrada</td></tr>
-<tr><td>RTX 3060 12GB (usada, 200–260 USD)</td><td>12 GB</td><td>El rey del presupuesto: SDXL fluido y LoRA</td></tr>
-<tr><td>RTX 4060 Ti 16GB (nueva, 450–550 USD)</td><td>16 GB</td><td>SDXL + video corto sin despeinarse</td></tr>
-<tr><td>RTX 4070 Super 12GB (nueva, 600–700 USD)</td><td>12 GB</td><td>Rápida en SDXL, VRAM justa para video</td></tr>
-<tr><td>RTX 4080/4090 (nueva, 1.000–2.000 USD)</td><td>16–24 GB</td><td>Todo: Flux, video, entrenamiento</td></tr>
+<tr><td>RTX 3060, usada</td><td>12 GB</td><td>$290.000</td><td>20,8 s</td><td>63,9 s</td></tr>
+<tr><td>RTX 3060, nueva</td><td>12 GB</td><td>$357.990</td><td>20,8 s</td><td>63,9 s</td></tr>
+<tr><td>RTX 5060</td><td>8 GB</td><td>$588.905</td><td>Sin dato</td><td>Sin dato</td></tr>
+<tr><td>RTX 5060 Ti</td><td>16 GB</td><td>$649.990</td><td>11,3 s</td><td>37,0 s</td></tr>
+<tr><td>RTX 5070</td><td>12 GB</td><td>$1.049.990</td><td>Sin dato</td><td>Sin dato</td></tr>
+<tr><td>RTX 5070 Ti</td><td>16 GB</td><td>$1.499.990</td><td>Sin dato</td><td>Sin dato</td></tr>
 </tbody>
 </table>
 </div>
-<p>Dos advertencias: <strong>la RTX 4060 Ti de 8 GB</strong> es una mala compra para IA (la de 16 GB cuesta poco más y duplica la memoria); y <strong>evita GPUs con menos de 6 GB</strong> para cualquier proyecto futuro. En el mercado de usadas, la RTX 3060 12GB es, con diferencia, la recomendación más repetida del mundo SD.</p>
+<p>Tres cuidados antes de pagar:</p>
+<ul>
+<li><strong>Mira la memoria, no solo el nombre.</strong> La RTX 3060 existe en 12 y en 8 GB. La RTX 5060 Ti, en 16 y en 8 GB.</li>
+<li><strong>La RTX 5060 es mala compra para esto.</strong> Trae 8 GB y cuesta casi lo mismo que la de 16.</li>
+<li><strong>Usada, solo si la ves funcionar</strong> 15 minutos con carga y cuesta al menos 25 % menos que nueva.</li>
+</ul>
 </section>
+
 <section id="amd-apple">
 <h2>AMD y Apple Silicon</h2>
-<p><strong>AMD:</strong> desde la versión 2.0 de ROCm, PyTorch soporta oficialmente GPUs AMD (RX 6000/7000 y las profesionales), y las interfaces principales funcionan, pero con tres costos: instalación más frágil (a veces hay que usar el binario de ROCm o compilar), rendimiento típicamente 10–30 % inferior al de una NVIDIA equivalente, y soporte solo en Linux (Windows usa DirectML, más lento y con menos funciones). Para un usuario avanzado, una RX 6700 XT de 12 GB es una alternativa de bajo costo razonable; para el que quiere que "simplemente funcione", NVIDIA sigue ganando.</p>
-<p><strong>Apple Silicon (MPS):</strong> los Mac con M1/M2/M3/M4 ejecutan Stable Diffusion gracias al backend MPS de PyTorch. La memoria unificada hace que un Mac de 16 GB maneje SDXL que una GPU de 8 GB no tocaría, y los modelos más nuevos funcionan. Las limitaciones: la generación es 2–4× más lenta que una GPU NVIDIA dedicada comparable, y xformers y algunas optimizaciones de NVIDIA no aplican. Para uso ocasional y portabilidad, un Mac de 16 GB es una opción real; para productividad seria, no.</p>
+<p><strong>AMD.</strong> Ya no es solo para Linux. ComfyUI funciona en Windows 11 con ROCm, el sistema de AMD, en las series RX 6000, 7000 y 9000. En cambio, <strong>DirectML fue eliminado en noviembre de 2026</strong>: los tutoriales que lo usan no sirven. La RX 9060 XT de 16 GB partía en $649.990, igual que la RTX 5060 Ti de 16 GB. Conviene si ya la tienes.</p>
+<p><strong>Mac con chip M.</strong> Usa la memoria del equipo como VRAM, así que un Mac de 16 GB abre SDXL. Pero es lento: la tabla oficial de Fooocus calcula que un M1 o M2 demora unas 9 veces más que una RTX 3000. Sirve para uso ocasional.</p>
 </section>
 
 <section id="cpu-sin-gpu">
 <h2>¿Se puede sin GPU? CPU y alternativas</h2>
-<p>Sí, se puede ejecutar Stable Diffusion en CPU, pero los tiempos son de otro planeta: una imagen SD 1.5 de 512×512 que una GPU moderna hace en 2–5 segundos tarda <strong>1–5 minutos</strong> en CPU. Para probar el concepto o generar ocasionalmente, es viable; para uso serio, no. Si no tienes GPU y quieres probar sin instalar nada, hay opciones:</p>
+<p>Se puede, con paciencia. Fooocus estima unas <strong>17 veces más tiempo</strong> que con una RTX 3000 y pide 32 GB de RAM para SDXL. Con SD 1.5 son varios minutos por imagen.</p>
+<div class="article-img">
+  <img src="por-donde-partir-stable-diffusion-segun-tu-pc.jpg" alt="Por dónde partir según tu equipo: NVIDIA de 8 GB, NVIDIA de 4 a 6 GB, AMD, Mac o sin tarjeta, y estado de ComfyUI, Forge Neo, Fooocus y Automatic1111" loading="lazy" width="1600" height="900">
+  <div class="caption">Prueba primero con lo que tienes.</div>
+</div>
 <ul>
-<li><strong>Google Colab (gratis con límites):</strong> genera SD 1.5 y SDXL en GPUs de Google por sesión, sin hardware local.</li>
-<li><strong>Servicios por suscripción o por uso:</strong> RunPod, Vast.ai, Fal.ai y similares cobran por hora de GPU (desde 0,20–0,40 USD/hora para RTX 3090/4090 en el mercado de alquiler).</li>
-<li><strong>API de la nube:</strong> Stability AI y Replicate ofrecen APIs de pago por imagen.</li>
+<li><strong>Arrendar una tarjeta por hora</strong> es la mejor alternativa: los mismos programas y modelos, desde unos US$0,50 la hora por una RTX 3090.</li>
+<li><strong>Google Colab gratis no sirve para esto.</strong> Sus reglas prohíben usar interfaces web como ComfyUI en el plan gratuito.</li>
 </ul>
-<p>La regla económica: si generas menos de ~2.000 imágenes al mes, la nube por uso puede ser más barata que comprar una GPU; si generas a diario o entrenas, la GPU local se paga sola.</p>
 </section>
+
 <section id="resto-hardware">
 <h2>RAM, disco y el resto del equipo</h2>
-<p>La VRAM es la estrella, pero el resto del equipo no es gratis:</p>
 <ul>
-<li><strong>RAM del sistema: 16 GB recomendados, 32 GB si entrenas.</strong> PyTorch carga el modelo en RAM antes de pasarlo a la GPU y mantiene buffers; con 8 GB verás intercambio a disco y lentitud general.</li>
-<li><strong>Disco: 30–60 GB de espacio libre.</strong> Cada checkpoint de SD 1.5 pesa 2–4 GB (los de SDXL, 6–7 GB), y los usuarios serios acumulan decenas; además los modelos VAE, LoRA y los archivos temporales de entrenamiento. Un SSD NVMe acelera la carga inicial del modelo (10–30 s vs. 1–2 min en HDD).</li>
-<li><strong>CPU: cualquiera moderna de 4+ núcleos.</strong> No acelera la generación, pero preprocesa (clip skip, tokenización) y evita cuellos de botella en el guardado.</li>
-<li><strong>Fuente de alimentación:</strong> las GPU de 12 GB+ piden 500–850 W con su margen; no escatimes en la fuente de una máquina con RTX 4070+.</li>
-<li><strong>Refrigeración:</strong> la generación satura la GPU al 100 % durante minutos; una buena disipación evita thermal throttling.</li>
+<li><strong>RAM: 16 GB como mínimo y 32 GB para FLUX y Z-Image original.</strong> Ahí esperan el codificador y lo que no cupo en la tarjeta.</li>
+<li><strong>Disco: 50 GB libres en un SSD.</strong> SD 1.5 baja 2,1 GB; SDXL, 6,9; FLUX.2 klein, 12,5; Z-Image Turbo, 20,8 GB con todos sus archivos.</li>
+<li><strong>Fuente:</strong> suma tarjeta, procesador y 80 W, y multiplica por 1,5. Para la RTX 3060 y la 5060 Ti da 550 W; para la 5070 Ti, 750 W.</li>
+<li><strong>Procesador:</strong> cualquiera moderno de seis núcleos. No acelera la imagen.</li>
+<li><strong>Espacio y aire:</strong> mide el largo del gabinete. La tarjeta trabajará al 100 % varios minutos seguidos.</li>
 </ul>
 </section>
+
 <section id="software">
-<h2>Software: Automatic1111, ComfyUI y Fooocus</h2>
-<p>El hardware es la mitad; la interfaz define la experiencia:</p>
-<ul>
-<li><strong>Automatic1111 (SD WebUI):</strong> la interfaz más popular y la más documentada. Ideal para aprender, con pestañas para generar, entrenar, y miles de extensiones. Algo pesada y con deuda técnica, pero es donde está la comunidad.</li>
-<li><strong>ComfyUI:</strong> interfaz por nodos, más empinada al inicio, pero <strong>la más eficiente en VRAM</strong> (carga y descarga módulos bajo demanda) y la elegida para flujos avanzados y video. Si tu VRAM es justa, ComfyUI saca más partido de la misma tarjeta.</li>
-<li><strong>Fooocus:</strong> el "Midjourney local": una sola ventana, prompts simples, parámetros automáticos. Perfecta para empezar sin aprender nada; menos control fino.</li>
-</ul>
-<p>Todas soportan los modelos SD 1.5 y SDXL, y todas se instalan con un script en Windows/Linux con Python 3.10+. La instalación de la GPU (drivers CUDA) se valida con <code>python -c "import torch; print(torch.cuda.is_available())"</code> — debe decir <code>True</code>.</p>
-</section>
-<section id="optimizar">
-<h2>Optimizar para poca VRAM</h2>
-<p>Con 4–6 GB (o una GPU AMD), estas opciones hacen la diferencia entre generar y fallar:</p>
-<ul>
-<li><strong>fp16 (media precisión):</strong> a mitad de memoria por pesos, con calidad prácticamente idéntica; se activa con el parámetro <code>--no-half</code> desactivado (por defecto en la mayoría) o <code>--precision full</code> si hay artefactos.</li>
-<li><strong>xformers:</strong> el optimizador de atención más usado; en Automatic1111 se activa con <code>--xformers</code> y suele recortar 20–40 % de memoria y acelerar. Solo NVIDIA (en AMD se usa <code>--opt-sdp-attention</code>).</li>
-<li><strong>Modos de memoria:</strong> <code>--medvram</code> (mueve pesos a RAM entre pasos) y <code>--lowvram</code> (el extremo: funciona con 2–4 GB, lento pero funciona). En ComfyUI estos modos son automáticos.</li>
-<li><strong>Reducir resolución y batch:</strong> una imagen de 512×512 usa ~2× menos memoria que una de 768×768; batch de 1 como estándar y <em>hi-res fix</em> (upscale en dos pasos) en lugar de generar grande directo.</li>
-<li><strong>Cuantización:</strong> modelos cuantizados a 8 bits o 4 bits (con los loaders de ComfyUI o extensiones como BitsandBytes) permiten SDXL en 6 GB y Flux en 8–12 GB a cambio de algo de calidad.</li>
-</ul>
-</section>
-<section id="cuando-nube">
-<h2>¿Local o nube?</h2>
+<h2>Software: ComfyUI, Forge y Automatic1111</h2>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Criterio</th><th>Local</th><th>Nube</th></tr></thead>
+<thead><tr><th>Programa</th><th>Estado en diciembre de 2026</th><th>Para quién</th></tr></thead>
 <tbody>
-<tr><td>Costo inicial</td><td>300–1.500 USD en GPU</td><td>0 (pago por uso)</td></tr>
-<tr><td>Costo por imagen (volumen alto)</td><td>Bajo (electricidad)</td><td>0,01–0,10 USD por imagen típica</td></tr>
-<tr><td>Privacidad</td><td>Total: los prompts no salen de casa</td><td>Tus prompts pasan por el proveedor</td></tr>
-<tr><td>Latencia y control</td><td>Total: versiones, extensiones, experimentos</td><td>Limitado a la plataforma</td></tr>
-<tr><td>Mantenimiento</td><td>Tuyo (drivers, actualizaciones)</td><td>Del proveedor</td></tr>
+<tr><td>ComfyUI</td><td>Muy activo</td><td>Casi todos. Reparte solo la memoria y trae plantillas</td></tr>
+<tr><td>Forge Neo</td><td>Activo, de la comunidad</td><td>Quien prefiere la pantalla de Automatic1111</td></tr>
+<tr><td>Fooocus</td><td>Solo corrige errores</td><td>Una primera prueba simple, solo con SDXL</td></tr>
+<tr><td>Automatic1111</td><td>Casi detenido</td><td>Seguir tutoriales antiguos de SD 1.5 y SDXL</td></tr>
 </tbody>
 </table>
 </div>
-<p>La decisión es de uso: <strong>generación frecuente, privada o experimental = local</strong>; generación ocasional o de producción con demanda variable = nube. Muchos hacen híbrido: una GPU local de gama media para el día a día y nube para los trabajos grandes.</p>
-</section>
-<section id="conclusion">
-<h2>Conclusión</h2>
-<p>Los requisitos mínimos honestos para Stable Diffusion local se resumen en una línea: <strong>una GPU NVIDIA con al menos 8 GB de VRAM y 16 GB de RAM</strong> da una experiencia digna con SD 1.5 y SDXL optimizado; <strong>12 GB</strong> es el punto dulce (SDXL fluido + LoRA); <strong>16–24 GB</strong> abre el video, Flux y el entrenamiento.</p>
-<p>Si el presupuesto no alcanza, el camino no es renunciar: SD 1.5 con xformers y <code>--medvram</code> corre en 4–6 GB, y la nube por uso cubre el resto sin invertir en hardware. Lo que no debes hacer es comprar a ciegas: define el modelo objetivo, mira la tabla de VRAM de esta guía y compra la GPU que quede un peldaño por encima de tu necesidad de hoy. El margen se paga solo con la velocidad y la tranquilidad de los próximos años.</p>
+<p>Para partir, baja <strong>ComfyUI Desktop</strong> desde comfy.org, para Windows o Mac. Elige una plantilla y acepta descargar lo que falta. Al abrirlo, revisa que muestre tu tarjeta; si dice <code>cpu</code>, actualiza el driver.</p>
+<div class="warning"><strong>Baja solo modelos .safetensors.</strong> Un archivo .ckpt o .pt puede ejecutar código al abrirse. Y no publiques ComfyUI en internet abriendo un puerto del router: no pide clave.</div>
 </section>
 
+<section id="optimizar">
+<h2>Optimizar para poca VRAM</h2>
+<ol>
+<li><strong>Cierra el navegador y los juegos.</strong> Pueden ocupar entre 1 y 3 GB.</li>
+<li><strong>Una imagen a la vez y en su tamaño:</strong> 512 en SD 1.5, 1024 en los demás. De 512 a 768 son 2,25 veces más píxeles.</li>
+<li><strong>Cambia VAE Decode por VAE Decode (Tiled).</strong> Evita la falla del final.</li>
+<li><strong>Usa el modelo en 8 bits.</strong> Pesa la mitad y casi no se nota.</li>
+<li><strong>GGUF de 4 a 6 bits</strong> para FLUX y similares. En SDXL casi no se usa.</li>
+</ol>
+<p>Muchos consejos de internet son para programas viejos:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Opción</th><th>Qué hace de verdad</th></tr></thead>
+<tbody>
+<tr><td><code>--lowvram</code> en ComfyUI</td><td>Nada, si la memoria dinámica está activa, que es lo normal</td></tr>
+<tr><td><code>--novram</code> en ComfyUI</td><td>Usa unos 3 GB. En una prueba fue 15 a 22 % más lento</td></tr>
+<tr><td><code>--medvram-sdxl</code> en Automatic1111</td><td>Ahorra memoria solo con SDXL. Bueno para 8 GB</td></tr>
+<tr><td><code>--xformers</code> en Automatic1111</td><td>Menos memoria y más velocidad, solo en NVIDIA</td></tr>
+<tr><td><code>--no-half</code> en Automatic1111</td><td><strong>Duplica</strong> la memoria: desactiva los 16 bits</td></tr>
+<tr><td><code>--no-half-vae</code></td><td>Arregla imágenes negras sin duplicar el modelo</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="cuando-nube">
+<h2>¿Local o nube?</h2>
+<div class="article-img">
+  <img src="comprar-gpu-o-arrendar-nube-stable-diffusion-chile.jpg" alt="Meses para pagar una RTX 5060 Ti de 16 GB frente a arrendar en la nube: 70 meses con 5 horas al mes, 41 con 20 horas, 27 con 40 y 16 con 80 horas" loading="lazy" width="1600" height="900">
+  <div class="caption">Compra contra arriendo de una RTX 3090 a US$0,50 la hora.</div>
+</div>
+<p>Se repite que la tarjeta "se paga en meses". Con uso normal, no. Con <strong>20 horas al mes</strong>, la nube cuesta unos $17.170, y una RTX 5060 Ti de $649.990 demora <strong>más de tres años</strong> en pagarse. Con 80 horas al mes baja a 16 meses.</p>
+<p>Comprar tiene sentido si también juegas o editas video, si trabajas con fotos de clientes que no quieres subir, o si generas casi todos los días. Al arrendar, apaga la máquina al terminar: cobra por hora encendida, no por imagen.</p>
+<p>La luz no es el problema. Cien imágenes de SDXL en una RTX 3060 gastan unos $40.</p>
+</section>
+
+<section id="conclusion">
+<h2>Conclusión</h2>
+<p>Prueba primero con lo que tienes, o arrienda unas tardes. Si después quieres tu propia tarjeta, compra memoria antes que velocidad: <strong>12 GB como mínimo, 16 GB si puedes</strong>, y completa 32 GB de RAM si te interesan los modelos nuevos.</p>
+<p>¿También quieres un chat de IA en casa? La misma tarjeta sirve para <a href="/blog/modelos-de-lenguaje-locales-con-ollama">modelos de lenguaje con Ollama</a>.</p>
+</section>
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Cuál es el requisito mínimo real para ejecutar Stable Diffusion?</summary><p>Para generar SD 1.5 a 512×512 con una experiencia usable: una GPU NVIDIA con 6 GB de VRAM (o 4 GB con optimizaciones como xformers y --medvram), 16 GB de RAM y unos 20 GB de disco. Para SDXL a 1024×1024, el mínimo realista son 8 GB de VRAM con optimizaciones y 12 GB para fluidez. Sin GPU, se puede generar en CPU (1–5 minutos por imagen) o usar la nube. Estos mínimos asumen fp16 y las optimizaciones estándar de las interfaces modernas.</p></details>
-<details><summary>¿Sirve una tarjeta de video de 4 GB para Stable Diffusion?</summary><p>Sí, limitada a SD 1.5 con optimizaciones: con xformers, --medvram (o --lowvram) y resolución 512×512, una GTX 1650/1660 de 4–6 GB genera una imagen en 15–60 segundos. No podrás correr SDXL (falla o va a memoria compartida, con tiempos de minutos), el batch se limita a 1 y el hi-res fix debe ser moderado. Es la puerta de entrada perfecta para probar el mundo SD; si te engancha, el salto a 12 GB es transformador.</p></details>
-<details><summary>¿NVIDIA o AMD para Stable Diffusion en 2026?</summary><p>NVIDIA sigue siendo la recomendación general: CUDA es el estándar de facto, xformers y la mayoría de las optimizaciones funcionan solo allí, y la instalación es un clic. AMD funciona con ROCm en Linux (y DirectML en Windows con menor rendimiento), con 10–30 % menos rendimiento que NVIDIA equivalente y más fricción de configuración; es una opción válida solo si ya tienes la GPU o el presupuesto la hace irresistible (por ejemplo, una RX 6700 XT de 12 GB usada). En igualdad de precios, NVIDIA gana para IA.</p></details>
-<details><summary>¿Cuánto espacio en disco necesito realmente?</summary><p>Para empezar, 20–30 GB libres son suficientes: la interfaz (~2 GB), el modelo base SD 1.5 (~2–4 GB) o SDXL (~7 GB), un par de LoRA (~100–300 MB cada uno) y los archivos temporales. El espacio se dispara con el hábito: los usuarios activos acumulan decenas de checkpoints (2–7 GB cada uno), resultados PNG, modelos de entrenamiento y cachés que llenan 100–500 GB. Usa un SSD NVMe para la carga de modelos y la carpeta de resultados; el disco es el componente que más se subestima.</p></details>
-<details><summary>¿Vale la pena generar en la nube en lugar de comprar una GPU?</summary><p>Depende del volumen y la privacidad. Si generas menos de ~1.500–2.500 imágenes al mes, la nube por uso (RunPod, Vast.ai, Colab) puede costar menos que una GPU de 400–600 USD, sin mantenimiento y con GPUs de gama alta (RTX 4090) por hora. Si generas a diario, entrenas LoRA o trabajas con datos sensibles, la GPU local se paga sola en meses y te da control total. El híbrido — GPU local modesta + nube para picos — es la estrategia más racional para la mayoría.</p></details>
+<details><summary>¿Cuál es el requisito mínimo real para ejecutar Stable Diffusion?</summary><p>Para SD 1.5, una tarjeta NVIDIA de 4 GB y 8 GB de RAM. Para usar modelos actuales como SDXL o FLUX.2 klein con comodidad, 8 GB de VRAM, 16 GB de RAM y unos 50 GB libres en un SSD.</p></details>
+<details><summary>¿Sirve una tarjeta de video de 4 GB para Stable Diffusion?</summary><p>Sí. SD 1.5 cabe completo a 512 × 512. SDXL también puede funcionar en ComfyUI, porque lee una parte del modelo desde la RAM, pero demora mucho más. Sirve para aprender; no compres una de 4 GB para esto.</p></details>
+<details><summary>¿NVIDIA o AMD para Stable Diffusion en 2026?</summary><p>NVIDIA, si el precio es parecido: tiene más herramientas y ayuda. AMD ya funciona en Windows 11 con ROCm en las series RX 6000, 7000 y 9000. DirectML, el método antiguo, fue eliminado de ComfyUI en noviembre de 2026.</p></details>
+<details><summary>¿Cuánto espacio en disco necesito?</summary><p>Deja 50 GB libres para partir y piensa en un SSD de 500 GB si vas a probar varios modelos. Cada variante de SDXL pesa cerca de 7 GB, y Z-Image Turbo baja unos 21 GB con todos sus archivos.</p></details>
+<details><summary>¿Vale la pena generar en la nube en vez de comprar una GPU?</summary><p>Sí, si la usas menos de unas 30 horas al mes. Con 20 horas, arrendar cuesta cerca de $17.000 mensuales, y una tarjeta de $649.990 demora más de tres años en pagarse. Con uso diario conviene comprar.</p></details>
+<details><summary>¿Puedo vender las imágenes que genero?</summary><p>Depende del modelo. Z-Image Turbo y FLUX.2 klein 4B usan la licencia Apache 2.0, que lo permite. SD 1.5 y SDXL también, con usos prohibidos. SD 3.5 es gratis hasta US$1 millón de ingresos al año. FLUX.1 dev tiene licencia no comercial.</p></details>
 </div>
 </section>
 
 
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. El código y las conexiones son referenciales y deben adaptarse y probarse con tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. Los pesos de cada modelo se calcularon con el código de ComfyUI; no medimos tarjetas de video. Las velocidades son de terceros y los precios, referenciales. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -442,16 +563,24 @@ details p{padding-top:10px;margin-bottom:0}
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Referencias oficiales del proyecto Stable Diffusion, PyTorch y las interfaces principales. Las cifras de VRAM son orientativas y dependen de la versión de software y del modelo exacto.</p>
+<p style="font-size:.9rem;color:#57534a;">Precios consultados el 22 de diciembre de 2026. La VRAM cómoda, los meses para pagar la tarjeta y el gasto de luz son cálculos propios, con el dólar a $1.010 y la luz a $250 por kWh.</p>
 <ul>
-<li><a href="https://stability.ai/" target="_blank" rel="noopener noreferrer">Stability AI — Desarrolladores de Stable Diffusion</a></li>
-<li><a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener noreferrer">AUTOMATIC1111 — Stable Diffusion WebUI (documentación y requisitos)</a></li>
-<li><a href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI — Interfaz por nodos (documentación oficial)</a></li>
-<li><a href="https://pytorch.org/get-started/locally/" target="_blank" rel="noopener noreferrer">PyTorch — Instalación local y soporte CUDA/ROCm/MPS</a></li>
-<li><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0" target="_blank" rel="noopener noreferrer">Hugging Face — Modelo SDXL base 1.0</a></li>
-<li><a href="https://www.pugetsystems.com/solutions/artificial-intelligence-stable-diffusion/" target="_blank" rel="noopener noreferrer">Puget Systems — Guías de hardware para Stable Diffusion</a></li>
+<li><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noopener noreferrer">ComfyUI — Requisitos y memoria (en inglés)</a></li>
+<li><a href="https://docs.comfy.org/installation/system_requirements" target="_blank" rel="noopener noreferrer">ComfyUI — Tarjetas compatibles (en inglés)</a></li>
+<li><a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui/wiki/Optimizations" target="_blank" rel="noopener noreferrer">Automatic1111 — Opciones para ahorrar memoria (en inglés)</a></li>
+<li><a href="https://github.com/lllyasviel/Fooocus" target="_blank" rel="noopener noreferrer">Fooocus — Estado y tabla de requisitos (en inglés)</a></li>
+<li><a href="https://github.com/Tongyi-MAI/Z-Image" target="_blank" rel="noopener noreferrer">Z-Image — Repositorio oficial (en inglés)</a></li>
+<li><a href="https://github.com/black-forest-labs/flux2" target="_blank" rel="noopener noreferrer">FLUX.2 — Repositorio oficial y licencias (en inglés)</a></li>
+<li><a href="https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0" target="_blank" rel="noopener noreferrer">Hugging Face — Modelo SDXL base 1.0 (en inglés)</a></li>
+<li><a href="https://computingforgeeks.com/best-gpu-for-stable-diffusion-comfyui/" target="_blank" rel="noopener noreferrer">ComputingForGeeks — Mediciones de tarjetas con ComfyUI (en inglés)</a></li>
+<li><a href="https://www.bestfreewebresources.com/best-local-image-generation-models-2026" target="_blank" rel="noopener noreferrer">Best Free Web Resources — Memoria y licencias por modelo (en inglés)</a></li>
+<li><a href="https://freakyjolly.com/comfyui-directml-removed-fix/" target="_blank" rel="noopener noreferrer">FreakyJolly — Fin de DirectML en ComfyUI (en inglés)</a></li>
+<li><a href="https://logicballs.com/blog/how-to-run-comfyui-in-the-cloud" target="_blank" rel="noopener noreferrer">LogicBalls — Arriendo por hora y reglas de Colab (en inglés)</a></li>
+<li><a href="https://www.solotodo.cl/tarjetas_de_video" target="_blank" rel="noopener noreferrer">SoloTodo — Precios de tarjetas de video en Chile</a></li>
+<li><a href="https://framerate.cl/categoria/tarjetas-de-video" target="_blank" rel="noopener noreferrer">Framerate — Comparador de tarjetas en Chile</a></li>
+<li><a href="https://listado.mercadolibre.cl/nvidia-rtx-3060" target="_blank" rel="noopener noreferrer">Mercado Libre — Precios de la RTX 3060</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 22 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -515,6 +644,7 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
