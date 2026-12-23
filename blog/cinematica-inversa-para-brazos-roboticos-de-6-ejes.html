@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cinemática Inversa para Brazos Robóticos de 6 Ejes</title>
-<meta name="description" content="Guía matemática de cinemática inversa analítica para brazos robóticos antropomórficos de 6 ejes: método de Pieper, matriz de rotación y singularidades.">
+<meta name="description" content="Cinemática inversa de 6 ejes paso a paso: fórmulas, código Python probado, las 8 soluciones, singularidades y por qué un UR5 no se calcula como un ABB.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/cinematica-inversa-para-brazos-roboticos-de-6-ejes">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cinemática Inversa para Brazos Robóticos de 6 Ejes">
-<meta property="og:description" content="Guía matemática de cinemática inversa analítica para brazos robóticos antropomórficos de 6 ejes: método de Pieper, matriz de rotación y singularidades.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/cinematica_inversa_6ejes_esquema.svg">
+<meta property="og:description" content="Fórmulas claras, código Python probado, las 8 soluciones y cómo elegir la que sirve en tu brazo.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/cinematica-inversa-brazo-robotico-6-ejes.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/cinematica-inversa-para-brazos-roboticos-de-6-ejes">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cinemática Inversa para Brazos Robóticos de 6 Ejes">
-<meta name="twitter:description" content="Guía matemática de cinemática inversa analítica para brazos robóticos antropomórficos de 6 ejes: método de Pieper, matriz de rotación y singularidades.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/cinematica_inversa_6ejes_esquema.svg">
+<meta name="twitter:description" content="Fórmulas claras, código Python probado, las 8 soluciones y cómo elegir la que sirve en tu brazo.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/cinematica-inversa-brazo-robotico-6-ejes.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cinemática Inversa para Brazos Robóticos de 6 Ejes",
-  "description": "Guía matemática de cinemática inversa analítica para brazos robóticos antropomórficos de 6 ejes: método de Pieper, matriz de rotación y singularidades.",
+  "description": "Cinemática inversa de 6 ejes paso a paso: fórmulas, código Python probado, las 8 soluciones, singularidades y por qué un UR5 no se calcula como un ABB.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-22",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/cinematica-inversa-para-brazos-roboticos-de-6-ejes"
   },
-  "image": "https://www.ukrabot.cl/blog/cinematica_inversa_6ejes_esquema.svg",
+  "image": "https://www.ukrabot.cl/blog/cinematica-inversa-brazo-robotico-6-ejes.jpg",
   "proficiencyLevel": "Avanzado",
-  "dependencies": "Álgebra lineal, matrices de transformación homogénea 4x4, trigonometría esférica, Python con NumPy o C++ con Eigen",
-  "wordCount": "3600",
+  "dependencies": "Python 3 con NumPy, trigonometría básica y las medidas del brazo",
+  "wordCount": "1435",
   "inLanguage": "es-CL"
 }
 </script>
@@ -96,42 +96,50 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "¿Por qué la solución analítica es superior a los métodos numéricos cuando existe?",
+      "name": "¿Conviene la solución por fórmula o la numérica?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La solución analítica es determinista, exacta (sin errores de aproximación) y computacionalmente ultra-rápida (menos de 5 microsegundos en C++). Además, entrega simultáneamente las 8 soluciones posibles, permitiendo que el planificador elija la configuración óptima sin peligro de quedar atrapado en mínimos locales."
+        "text": "La fórmula, cuando existe: entrega todas las soluciones, siempre tarda lo mismo y no depende de un punto de partida. Nuestra versión en C++ tardó 1,3 microsegundos por punto en un computador. La numérica sirve para cualquier geometría, pero entrega una sola solución y puede no llegar."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Qué robot no admite solución analítica por desacoplo de Pieper?",
+      "name": "¿El UR5 tiene muñeca esférica?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Cualquier robot de 6 ejes donde la muñeca no sea esférica (por ejemplo, brazos donde los ejes 4 y 5 están desplazados con un offset no nulo) o robots redundantes de 7 grados de libertad (como KUKA LBR iiwa o Franka Emika Panda). Estos robots requieren solvers numéricos iterativos basados en la matriz jacobiana."
+        "text": "No. Sus ejes 4, 5 y 6 no se cruzan en un punto. Tiene fórmula exacta porque los ejes 2, 3 y 4 son paralelos, pero el procedimiento es distinto al de un ABB o un KUKA."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Cómo elige el controlador cuál de las 8 soluciones ejecutar?",
+      "name": "¿Qué robots necesitan un método numérico o una librería especial?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El criterio estándar es el de menor distancia euclidiana en el espacio articular respecto a la pose actual: $\\min \\sum_{i=1}^6 w_i (\\theta_i^{nueva} - \\theta_i^{actual})^2$, descartando aquellas soluciones que violen los límites mecánicos de carrera o que provoquen colisiones con obstáculos."
+        "text": "Los de 6 ejes sin muñeca esférica ni tres ejes paralelos, como los FANUC CRX, que pueden tener hasta 16 soluciones. Los de 7 ejes, como KUKA iiwa y Franka, tienen infinitas posturas: se resuelven con fórmula si primero fijas un ángulo."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Qué ocurre si un punto objetivo está fuera del alcance del robot?",
+      "name": "¿Cómo se elige entre las 8 soluciones?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "La ecuación del coseno $\\cos(\\theta_3)$ resultará en un valor mayor que 1.0 o menor que -1.0. Al intentar calcular la raíz cuadrada $\\sqrt{1 - \\cos^2(\\theta_3)}$, el programa generará un número complejo o error de dominio matemático (NaN), indicando que el punto es inalcanzable."
+        "text": "Se prueba sumar o restar 360 grados, se descartan las que pasan un límite o chocan, y se usa la que menos se aleja de la postura actual, dando más peso a los ejes grandes."
       }
     },
     {
       "@type": "Question",
-      "name": "¿Cómo evitar que el robot haga movimientos bruscos cerca de una singularidad?",
+      "name": "¿Qué pasa si el punto está fuera de alcance?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mediante algoritmos de escalado de velocidad cartesiana o transicionando a un control por mínimos cuadrados amortiguados (DLS), limitando la velocidad máxima permitida en cada articulación para evitar disparos de sobrecorriente en los servomotores."
+        "text": "El coseno del codo sale mayor que 1 o menor que -1. En Python, math.acos se detiene con un error y NumPy entrega nan con un aviso. Revísalo antes de calcular, y recorta el valor si solo se pasa por redondeo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo evito tirones cerca de una singularidad?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Inclina la herramienta 10 a 15 grados, muévete por ejes en vez de línea recta o baja la velocidad. Los mínimos cuadrados amortiguados también evitan el tirón, a cambio de salirse un poco de la línea."
       }
     }
   ]
@@ -276,6 +284,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -309,116 +335,216 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="cinematica_inversa_6ejes_esquema.svg" alt="Cinemática Inversa para Brazos Robóticos de 6 Ejes" fetchpriority="high">
+  <img src="cinematica-inversa-brazo-robotico-6-ejes.jpg" alt="Brazo robótico de 6 ejes tomando un cubo sobre una mesa, con otra postura posible dibujada en transparencia" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">ROS 2, Cinemática y Software · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">ROS 2, Cinemática y Software · Actualizado el <time datetime="2026-12-22">22 de diciembre de 2026</time></div>
     <h1>Cinemática Inversa para Brazos Robóticos de 6 Ejes</h1>
-    <p>Derivación matemática completa paso a paso: criterio de desacoplo de Pieper, cálculo geométrico del centro de muñeca (Ejes 1-3), resolución de orientación Z-Y-Z (Ejes 4-6) y gestión de las 8 configuraciones y singularidades.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 22 min de lectura</p>
+    <p>Las fórmulas explicadas paso a paso, con un programa que calcula las ocho posturas y las comprueba. Qué brazos las admiten, cuáles no y cómo elegir la buena.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 6 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="cinematica_inversa_6ejes_esquema.svg" alt="Desacoplo cinemático de Pieper: separación geométrica entre la posición del centro de muñeca y la orientación esférica Z-Y-Z." loading="lazy">
-  <div class="caption">Desacoplo cinemático de Pieper: separación geométrica entre la posición del centro de muñeca y la orientación esférica Z-Y-Z.</div>
-</div>
-
 <nav class="toc" aria-label="Índice del contenido">
   <h2>Contenido de la guía</h2>
   <ol>
     <li><a href="#el-problema-cinematico-6gdl">El desafío de la cinemática inversa en 6 grados de libertad</a></li>
-<li><a href="#criterio-pieper-desacoplo">Criterio de Pieper y desacoplo cinemático posición/orientación</a></li>
-<li><a href="#calculo-ejes-1-2-3">Paso 1: Cálculo analítico de los primeros 3 ejes articulares (Base, Hombro, Codo)</a></li>
-<li><a href="#calculo-muneca-4-5-6">Paso 2: Solución de orientación de muñeca esférica (Ejes 4, 5 y 6)</a></li>
-<li><a href="#singularidades-criterio-seleccion">Las 8 soluciones cinemáticas y tratamiento de singularidades</a></li>
-<li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="#criterio-pieper-desacoplo">Criterio de Pieper: qué brazos tienen fórmula</a></li>
+    <li><a href="#calculo-ejes-1-2-3">Paso 1: base, hombro y codo</a></li>
+    <li><a href="#calculo-muneca-4-5-6">Paso 2: ejes 4, 5 y 6</a></li>
+    <li><a href="#singularidades-criterio-seleccion">Las 8 soluciones, los límites y las singularidades</a></li>
+    <li><a href="#comprobar">Cómo comprobar tu cuenta sin mover el robot</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </nav>
 
+<aside id="pack" class="pack-link" data-ukr-pack="pack-cinematica-inversa-6-ejes" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-cinematica-inversa-6-ejes" tabindex="-1" aria-hidden="true"><img src="/blog/pack-cinematica-inversa-6-ejes.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-cinematica-inversa-6-ejes">Pack Cinemática Inversa 6 Ejes: las ocho posturas de tu brazo, en 3D</a></h2>
+    <p>Calcula y mira en 3D las ocho posturas de un brazo de 6 ejes: ABB, KUKA, FANUC, Universal Robots, AR4 o el tuyo. Con código en Python y C++, líneas rectas y un programa para ESP32.</p>
+    <ul><li>Simulador 3D en el navegador, sin internet: ocho robots y el tuyo, límites, singularidades y prueba de líneas rectas</li><li>Código Python: directa, todas las soluciones de la inversa, jacobiano, método numérico y trayectorias a CSV</li><li>Librería C++ y programa para ESP32 que mueve seis motores paso a paso por posición o en línea recta</li><li>Planificador en Excel con 12 hojas: inversa para muñeca esférica y para UR, conversión de giros entre marcas, medición de la herramienta y motores</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-cinematica-inversa-6-ejes">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-cinematica-inversa-6-ejes">Ver el pack completo</a>
+  </div>
+</aside>
+
+<p><strong>Respuesta corta:</strong> si los ejes 4, 5 y 6 se cruzan en un punto, la inversa se resuelve con fórmulas en cuatro pasos: centro de la muñeca, base, triángulo de hombro y codo, y muñeca. Salen hasta <strong>ocho posturas</strong>; descarta las que pasan un límite y usa la más cercana. Los Universal Robots <strong>no</strong> tienen esa muñeca: también tienen fórmula, pero es otra.</p>
+
 <section id="el-problema-cinematico-6gdl">
 <h2>El desafío de la cinemática inversa en 6 grados de libertad</h2>
-
-<p>La cinemática directa de un brazo robótico consiste en calcular la pose del efector final (posición $[x, y, z]^T$ y orientación expresada como matriz de rotación $R_{3\times 3}$) a partir de un vector de ángulos articulares $\mathbf{q} = [\theta_1, \theta_2, \theta_3, \theta_4, \theta_5, \theta_6]^T$. Este cálculo es trivial y unívoco mediante la multiplicación sucesiva de matrices de transformación homogénea de Denavit-Hartenberg.</p>
-<p>La <strong>cinemática inversa (IK)</strong> resuelve el problema opuesto: dada una pose objetivo deseada $T_{target} \in SE(3)$ en el espacio cartesiano, encontrar todos los vectores articulares $\mathbf{q}$ que sitúan la herramienta exactamente en esa pose. A diferencia de la directa, la cinemática inversa es <strong>altamente no lineal</strong>, puede tener múltiples soluciones (hasta 8 para un robot estándar de 6 ejes) o carecer totalmente de solución si el punto está fuera del espacio de trabajo.</p>
-
+<p>La cinemática directa dice dónde queda la punta si conoces los seis ángulos. Tiene una sola respuesta. La <strong>inversa</strong> hace la pregunta contraria: qué ángulos ponen la punta en un lugar, con la inclinación que quieres.</p>
+<p>Un objeto en el espacio tiene seis datos, tres de posición y tres de giro. Con seis ejes puedes elegirlos todos. A cambio, la respuesta puede ser ninguna, varias o infinitas. Si recién empiezas, lee antes la guía de <a href="/blog/cinematica-directa-e-inversa-en-brazos-roboticos">cinemática directa e inversa</a>.</p>
 </section>
+
 <section id="criterio-pieper-desacoplo">
-<h2>Criterio de Pieper y desacoplo cinemático posición/orientación</h2>
-
-<p>En 1968, Donald Pieper demostró que un manipulador de 6 grados de libertad admite una <strong>solución analítica cerrada (Closed-Form Analytical Solution)</strong> si y solo si cumple una de estas dos condiciones geométricas:</p>
-<ol>
-  <li>Tres ejes articulares consecutivos se intersectan en un único punto común.</li>
-  <li>Tres ejes articulares consecutivos son paralelos entre sí.</li>
-</ol>
-<p>El 95% de los brazos robóticos industriales (como KUKA KR6, ABB IRB 120, Fanuc LR Mate 200, Universal Robots UR5) incorporan una <strong>muñeca esférica (Spherical Wrist)</strong> donde los ejes de giro 4, 5 y 6 se cruzan en un único punto espacial llamado <strong>Centro de Muñeca ($O_c$ o $p_c$)</strong>.</p>
-<div class="note"><strong>La ventaja del desacoplo:</strong> La posición del centro de muñeca $p_c$ es completamente independiente de los ángulos de la muñeca ($\theta_4, \theta_5, \theta_6$). Por tanto, el problema de 6 incógnitas acopladas se desacopla en dos subproblemas independientes de 3 incógnitas cada uno:
-<ol>
-  <li><strong>Subproblema de Posición:</strong> Hallar $\theta_1, \theta_2, \theta_3$ para situar el centro de muñeca en $p_c$.</li>
-  <li><strong>Subproblema de Orientación:</strong> Hallar $\theta_4, \theta_5, \theta_6$ a partir de la matriz de rotación residual.</li>
-</ol>
+<h2>Criterio de Pieper: qué brazos tienen fórmula</h2>
+<p>En 1968, Donald Pieper mostró que un brazo de 6 ejes tiene solución por fórmula si tres ejes seguidos <strong>se cruzan en un punto</strong> o si tres ejes seguidos <strong>son paralelos</strong>. Son condiciones suficientes: otras geometrías también tienen fórmula, con más trabajo.</p>
+<div class="article-img">
+  <img src="familias-brazos-6-ejes-muneca-esferica-ur-crx.jpg" alt="Tres familias de brazos: muñeca esférica como ABB y KUKA, tres ejes paralelos como Universal Robots, y muñeca desplazada o 7 ejes" loading="lazy" width="1600" height="900">
+  <div class="caption">Mira dónde se cruzan los ejes, no la marca.</div>
 </div>
-
+<div class="table-wrap">
+<table>
+<thead><tr><th>Robot</th><th>Geometría</th><th>Método</th><th>Soluciones</th></tr></thead>
+<tbody>
+<tr><td>ABB IRB 120, KUKA KR 6, FANUC LR Mate 200iD, AR4</td><td>Muñeca esférica</td><td>Fórmula, en esta guía</td><td>Hasta 8</td></tr>
+<tr><td>Universal Robots UR3e, UR5e, UR10e</td><td>Ejes 2, 3 y 4 paralelos</td><td>Fórmula distinta</td><td>Hasta 8</td></tr>
+<tr><td>FANUC CRX</td><td>Muñeca desplazada</td><td>Librería general o numérico</td><td>Hasta 16</td></tr>
+<tr><td>KUKA LBR iiwa, Franka</td><td>7 ejes</td><td>Fórmula, si fijas un ángulo extra</td><td>Infinitas</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warning"><strong>Un error muy repetido:</strong> poner el UR5 en la lista de muñeca esférica. Sus ejes 4, 5 y 6 están separados unos 10 cm. Si aplicas las fórmulas de abajo a un UR, la punta queda en otro lugar.</div>
 </section>
 
 <section id="calculo-ejes-1-2-3">
-<h2>Paso 1: Cálculo analítico de los primeros 3 ejes articulares (Base, Hombro, Codo)</h2>
+<h2>Paso 1: base, hombro y codo</h2>
+<p>Los ejes 4, 5 y 6 giran alrededor del <strong>centro de la muñeca</strong>. Ese punto depende solo de los tres primeros ejes, y por eso el problema se parte en dos.</p>
+<h3>El centro de la muñeca</h3>
+<p>Se retrocede d6 desde la brida, en la dirección en que apunta la herramienta. R es la matriz de giro; su tercera columna es esa dirección.</p>
+<pre><code>xc = x - d6 · R13
+yc = y - d6 · R23
+zc = z - d6 · R33</code></pre>
+<h3>Eje 1: de frente o de espaldas</h3>
+<pre><code>h = √(xc² + yc²)
 
-<p>Dada la pose objetivo $T_{target} = \begin{bmatrix} R & p_{tcp} \\ 0 & 1 \end{bmatrix}$, donde $R = [\mathbf{n}, \mathbf{s}, \mathbf{a}]$ y $\mathbf{a} = [a_x, a_y, a_z]^T$ es el vector director de aproximación (eje Z de la herramienta), la posición del centro de muñeca $p_c$ se calcula retrocediendo una distancia $d_6$ a lo largo de $\mathbf{a}$:</p>
-$$p_c = p_{tcp} - d_6 \cdot \mathbf{a} = \begin{bmatrix} x_c \\ y_c \\ z_c \end{bmatrix} = \begin{bmatrix} x_{tcp} - d_6 a_x \\ y_{tcp} - d_6 a_y \\ z_{tcp} - d_6 a_z \end{bmatrix}$$
+de frente:     θ1 = atan2(yc, xc)            r =  h - a1
+de espaldas:   θ1 = atan2(yc, xc) + 180°     r = -h - a1</code></pre>
+<p>Fíjate en el signo de <code>r</code>. Si de espaldas usas <code>h - a1</code>, las cuatro soluciones de esa rama salen malas en todo brazo con a1 distinto de cero, como el KR 6 (25 mm) o el LR Mate (50 mm).</p>
+<h3>Ejes 2 y 3: un triángulo</h3>
+<div class="article-img">
+  <img src="triangulo-cinematica-inversa-hombro-codo-muneca.jpg" alt="Triángulo formado por el brazo a2, la distancia L3 del codo a la muñeca y la distancia D del hombro a la muñeca, con las medidas d1, a1, a3, d4 y d6" loading="lazy" width="1600" height="900">
+  <div class="caption">L3 incluye a3, el escalón del codo que muchas guías olvidan.</div>
+</div>
+<pre><code>s  = zc - d1
+L3 = √(a3² + d4²)            ψ = atan2(d4, a3)
+c  = (r² + s² - a2² - L3²) / (2 · a2 · L3)
 
-<h3>1. Ángulo de la Base ($\theta_1$):</h3>
-<p>Proyectando el centro de muñeca sobre el plano horizontal $XY$:</p>
-$$\theta_1 = \text{atan2}(y_c, x_c) \quad \text{ó} \quad \theta_1 = \text{atan2}(-y_c, -x_c) = \theta_1 + \pi \text{ (Configuración Base Invertida)}$$
-
-<h3>2. Ángulos de Hombro y Codo ($\theta_2$ y $\theta_3$):</h3>
-<p>Considerando el plano vertical del brazo definido por el radio horizontal $r = \sqrt{x_c^2 + y_c^2} - a_1$ y la altura vertical $s = z_c - d_1$. La distancia al centro de muñeca es $D = \sqrt{r^2 + s^2}$. Aplicando la Ley del Coseno en el triángulo formado por los eslabones $a_2$ y $d_4$:</p>
-$$D^2 = a_2^2 + d_4^2 - 2 a_2 d_4 \cos(180^\circ - \theta_3) = a_2^2 + d_4^2 + 2 a_2 d_4 \cos(\theta_3)$$
-$$\cos(\theta_3) = \frac{r^2 + s^2 - a_2^2 - d_4^2}{2 a_2 d_4}$$
-$$\theta_3 = \text{atan2}(\pm \sqrt{1 - \cos^2(\theta_3)}, \cos(\theta_3))$$
-<p>El signo $\pm$ entrega las dos ramas cinemáticas: <strong>Codo Arriba (Elbow Up)</strong> y <strong>Codo Abajo (Elbow Down)</strong>.</p>
-<p>Una vez conocido $\theta_3$, el ángulo del hombro $\theta_2$ se obtiene por descomposición trigonométrica:</p>
-$$\theta_2 = \text{atan2}(s, r) - \text{atan2}(d_4 \sin(\theta_3), a_2 + d_4 \cos(\theta_3))$$
-
+γ  = ± acos(c)               θ3 = γ - ψ
+θ2 = atan2(r, s) - atan2(L3 · sen γ, a2 + L3 · cos γ)</code></pre>
+<p>Los ángulos se miden desde la vertical, con el brazo recto hacia arriba y el antebrazo horizontal en cero. El signo ± da codo arriba y codo abajo. Si <code>c</code> pasa de 1 o baja de -1, el punto está fuera de alcance; si vale 1,0000001 es redondeo, así que recórtalo.</p>
+<p>El IRB 120 tiene a3 = 70 mm; el KR 6 y el LR Mate, 35. Una fórmula que use solo a2 y d4 no sirve para ninguno de los tres.</p>
 </section>
+
 <section id="calculo-muneca-4-5-6">
-<h2>Paso 2: Solución de orientación de muñeca esférica (Ejes 4, 5 y 6)</h2>
+<h2>Paso 2: ejes 4, 5 y 6</h2>
+<p>La muñeca ya está en su lugar. Falta girar la herramienta. Se calcula cuánto giro aportaron los tres primeros ejes y se compara con el pedido:</p>
+<pre><code>R03 = Rz(θ1) · Ry(θ2 + θ3)
+Q   = R03ᵀ · R · Ry(-90°)
 
-<p>Conocidos $\theta_1, \theta_2, \theta_3$, calculamos la matriz de rotación de la base a la articulación 3, denotada $R_{03}(\theta_1, \theta_2, \theta_3)$. La rotación requerida en la muñeca esférica $R_{36}$ satisface:</p>
-$$R_{target} = R_{03} \cdot R_{36} \implies R_{36} = R_{03}^T \cdot R_{target} = \begin{bmatrix} r_{11} & r_{12} & r_{13} \\ r_{21} & r_{22} & r_{23} \\ r_{31} & r_{32} & r_{33} \end{bmatrix}$$
-<p>Dado que los ejes 4, 5 y 6 corresponden a una secuencia de rotaciones de ángulos de Euler tipo $Z-Y-Z$ (o $X-Y-X$ según la convención DH):</p>
-$$\theta_5 = \text{atan2}\left(\pm \sqrt{r_{13}^2 + r_{23}^2}, r_{33}\right)$$
-<p>Para $\sin(\theta_5) \neq 0$:</p>
-$$\theta_4 = \text{atan2}\left(\frac{r_{23}}{\sin(\theta_5)}, \frac{r_{13}}{\sin(\theta_5)}\right)$$
-$$\theta_6 = \text{atan2}\left(\frac{r_{32}}{\sin(\theta_5)}, \frac{-r_{31}}{\sin(\theta_5)}\right)$$
-<p>El signo $\pm$ en $\theta_5$ entrega las configuraciones de <strong>Muñeca Directa (Wrist Non-Flip)</strong> y <strong>Muñeca Invertida (Wrist Flip)</strong>.</p>
+s5 = √(Q12² + Q13²)
+θ5 = atan2( ±s5, Q11)
+θ4 = atan2( ±Q21, ∓Q31)
+θ6 = atan2( ±Q12, ±Q13)</code></pre>
+<p>Usa todos los signos de arriba o todos los de abajo. Las dos opciones llegan igual: en la segunda, los ejes 4 y 6 dan media vuelta y el 5 cambia de signo.</p>
+<p>Con la tabla de Denavit-Hartenberg clásica verás esta parte como giros Z-Y-Z. Es la misma muñeca con otros ejes de referencia. Lo que no puedes hacer es mezclar la matriz de una convención con las fórmulas de la otra.</p>
+<h3>Código completo en Python</h3>
+<p>Calcula las ocho y las comprueba con la directa. Solo necesita NumPy:</p>
+<pre><code>import numpy as np
+from math import atan2, acos, sin, cos, hypot, pi
 
+# ABB IRB 120, en mm
+a1, a2, a3, d1, d4, d6 = 0, 270, 70, 290, 302, 72
+
+def Rx(t): return np.array([[1,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])
+def Ry(t): return np.array([[cos(t),0,sin(t)],[0,1,0],[-sin(t),0,cos(t)]])
+def Rz(t): return np.array([[cos(t),-sin(t),0],[sin(t),cos(t),0],[0,0,1]])
+
+def directa(q):
+    """Angulos en radianes -&gt; posicion y giro de la brida."""
+    R = Rz(q[0]); p = np.array([0, 0, d1]) + R @ [a1, 0, 0]
+    R = R @ Ry(q[1]); p = p + R @ [0, 0, a2]
+    R = R @ Ry(q[2]); p = p + R @ [d4, 0, a3]
+    R = R @ Rx(q[3]) @ Ry(q[4]) @ Rx(q[5]); p = p + R @ [d6, 0, 0]
+    return p, R @ Ry(pi / 2)
+
+def inversa(p, R, q4_actual=0.0):
+    """Devuelve hasta 8 soluciones, en radianes. No revisa limites."""
+    x, y, z = p - d6 * R[:, 2]                       # centro de la muneca
+    h, L3, psi = hypot(x, y), hypot(a3, d4), atan2(d4, a3)
+    salida = []
+    for lado in (1, -1):                             # de frente, de espaldas
+        q1 = atan2(lado * y, lado * x)
+        r, s = lado * h - a1, z - d1
+        c = (r*r + s*s - a2**2 - L3**2) / (2 * a2 * L3)
+        if abs(c) &gt; 1 + 1e-9: continue               # fuera de alcance
+        g = acos(max(-1.0, min(1.0, c)))
+        for k in (g, -g):                            # dos codos
+            q2 = atan2(r, s) - atan2(L3 * sin(k), a2 + L3 * cos(k))
+            q3 = k - psi
+            Q = Ry(q2 + q3).T @ Rz(q1).T @ R @ Ry(-pi / 2)
+            s5 = hypot(Q[0, 1], Q[0, 2])
+            if s5 &lt; 1e-8:                            # muneca alineada
+                giro = atan2(Q[2, 1], Q[1, 1])
+                if Q[0, 0] &gt; 0: salida.append([q1, q2, q3, q4_actual, 0.0, giro - q4_actual])
+                else:           salida.append([q1, q2, q3, q4_actual, pi, q4_actual - giro])
+                continue
+            for m in (1, -1):                        # dos munecas
+                salida.append([q1, q2, q3, atan2(m * Q[1, 0], -m * Q[2, 0]),
+                               atan2(m * s5, Q[0, 0]), atan2(m * Q[0, 1], m * Q[0, 2])])
+    return salida
+
+# Prueba: la punta en 300, 0, 330 y hacia abajo
+p, R = np.array([300.0, 0, 330]), Ry(pi)
+for q in inversa(p, R):
+    p2, R2 = directa(q)
+    assert np.allclose(p2, p) and np.allclose(R2, R)
+    print(np.round(np.degrees(q), 1))</code></pre>
+<p>Para otro brazo, cambia las seis medidas. Si tu robot cuenta algún ángulo al revés o parte en otra postura, corrige el signo y el cero después de calcular. En <a href="/blog/codigo-de-un-solver-de-cinematica-inversa">esta otra guía</a> está el método numérico.</p>
+<div class="note pack-callout"><strong>¿Prefieres verlo antes de programarlo?</strong> El <a href="/producto-digital/pack-cinematica-inversa-6-ejes">Pack Cinemática Inversa 6 Ejes</a> trae un simulador 3D con ABB, KUKA, FANUC, UR y tu propio brazo, código en Python y C++, y un programa para ESP32. Vale <span data-price-slug="pack-cinematica-inversa-6-ejes">$7.990</span>.</div>
 </section>
+
 <section id="singularidades-criterio-seleccion">
-<h2>Las 8 soluciones cinemáticas y tratamiento de singularidades</h2>
-
-<p>Combinando todas las ramas trigonométricas, existen $2 \text{ (Base)} \times 2 \text{ (Codo)} \times 2 \text{ (Muñeca)} = \mathbf{8\text{ configuraciones posibles}}$ para una misma pose cartesiana.</p>
-
-<h3>Las 3 Singularidades Críticas:</h3>
+<h2>Las 8 soluciones, los límites y las singularidades</h2>
+<p>Dos lados de la base, por dos codos, por dos muñecas: ocho. Pero no siempre existen todas, y los límites de los ejes eliminan la mayoría.</p>
+<div class="article-img">
+  <img src="ocho-soluciones-cinematica-inversa-abb-irb-120.jpg" alt="Las ocho soluciones de un ABB IRB 120 para un mismo punto: solo la de frente, codo arriba y muñeca normal respeta los límites" loading="lazy" width="1600" height="900">
+  <div class="caption">En este punto, solo una de las ocho respeta los seis límites.</div>
+</div>
+<h3>Cómo elegir</h3>
 <ol>
-  <li><strong>Singularidad de Muñeca ($\theta_5 = 0^\circ$):</strong> Los ejes 4 y 6 quedan alineados colinealmente. Se pierde un grado de libertad instantáneo y existen infinitas combinaciones donde solo importa la suma $(\theta_4 + \theta_6)$. El solver debe fijar $\theta_4$ al ángulo previo y despejar $\theta_6$.</li>
-  <li><strong>Singularidad de Hombro:</strong> El centro de muñeca se alinea exactamente sobre el eje vertical de rotación de la base ($x_c = 0, y_c = 0$). El ángulo $\theta_1$ se vuelve indeterminado.</li>
-  <li><strong>Singularidad de Frontera (Extensión Máxima):</strong> El brazo está completamente estirado ($D = a_2 + d_4$). Cualquier vector de velocidad exterior requiere velocidades articulares infinitas.</li>
+<li><strong>Prueba sumando y restando 360°.</strong> Un eje 6 que llega a 400° tiene más de una opción.</li>
+<li><strong>Descarta</strong> las que pasan un límite o chocan con algo.</li>
+<li><strong>Quédate con la que menos mueve</strong> los ejes grandes. Entre 179° y -179° hay 2 grados, no 358: normaliza antes de restar, si el eje puede dar la vuelta.</li>
 </ol>
-
+<h3>Las tres singularidades</h3>
+<div class="article-img">
+  <img src="singularidades-brazo-robotico-muneca-hombro-codo.jpg" alt="Singularidad de muñeca alineada, muñeca sobre la base y brazo estirado, con la velocidad que necesita el eje 4 según el ángulo del eje 5" loading="lazy" width="1600" height="900">
+  <div class="caption">Con el eje 5 a 1°, girar 10 °/s exige 573 °/s al eje 4.</div>
+</div>
+<ul>
+<li><strong>Muñeca:</strong> con θ5 = 0, los ejes 4 y 6 quedan en línea y solo importa su suma. Deja θ4 donde estaba y calcula θ6. Inclinar la herramienta 10 a 15 grados suele bastar para evitarla.</li>
+<li><strong>Hombro:</strong> el centro de la muñeca queda sobre el eje 1. Aleja la pieza de la base.</li>
+<li><strong>Codo:</strong> el brazo está estirado. Acerca la pieza.</li>
+</ul>
+<p>Molestan al moverse en línea recta. Si te mueves por ejes, puedes cruzarlas.</p>
 </section>
 
+<section id="comprobar">
+<h2>Cómo comprobar tu cuenta sin mover el robot</h2>
+<ol>
+<li><strong>Directa en cero:</strong> la punta calculada debe calzar con la que mides.</li>
+<li><strong>Un eje a la vez:</strong> +10° debe ir hacia el mismo lado que el brazo.</li>
+<li><strong>Ida y vuelta:</strong> inventa ángulos, calcula la punta y pide la inversa. Los tuyos deben aparecer.</li>
+<li><strong>Las ocho de vuelta:</strong> cada solución, pasada por la directa, debe dar el mismo punto y giro.</li>
+</ol>
+<p>Compara matrices y no ángulos: <code>0, 180, 0</code> y <code>180, 0, 180</code> son el mismo giro. Y cuida la marca: KUKA llama A al giro en Z, y FANUC lo llama R.</p>
+<div class="warning"><strong>Antes de mover un brazo real:</strong> corte de emergencia que quite la energía, velocidad mínima, sin pieza y nadie dentro de su alcance.</div>
+</section>
 
 <section class="faq" id="faq" aria-label="Preguntas frecuentes">
-<h2>Preguntas Frecuentes</h2>
+<h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Por qué la solución analítica es superior a los métodos numéricos cuando existe?</summary><p>La solución analítica es determinista, exacta (sin errores de aproximación) y computacionalmente ultra-rápida (menos de 5 microsegundos en C++). Además, entrega simultáneamente las 8 soluciones posibles, permitiendo que el planificador elija la configuración óptima sin peligro de quedar atrapado en mínimos locales.</p></details>
-<details><summary>¿Qué robot no admite solución analítica por desacoplo de Pieper?</summary><p>Cualquier robot de 6 ejes donde la muñeca no sea esférica (por ejemplo, brazos donde los ejes 4 y 5 están desplazados con un offset no nulo) o robots redundantes de 7 grados de libertad (como KUKA LBR iiwa o Franka Emika Panda). Estos robots requieren solvers numéricos iterativos basados en la matriz jacobiana.</p></details>
-<details><summary>¿Cómo elige el controlador cuál de las 8 soluciones ejecutar?</summary><p>El criterio estándar es el de menor distancia euclidiana en el espacio articular respecto a la pose actual: $\min \sum_{i=1}^6 w_i (\theta_i^{nueva} - \theta_i^{actual})^2$, descartando aquellas soluciones que violen los límites mecánicos de carrera o que provoquen colisiones con obstáculos.</p></details>
-<details><summary>¿Qué ocurre si un punto objetivo está fuera del alcance del robot?</summary><p>La ecuación del coseno $\cos(\theta_3)$ resultará en un valor mayor que 1.0 o menor que -1.0. Al intentar calcular la raíz cuadrada $\sqrt{1 - \cos^2(\theta_3)}$, el programa generará un número complejo o error de dominio matemático (NaN), indicando que el punto es inalcanzable.</p></details>
-<details><summary>¿Cómo evitar que el robot haga movimientos bruscos cerca de una singularidad?</summary><p>Mediante algoritmos de escalado de velocidad cartesiana o transicionando a un control por mínimos cuadrados amortiguados (DLS), limitando la velocidad máxima permitida en cada articulación para evitar disparos de sobrecorriente en los servomotores.</p></details>
+<details><summary>¿Conviene la solución por fórmula o la numérica?</summary><p>La fórmula, cuando existe: entrega todas las soluciones, siempre tarda lo mismo y no depende de un punto de partida. Nuestra versión en C++ tardó 1,3 microsegundos por punto en un computador. La numérica sirve para cualquier geometría, pero entrega una sola solución y puede no llegar.</p></details>
+<details><summary>¿El UR5 tiene muñeca esférica?</summary><p>No. Sus ejes 4, 5 y 6 no se cruzan en un punto. Tiene fórmula exacta porque los ejes 2, 3 y 4 son paralelos, pero el procedimiento es distinto al de un ABB o un KUKA.</p></details>
+<details><summary>¿Qué robots necesitan un método numérico o una librería especial?</summary><p>Los de 6 ejes sin muñeca esférica ni tres ejes paralelos, como los FANUC CRX, que pueden tener hasta 16 soluciones. Los de 7 ejes, como KUKA iiwa y Franka, tienen infinitas posturas: se resuelven con fórmula si primero fijas un ángulo.</p></details>
+<details><summary>¿Cómo se elige entre las 8 soluciones?</summary><p>Se prueba sumar o restar 360 grados, se descartan las que pasan un límite o chocan, y se usa la que menos se aleja de la postura actual, dando más peso a los ejes grandes.</p></details>
+<details><summary>¿Qué pasa si el punto está fuera de alcance?</summary><p>El coseno del codo sale mayor que 1 o menor que -1. En Python, math.acos se detiene con un error y NumPy entrega nan con un aviso. Revísalo antes de calcular, y recorta el valor si solo se pasa por redondeo.</p></details>
+<details><summary>¿Cómo evito tirones cerca de una singularidad?</summary><p>Inclina la herramienta 10 a 15 grados, muévete por ejes en vez de línea recta o baja la velocidad. Los mínimos cuadrados amortiguados también evitan el tirón, a cambio de salirse un poco de la línea.</p></details>
 </div>
 </section>
 
@@ -426,7 +552,7 @@ $$\theta_6 = \text{atan2}\left(\frac{r_{32}}{\sin(\theta_5)}, \frac{-r_{31}}{\si
 
 <div class="cta">
   <h3>Continúa explorando tutoriales técnicos</h3>
-  <p>Descarga e implementa el código del solver numérico en nuestra guía de código en Python.</p>
+  <p>Aprende el método numérico en <a href="/blog/codigo-de-un-solver-de-cinematica-inversa">código de un solver de cinemática inversa</a>, o arma un brazo en <a href="/blog/construye-tu-propio-brazo-robotico-impreso-en-3d-con-motores-paso-a-paso">construye tu propio brazo impreso en 3D</a>.</p>
 </div>
 
 <div class="footer-nav">
@@ -438,14 +564,17 @@ $$\theta_6 = \text{atan2}\left(\frac{r_{32}}{\sin(\theta_5)}, \frac{-r_{31}}{\si
 
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Hojas de datos oficiales, estándares internacionales de ingeniería y documentación técnica citada en este artículo.</p>
+<p style="font-size:.9rem;color:#57534a;">Las medidas de los robots vienen de los modelos ROS publicados y de Universal Robots. Comparamos el cálculo con dos librerías independientes, py-opw-kinematics y ssik. No lo probamos en un robot físico.</p>
 <ul>
-<li><a href="https://web.stanford.edu/" target="_blank" rel="noopener noreferrer">Pieper, D. L. — The Kinematics of Manipulators Under Computer Control (Stanford University Memo)</a></li>
-<li><a href="https://www.wiley.com/" target="_blank" rel="noopener noreferrer">Spong, Hutchinson, Vidyasagar — Robot Modeling and Control (John Wiley & Sons)</a></li>
-<li><a href="https://www.pearson.com/" target="_blank" rel="noopener noreferrer">Craig, John J. — Introduction to Robotics: Mechanics and Control (Pearson)</a></li>
-<li><a href="https://link.springer.com/book/10.1007/978-1-84628-642-1" target="_blank" rel="noopener noreferrer">Siciliano, Sciavicco, Villani, Oriolo — Robotics: Modelling, Planning and Control (Springer)</a></li>
+<li><a href="https://arxiv.org/abs/2409.14815" target="_blank" rel="noopener noreferrer">Condiciones de Pieper y descomposición geométrica automática (arXiv 2409.14815, en inglés)</a></li>
+<li><a href="https://arxiv.org/abs/2211.05737" target="_blank" rel="noopener noreferrer">Elias y Wen — IK-Geo: inversa para cualquier brazo de 6 ejes (arXiv 2211.05737, en inglés)</a></li>
+<li><a href="https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/" target="_blank" rel="noopener noreferrer">Universal Robots — Parámetros DH oficiales (en inglés)</a></li>
+<li><a href="https://github.com/Jmeyer1292/opw_kinematics" target="_blank" rel="noopener noreferrer">opw_kinematics — Fórmulas para muñeca esférica, basadas en Brandstötter, Angerer y Hofbaur (en inglés)</a></li>
+<li><a href="https://github.com/personalrobotics/ssik" target="_blank" rel="noopener noreferrer">ssik — Librería para 6 y 7 ejes, incluye UR y FANUC CRX (en inglés)</a></li>
+<li><a href="https://github.com/ros-industrial/abb" target="_blank" rel="noopener noreferrer">ROS-Industrial — Modelo del ABB IRB 120 (en inglés)</a></li>
+<li><a href="https://link.springer.com/book/10.1007/978-1-84628-642-1" target="_blank" rel="noopener noreferrer">Siciliano y otros — Robotics: Modelling, Planning and Control (Springer, en inglés)</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces y especificaciones revisadas: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces y especificaciones revisadas: 22 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -509,5 +638,6 @@ $$\theta_6 = \text{atan2}\left(\frac{r_{32}}{\sin(\theta_5)}, \frac{-r_{31}}{\si
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
