@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Cómo Calibrar la Potencia de un Láser Diodo para Diferentes Materiales</title>
-<meta name="description" content="Método sistemático para calibrar la potencia de un láser de diodo según el material: cálculo de densidad de energía, matrices de prueba, enfoque, parámetros de referencia por material y errores frecuentes de calibración.">
+<meta name="description" content="Cómo calibrar un láser de diodo: enfoque, matriz de potencia y velocidad, parámetros para madera, MDF, cuero y acrílico, G-code y seguridad.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/como-calibrar-la-potencia-de-un-laser-diodo-para-diferentes-materiales">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Cómo Calibrar la Potencia de un Láser Diodo para Diferentes Materiales">
-<meta property="og:description" content="Matrices de prueba, densidad de energía y enfoque: el método para calibrar un láser de diodo en cualquier material.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/laser_diodo_calibracion_hero.svg">
+<meta property="og:description" content="Encuentra la potencia y la velocidad de tu láser: enfoque con tabla inclinada, matriz de prueba y valores para partir por material.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/calibrar-laser-diodo-matriz-potencia-velocidad.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/como-calibrar-la-potencia-de-un-laser-diodo-para-diferentes-materiales">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cómo Calibrar la Potencia de un Láser Diodo para Diferentes Materiales">
-<meta name="twitter:description" content="Calibra tu láser de diodo con método: matriz de potencia y velocidad, densidad de energía y tablas por material.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/laser_diodo_calibracion_hero.svg">
+<meta name="twitter:description" content="Encuentra la potencia y la velocidad de tu láser: enfoque con tabla inclinada, matriz de prueba y valores para partir por material.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/calibrar-laser-diodo-matriz-potencia-velocidad.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Cómo Calibrar la Potencia de un Láser Diodo para Diferentes Materiales",
-  "description": "Metodología técnica para calibrar la potencia de un módulo láser de diodo según el material a procesar: diferencia entre potencia eléctrica de entrada y potencia óptica de salida real, cálculo de la densidad de energía por unidad de superficie a partir de la potencia, la velocidad de avance y la densidad de líneas, procedimiento de enfoque preciso y su influencia en el tamaño del punto focal, elaboración e interpretación de matrices de prueba bidimensionales que cruzan potencia y velocidad, absorción diferencial de la longitud de onda de cuatrocientos cincuenta nanómetros en distintos materiales, tablas de parámetros de partida para madera, contrachapado, acrílico, cuero, cartón, vidrio y metales recubiertos, uso de pasadas múltiples y asistencia de aire, y medidas de seguridad obligatorias incluyendo protección ocular certificada y extracción de humos.",
+  "description": "Cómo calibrar un láser de diodo: enfoque, matriz de potencia y velocidad, parámetros para madera, MDF, cuero y acrílico, G-code y seguridad.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-26",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/como-calibrar-la-potencia-de-un-laser-diodo-para-diferentes-materiales"
   },
-  "image": "https://www.ukrabot.cl/blog/laser_diodo_calibracion_hero.svg",
+  "image": "https://www.ukrabot.cl/blog/calibrar-laser-diodo-matriz-potencia-velocidad.jpg",
   "proficiencyLevel": "Intermedio",
   "dependencies": "Máquina láser de diodo con control por G-code, gafas de protección certificadas para la longitud de onda del equipo y extracción de humos",
-  "wordCount": "3200",
+  "wordCount": "1643",
   "inLanguage": "es-CL"
 }
 </script>
@@ -89,62 +89,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Por qué mi láser de diodo no corta acrílico transparente?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Porque el acrílico transparente no absorbe la longitud de onda azul de cuatrocientos cincuenta nanómetros: la deja pasar prácticamente sin interacción, igual que el vidrio deja pasar la luz visible. No es un problema de potencia ni de calibración, y aumentar los vatios no lo resuelve. Las alternativas son usar acrílico negro o de colores oscuros, que sí absorben, aplicar una capa sacrificial de pintura o cinta de carrocero por la cara superior, o recurrir a un láser de dióxido de carbono, cuya longitud de onda de diez mil seiscientos nanómetros es absorbida por todos los acrílicos."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cómo sé la potencia óptica real de mi módulo láser?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Si el fabricante no la declara explícitamente como potencia óptica o de salida, divide la cifra anunciada entre siete u ocho: un módulo vendido como de cuarenta vatios entrega en torno a cinco vatios ópticos. Para medirla de verdad necesitas un medidor de potencia láser, un instrumento que ronda los cien a trescientos dólares en versiones básicas. Una alternativa indirecta es comparar tu capacidad de corte con la de un módulo de potencia óptica conocida sobre el mismo material y grosor: si necesitas el doble de pasadas, tienes aproximadamente la mitad de potencia."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Es mejor una pasada lenta o varias pasadas rápidas?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Varias pasadas rápidas en casi todos los casos. Con la misma energía total, repartirla reduce el calor acumulado en cada punto, disminuye la zona afectada térmicamente y produce bordes mucho más limpios. Además el humo se evacúa entre pasadas en lugar de absorber el haz, y el riesgo de ignición baja notablemente. El punto de equilibrio suele estar entre tres y cinco pasadas: más allá, el tiempo perdido en las aceleraciones de los extremos empieza a dominar sobre el beneficio."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué materiales no debo cortar nunca con láser?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Cualquier material que contenga cloro está terminantemente prohibido: PVC, vinilo, cuero sintético con base de PVC y cloruro de polivinilideno. Al descomponerse liberan cloruro de hidrógeno que forma ácido clorhídrico con la humedad, corroe la mecánica y la electrónica de la máquina en semanas y es gravemente tóxico por inhalación. Tampoco conviene procesar policarbonato, que se amarillea y arde, ni fibra de vidrio o materiales con resinas epoxi, que emiten humos peligrosos, ni ABS, que produce cianuro de hidrógeno. Ante un plástico desconocido, no lo pongas en la máquina."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Cada cuánto debo recalibrar los parámetros?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Recalibra siempre que cambies de material, de proveedor o incluso de lote, porque la variabilidad del contrachapado y del MDF es notable según el adhesivo empleado. También al modificar el enfoque, al añadir o quitar la asistencia de aire, y tras limpiar la lente si estaba muy sucia. Como rutina de mantenimiento, ejecuta una matriz de referencia sobre un material patrón cada cincuenta horas de trabajo: si los resultados se han desplazado, es señal de que la lente está sucia o de que el diodo ha perdido potencia por envejecimiento."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Sirven las gafas naranjas que vienen con la máquina?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En general no. Las gafas genéricas que acompañan a las máquinas económicas reducen el deslumbramiento pero rara vez garantizan la densidad óptica necesaria a la longitud de onda del equipo, y casi nunca llevan certificación verificable. Necesitas gafas con marcado EN 207 que indiquen de forma explícita el rango de longitud de onda protegido, que debe cubrir de cuatrocientos a cuatrocientos setenta nanómetros para un diodo azul, y el número de escala correspondiente. Cuestan entre treinta y ochenta dólares y son la única protección real frente a un daño retiniano que ocurre en menos tiempo del que tarda el parpadeo reflejo."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué potencia y velocidad uso para grabar madera?", "acceptedAnswer": {"@type": "Answer", "text": "Con 10 W ópticos, parte al 35 % y 3.000 mm/min, con 0,1 mm entre líneas. Con 5 W, usa la misma potencia a 1.500 mm/min. Después haz una matriz: la madera, la cola y el foco cambian el resultado hasta tres veces."}}, {"@type": "Question", "name": "¿Por qué mi láser de diodo no corta?", "acceptedAnswer": {"@type": "Answer", "text": "Revisa en este orden: lente sucio, foco, aire y escala de potencia ($30 igual al S máximo del programa). Si todo está bien, prueba con contrachapado de tilo o álamo. Algunas colas oscuras frenan el haz azul, y el acrílico transparente lo deja pasar."}}, {"@type": "Question", "name": "¿Cómo sé la potencia óptica de mi láser?", "acceptedAnswer": {"@type": "Answer", "text": "Búscala en la ficha como «optical power» u «output power». Si solo aparece potencia eléctrica o «machine power», pídele el dato al vendedor. No la calcules con un divisor fijo: en módulos conocidos va de 3,6 a 6."}}, {"@type": "Question", "name": "¿Es mejor M3 o M4 en GRBL?", "acceptedAnswer": {"@type": "Answer", "text": "M4 para casi todo. Ajusta la luz a la velocidad y evita que se quemen esquinas y bordes. Necesita GRBL 1.1 con $32=1. M3 mantiene la potencia fija: sirve para encuadrar con luz mínima."}}, {"@type": "Question", "name": "¿Cada cuánto hay que recalibrar?", "acceptedAnswer": {"@type": "Answer", "text": "Vuelve a enfocar cada vez que cambies el grosor. Repite la matriz cuando cambies de material, proveedor, aire o lente. Si nada cambió y corta peor, limpia el lente antes de tocar los números."}}, {"@type": "Question", "name": "¿Sirven las gafas que vienen con la máquina?", "acceptedAnswer": {"@type": "Answer", "text": "Solo si traen impreso un rango que incluya la longitud de onda de tu láser, la letra D, un nivel LB y el fabricante. Si son plástico de color sin números, no las uses como protección."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -285,6 +230,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -320,329 +283,176 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="laser_diodo_calibracion_hero.svg" alt="Ilustración de un módulo láser de diodo sobre una pieza de madera con una matriz de prueba de potencia y velocidad grabada en la superficie" fetchpriority="high">
+  <img src="calibrar-laser-diodo-matriz-potencia-velocidad.jpg" alt="Ilustración de un láser de diodo que corta un engranaje en una tabla; al lado, una matriz de cuadros de tonos claros a oscuros y unas gafas de protección" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Corte y grabado láser · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Corte y grabado láser · Actualizado el <time datetime="2026-12-26">26 de diciembre de 2026</time></div>
     <h1>Cómo Calibrar la Potencia de un Láser Diodo para Diferentes Materiales</h1>
-    <p>La potencia nominal del módulo no dice nada útil por sí sola. Lo que determina el resultado es la densidad de energía que llega al material, y eso se calibra con matrices de prueba, no con valores copiados de un foro.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 18 min de lectura</p>
+    <p>Enfoca, haz una matriz de prueba y anota. Con los números para partir en madera, MDF, cuero y acrílico, y lo que nunca debes cortar.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 7 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="laser_calibracion_esquema.svg" alt="Diagrama del procedimiento de calibración: enfoque del módulo, matriz de prueba de potencia contra velocidad y lectura de resultados sobre la pieza" loading="lazy">
-  <div class="caption">El ciclo completo: enfocar, ejecutar la matriz, leer los resultados y anotar los parámetros por material.</div>
-</div>
-
-<div class="toc" aria-label="Tabla de contenidos">
+<nav class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
-    <li><a href="#potencia">Potencia óptica frente a potencia eléctrica</a></li>
-    <li><a href="#densidad">La magnitud que realmente importa</a></li>
-    <li><a href="#enfoque">Enfoque: el ajuste con más impacto</a></li>
+    <li><a href="#potencia">Cuántos vatios tiene tu láser de verdad</a></li>
+    <li><a href="#enfoque">Primero, el enfoque</a></li>
     <li><a href="#matriz">La matriz de prueba, paso a paso</a></li>
-    <li><a href="#materiales">Parámetros por material</a></li>
-    <li><a href="#tecnicas">Pasadas múltiples y asistencia de aire</a></li>
-    <li><a href="#seguridad">Seguridad: lo que no es negociable</a></li>
-    <li><a href="#conclusion">Conclusión</a></li>
+    <li><a href="#densidad">Cómo copiar parámetros de otra máquina</a></li>
+    <li><a href="#materiales">Parámetros por material para partir</a></li>
+    <li><a href="#codigo">Un G-code corto para probar potencia</a></li>
+    <li><a href="#tecnicas">Pasadas y asistencia de aire</a></li>
+    <li><a href="#prohibidos">Lo que nunca debes cortar</a></li>
+    <li><a href="#seguridad">Gafas, humo y fuego</a></li>
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
-</div>
+</nav>
 
+
+<aside id="pack" class="pack-link" data-ukr-pack="pack-calibrar-laser-diodo" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-calibrar-laser-diodo" tabindex="-1" aria-hidden="true"><img src="/blog/pack-calibrar-laser-diodo.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-calibrar-laser-diodo">Pack Calibrar Láser de Diodo: tus parámetros, no los de otro</a></h2>
+    <p>Encuentra los parámetros de tu láser sin adivinar: crea las matrices de prueba para tu máquina, corrige el foco, traslada valores ajenos y guarda tus recetas por material.</p>
+    <ul><li>Generador de pruebas (.html), sin internet: matriz para grabar, matriz para cortar, foco, intervalo, kerf y encuadre, con vista previa y avisos</li><li>19 pruebas en G-code listas para 5, 10 y 20 W ópticos</li><li>Planificador en Excel con 13 hojas: energía, materiales, matriz, enfoque, kerf, gafas, prohibidos, bitácora, costo, fallas y revisión</li><li>Hojas para imprimir: ficha de material, cartel de seguridad y tabla de energía</li><li>Guía en PDF de 18 páginas y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-calibrar-laser-diodo">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-calibrar-laser-diodo">Ver el pack completo</a>
+  </div>
+</aside>
+
+<p><strong>Respuesta corta:</strong> primero enfoca con una tabla inclinada. Después graba una <strong>matriz de potencia y velocidad</strong> en un retazo del mismo material y elige el cuadro que te guste. Para partir con 10 W ópticos: grabar contrachapado al 35 % y 3.000 mm/min; cortarlo de 3 mm al 100 %, 300 mm/min y dos pasadas. Con 5 W, a la mitad de velocidad.</p>
 
 <section id="potencia">
-<h2>Potencia óptica frente a potencia eléctrica</h2>
-<p>El primer obstáculo para calibrar es que la cifra que aparece en la caja rara vez es la que corta. La industria del láser de diodo asequible tiene una tradición consolidada de anunciar la <strong>potencia eléctrica de entrada</strong> en lugar de la <strong>potencia óptica de salida</strong>, que es la única que hace trabajo sobre el material.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Se anuncia como</th><th>Potencia óptica real</th><th>Rendimiento</th><th>Qué es en realidad</th></tr></thead>
-<tbody>
-<tr><td>«40 W»</td><td>5 a 5,5 W</td><td>~13 %</td><td>Un diodo de 5 W con consumo de 40 W</td></tr>
-<tr><td>«80 W»</td><td>10 W</td><td>~13 %</td><td>Dos diodos combinados de 5 W</td></tr>
-<tr><td>«130 W»</td><td>20 W</td><td>~15 %</td><td>Cuatro diodos combinados</td></tr>
-<tr><td>«5,5 W ópticos»</td><td>5,5 W</td><td>Declarado correctamente</td><td>Fabricante honesto</td></tr>
-<tr><td>«20 W ópticos»</td><td>20 W</td><td>Declarado correctamente</td><td>Módulo de gama alta multidiodo</td></tr>
-</tbody>
-</table>
-</div>
-<div class="warning">Si la ficha técnica dice «potencia» sin especificar «óptica» o «de salida», divide por siete u ocho para tener una estimación realista. Un módulo anunciado como de 40 W tiene aproximadamente la misma capacidad de corte que otro declarado honestamente como de 5 W óptico. Esta confusión hace que muchos usuarios copien parámetros de vídeos donde la máquina tenía cuatro veces más potencia real.</div>
-<h3>Longitud de onda y su importancia</h3>
-<p>Casi todos los láseres de diodo para grabado emiten en <strong>445 a 455 nm</strong>, es decir, azul. Algunos módulos especializados usan 1.064 nm (infrarrojo) o 808 nm. La longitud de onda determina qué materiales absorben la energía y cuáles la reflejan o la transmiten:</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Material</th><th>Absorción a 450 nm</th><th>Absorción a 10.600 nm (CO₂)</th></tr></thead>
-<tbody>
-<tr><td>Madera clara</td><td>Media-alta</td><td>Muy alta</td></tr>
-<tr><td>Madera oscura o teñida</td><td>Muy alta</td><td>Muy alta</td></tr>
-<tr><td>Acrílico transparente</td><td><strong>Casi nula</strong></td><td>Muy alta</td></tr>
-<tr><td>Acrílico negro</td><td>Alta</td><td>Muy alta</td></tr>
-<tr><td>Vidrio</td><td>Nula</td><td>Alta</td></tr>
-<tr><td>Metal desnudo</td><td>Muy baja</td><td>Baja</td></tr>
-<tr><td>Cuero natural</td><td>Alta</td><td>Muy alta</td></tr>
-</tbody>
-</table>
-</div>
-<p>De ahí sale la regla que más frustración evita: <strong>un láser de diodo azul no corta acrílico transparente ni marca vidrio directamente</strong>. No es cuestión de potencia ni de calibración; el material simplemente deja pasar esa longitud de onda.</p>
+<h2>Cuántos vatios tiene tu láser de verdad</h2>
+<figure class="article-img"><img src="potencia-optica-vs-electrica-laser-diodo.jpg" alt="Potencia eléctrica y óptica de los módulos xTool: 25 W dan 5, 40 dan 10, 84 dan 20 y 144 dan 40; un aviso de 20 W entregaba 5" loading="lazy" width="1600" height="900"><div class="caption">El divisor cambia de un módulo a otro. Pide el dato de potencia óptica.</div></figure>
+<p>La potencia <strong>óptica</strong> es la luz que llega a la pieza. La <strong>eléctrica</strong> es lo que consume el módulo, y muchos avisos muestran solo esa. Por eso un «láser de 20 W» puede cortar como uno de 5.</p>
+<p>No hay un divisor fijo. En los módulos de xTool va de 3,6 a 5. Busca en la ficha las palabras <em>optical power</em> u <em>output power</em>, y usa siempre ese número.</p>
+<p>En Mercado Libre Chile, las Sculpfun S30 se vieron en $569.990 con 5 W, $849.990 con 10 W y $1.290.990 con 20 W.</p>
 </section>
-<section id="densidad">
-<h2>La magnitud que realmente importa</h2>
-<p>Copiar «80 % de potencia y 1.000 mm/min» de un tutorial no funciona porque esos números solo tienen sentido junto con la potencia óptica de la máquina. La magnitud transferible entre equipos es la <strong>densidad de energía</strong>.</p>
-<h3>Energía lineal (para corte)</h3>
-<pre><code>E_lineal (J/mm) = P_óptica (W) / v (mm/s)
 
-Ejemplo: 5 W a 300 mm/min
-v = 300 / 60 = 5 mm/s
-E = 5 / 5 = 1,0 J/mm</code></pre>
-<h3>Densidad superficial de energía (para grabado)</h3>
-<pre><code>E_superficie (J/mm²) = P (W) / (v (mm/s) × separación (mm))
-
-Ejemplo: 5 W, 3.000 mm/min, 0,1 mm de separación
-v = 50 mm/s
-E = 5 / (50 × 0,1) = 1,0 J/mm²</code></pre>
-<div class="note"><strong>Utilidad práctica:</strong> si un compañero con un láser de 10 W óptico corta contrachapado de 3 mm a 400 mm/min, su energía lineal es 10 / 6,67 = 1,5 J/mm. Con tu módulo de 5 W necesitas 5 / v = 1,5, es decir v = 3,33 mm/s = <strong>200 mm/min</strong>. Ahora sí has trasladado un parámetro entre máquinas distintas con fundamento.</div>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Operación</th><th>Energía lineal orientativa</th><th>Observación</th></tr></thead>
-<tbody>
-<tr><td>Grabado superficial ligero</td><td>0,02 a 0,10 J/mm</td><td>Marca sin profundidad apreciable</td></tr>
-<tr><td>Grabado marcado</td><td>0,10 a 0,35 J/mm</td><td>Contraste alto, ligero relieve</td></tr>
-<tr><td>Grabado profundo</td><td>0,35 a 1,0 J/mm</td><td>Varias pasadas suele ser mejor</td></tr>
-<tr><td>Corte de 3 mm de contrachapado</td><td>1,2 a 2,0 J/mm</td><td>Depende mucho de la cola del contrachapado</td></tr>
-<tr><td>Corte de 6 mm de madera maciza</td><td>3,0 a 5,0 J/mm</td><td>Al límite de un módulo de 10 W</td></tr>
-</tbody>
-</table>
-</div>
-<p>Estos valores son puntos de partida, no recetas. La variabilidad entre lotes de un mismo material es sorprendentemente grande, sobre todo en contrachapado, donde el tipo de adhesivo cambia por completo el comportamiento.</p>
-</section>
 <section id="enfoque">
-<h2>Enfoque: el ajuste con más impacto</h2>
-<p>Antes de tocar la potencia hay que enfocar bien, porque el enfoque determina el tamaño del punto y con él la irradiancia, que escala con el cuadrado del diámetro.</p>
-<pre><code>Irradiancia (W/mm²) = P / área del punto
-
-Punto de 0,08 × 0,08 mm → área 0,0064 mm² → 5 W / 0,0064 = 781 W/mm²
-Punto de 0,20 × 0,20 mm → área 0,0400 mm² → 5 W / 0,0400 = 125 W/mm²</code></pre>
-<p>Un desenfoque que duplica el diámetro del punto <strong>divide la irradiancia por cuatro</strong>. Es la causa número uno de resultados irregulares y de la sensación de que «el láser ha perdido potencia».</p>
-<h3>Métodos de enfoque, del peor al mejor</h3>
+<h2>Primero, el enfoque</h2>
+<figure class="article-img"><img src="enfocar-laser-diodo-prueba-tabla-inclinada.jpg" alt="Prueba de enfoque con una tabla inclinada: la línea más fina marca el foco; a la derecha, la fuerza del haz baja de 781 a 195 vatios por milímetro cuadrado cuando el punto se ensancha al doble" loading="lazy" width="1600" height="900"><div class="caption">Si la línea más fina queda 12 mm más allá del centro, con una subida de 10 en 100, el cabezal va 1,2 mm más abajo.</div></figure>
+<p>Un punto el doble de ancho reparte la misma luz en cuatro veces más superficie. Ninguna matriz sirve si está fuera de foco.</p>
 <ol>
-<li><strong>Espaciador fijo del fabricante.</strong> Rápido y suficiente para empezar, pero ignora la tolerancia de tu módulo concreto y el grosor real del material.</li>
-<li><strong>Prueba de rampa.</strong> Graba una línea sobre una pieza inclinada un ángulo conocido; el punto donde la línea es más fina y oscura marca el foco. Precisión de unas dos décimas.</li>
-<li><strong>Matriz de altura.</strong> Graba cuadrados idénticos variando Z en pasos de 0,25 mm. El más oscuro y definido indica la altura óptima. Es el método más fiable y el que recomiendo.</li>
-<li><strong>Sonda automática</strong> si tu máquina la incorpora. Cómoda, pero conviene verificarla con una matriz al menos una vez.</li>
+<li>Levanta un extremo de una tabla 10 mm, con 100 mm entre apoyos.</li>
+<li>Enfoca como siempre en el centro y graba una línea de punta a punta.</li>
+<li>Busca dónde queda más fina y mide cuánto se corrió del centro.</li>
+<li>Corrige: <strong>distancia × 10 ÷ 100</strong>. Si está hacia el lado alto, baja el cabezal; si está hacia el bajo, súbelo.</li>
 </ol>
-<pre><code>; Matriz de altura de enfoque: 9 cuadrados variando Z
-G21 G90            ; milimetros, coordenadas absolutas
-G0 X10 Y10 Z10     ; posicion inicial, Z de partida
-M4 S0              ; modo laser dinamico, apagado
-
-; Repetir bloque cambiando Z de 10,0 a 12,0 en pasos de 0,25
-G0 X10 Y10
-M3 S200            ; 20 % de potencia con S maximo 1000
-G1 X20 F1200
-G1 Y20
-G1 X10
-G1 Y10
-M5                 ; apagar
-G0 Z0.25           ; subir un escalon (movimiento relativo si G91)</code></pre>
-<div class="warning">La distancia focal varía con el grosor de la pieza. Si calibras sobre una tabla de 3 mm y luego trabajas sobre una de 10 mm sin recalcular la altura, estarás desenfocado 7 mm, lo que en la práctica equivale a haber perdido tres cuartas partes de la potencia útil. Ajusta Z para cada grosor.</div>
-<h3>Punto rectangular y orientación</h3>
-<p>Los diodos multimodo producen un punto <strong>rectangular</strong>, típicamente de 0,06 × 0,10 mm, no circular. Eso significa que el ancho del corte depende de la dirección del movimiento: una línea horizontal y una vertical tendrán grosores distintos. En grabados de líneas finas conviene tenerlo en cuenta al orientar el diseño sobre la pieza.</p>
+<p>La distancia focal no cambia con el material. Lo que cambia es la altura de la superficie: vuelve a enfocar con cada grosor. Pasar de una tabla de 3 mm a una de 10 sin corregir deja menos del 2 % de la fuerza en el punto, según nuestro cálculo.</p>
 </section>
+
 <section id="matriz">
 <h2>La matriz de prueba, paso a paso</h2>
-<p>Este es el núcleo del método. Una matriz de prueba es una rejilla donde cada celda se graba con una combinación distinta de potencia y velocidad, permitiendo ver de un vistazo el comportamiento de un material en todo el rango útil.</p>
-<h3>Diseño de la matriz</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Parámetro</th><th>Recomendación</th><th>Motivo</th></tr></thead>
-<tbody>
-<tr><td>Tamaño de celda</td><td>8 × 8 mm o 10 × 10 mm</td><td>Suficiente para juzgar el resultado a simple vista</td></tr>
-<tr><td>Separación entre celdas</td><td>3 a 5 mm</td><td>Evita que el calor de una afecte a la vecina</td></tr>
-<tr><td>Número de celdas</td><td>5 × 5 hasta 8 × 8</td><td>Más allá cuesta comparar visualmente</td></tr>
-<tr><td>Eje horizontal</td><td>Velocidad, en progresión geométrica</td><td>Cubre más rango con menos celdas</td></tr>
-<tr><td>Eje vertical</td><td>Potencia, en progresión lineal</td><td>La respuesta a la potencia es más lineal</td></tr>
-<tr><td>Etiquetas</td><td>Grabadas en los márgenes</td><td>Sin etiquetas la matriz es inútil una semana después</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Rangos de partida para grabado</h3>
-<ul>
-<li><strong>Velocidad:</strong> 500, 1.000, 2.000, 4.000, 8.000 mm/min.</li>
-<li><strong>Potencia:</strong> 20 %, 40 %, 60 %, 80 %, 100 %.</li>
-<li><strong>Separación de líneas:</strong> fija en 0,10 mm para toda la matriz.</li>
-</ul>
-<h3>Rangos de partida para corte</h3>
-<ul>
-<li><strong>Velocidad:</strong> 100, 150, 250, 400, 600 mm/min.</li>
-<li><strong>Potencia:</strong> 60 %, 70 %, 80 %, 90 %, 100 %.</li>
-<li><strong>Pasadas:</strong> una sola en la primera matriz; si nada corta, repite con dos o tres.</li>
-</ul>
-<h3>Cómo leer los resultados</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Aspecto de la celda</th><th>Diagnóstico</th><th>Ajuste</th></tr></thead>
-<tbody>
-<tr><td>Apenas visible</td><td>Energía insuficiente</td><td>Subir potencia o bajar velocidad</td></tr>
-<tr><td>Marca limpia y uniforme</td><td>Zona útil</td><td>Anotar y afinar alrededor</td></tr>
-<tr><td>Bordes amarillentos o quemados</td><td>Exceso de energía o falta de aire</td><td>Bajar potencia; activar asistencia de aire</td></tr>
-<tr><td>Superficie carbonizada y hundida</td><td>Energía muy excesiva</td><td>Reducir a la mitad</td></tr>
-<tr><td>Marca irregular a lo largo de la celda</td><td>Enfoque incorrecto o holgura mecánica</td><td>Reenfocar; revisar correas y ruedas</td></tr>
-<tr><td>Bandas horizontales periódicas</td><td>Separación de líneas demasiado grande</td><td>Reducir a 0,08 o 0,06 mm</td></tr>
-</tbody>
-</table>
-</div>
-<div class="note">Guarda físicamente cada matriz con el material, el grosor, el proveedor y la fecha anotados en el reverso. Al cabo de un año tendrás un muestrario que vale más que cualquier tabla de internet, porque está hecho con tu máquina, tu enfoque y tus materiales reales.</div>
-</section>
-<section id="materiales">
-<h2>Parámetros por material</h2>
-<p>Valores de partida para un módulo de <strong>5 W ópticos a 450 nm</strong> con enfoque correcto y asistencia de aire. Ajusta proporcionalmente si tu potencia óptica difiere: con 10 W puedes duplicar la velocidad manteniendo el resultado.</p>
-<h3>Maderas</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Material</th><th>Operación</th><th>Potencia</th><th>Velocidad</th><th>Pasadas</th></tr></thead>
-<tbody>
-<tr><td>Contrachapado 3 mm</td><td>Corte</td><td>100 %</td><td>180 mm/min</td><td>2 a 3</td></tr>
-<tr><td>Contrachapado 3 mm</td><td>Grabado</td><td>30 %</td><td>3.000 mm/min</td><td>1</td></tr>
-<tr><td>MDF 3 mm</td><td>Corte</td><td>100 %</td><td>150 mm/min</td><td>3</td></tr>
-<tr><td>Pino macizo 6 mm</td><td>Corte</td><td>100 %</td><td>90 mm/min</td><td>4 a 5</td></tr>
-<tr><td>Balsa 3 mm</td><td>Corte</td><td>70 %</td><td>500 mm/min</td><td>1</td></tr>
-<tr><td>Bambú</td><td>Grabado</td><td>45 %</td><td>2.500 mm/min</td><td>1</td></tr>
-<tr><td>Roble</td><td>Grabado</td><td>40 %</td><td>2.000 mm/min</td><td>1</td></tr>
-</tbody>
-</table>
-</div>
-<h3>Plásticos</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Material</th><th>Operación</th><th>Potencia</th><th>Velocidad</th><th>Nota</th></tr></thead>
-<tbody>
-<tr><td>Acrílico negro 3 mm</td><td>Corte</td><td>100 %</td><td>120 mm/min</td><td>3 pasadas; bordes menos pulidos que con CO₂</td></tr>
-<tr><td>Acrílico transparente</td><td>—</td><td>—</td><td>—</td><td><strong>No procesable</strong> con diodo azul</td></tr>
-<tr><td>Acrílico transparente pintado por detrás</td><td>Grabado</td><td>60 %</td><td>1.500 mm/min</td><td>Se graba la pintura, no el acrílico</td></tr>
-<tr><td>Delrin (POM) negro</td><td>Corte</td><td>100 %</td><td>100 mm/min</td><td>Humos irritantes; extracción obligatoria</td></tr>
-<tr><td>PET / PETG</td><td>Grabado</td><td>25 %</td><td>4.000 mm/min</td><td>Se deforma con facilidad</td></tr>
-<tr><td>PVC y vinilo</td><td>—</td><td>—</td><td>—</td><td><strong>PROHIBIDO: libera cloro</strong></td></tr>
-<tr><td>Policarbonato</td><td>—</td><td>—</td><td>—</td><td>Se amarillea y arde; no recomendable</td></tr>
-</tbody>
-</table>
-</div>
-<div class="warning">Nunca proceses PVC, vinilo, cuero sintético con base de PVC ni cloruro de polivinilideno. Al descomponerse liberan cloruro de hidrógeno, que forma ácido clorhídrico con la humedad del aire: corroe los rieles, los rodamientos y la electrónica de la máquina en semanas, y es gravemente tóxico por inhalación. Ante la duda sobre un plástico, la prueba del cable de cobre incandescente, que produce llama verde en presencia de cloro, permite identificarlo antes de arriesgarse.</div>
-<h3>Otros materiales</h3>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Material</th><th>Operación</th><th>Potencia</th><th>Velocidad</th><th>Nota</th></tr></thead>
-<tbody>
-<tr><td>Cuero natural 2 mm</td><td>Corte</td><td>100 %</td><td>200 mm/min</td><td>2 pasadas; olor intenso</td></tr>
-<tr><td>Cuero natural</td><td>Grabado</td><td>35 %</td><td>2.500 mm/min</td><td>Contraste excelente</td></tr>
-<tr><td>Cartón 2 mm</td><td>Corte</td><td>80 %</td><td>400 mm/min</td><td>Riesgo de ignición: no dejar sin vigilancia</td></tr>
-<tr><td>Papel Kraft</td><td>Corte</td><td>40 %</td><td>1.500 mm/min</td><td>Muy propenso a arder</td></tr>
-<tr><td>Corcho 3 mm</td><td>Corte</td><td>90 %</td><td>250 mm/min</td><td>2 pasadas</td></tr>
-<tr><td>Fieltro de lana</td><td>Corte</td><td>60 %</td><td>600 mm/min</td><td>El sintético funde en lugar de cortar</td></tr>
-<tr><td>Acero inoxidable</td><td>Marcado</td><td>100 %</td><td>200 mm/min</td><td>Solo con spray de marcado tipo molibdeno</td></tr>
-<tr><td>Aluminio anodizado</td><td>Marcado</td><td>100 %</td><td>400 mm/min</td><td>Blanquea el anodizado; no graba el metal</td></tr>
-<tr><td>Vidrio</td><td>Marcado</td><td>100 %</td><td>300 mm/min</td><td>Requiere capa sacrificial de pintura o papel húmedo</td></tr>
-<tr><td>Piedra y pizarra</td><td>Grabado</td><td>100 %</td><td>800 mm/min</td><td>Resultado muy dependiente del tipo de piedra</td></tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="tecnicas">
-<h2>Pasadas múltiples y asistencia de aire</h2>
-<h3>Por qué varias pasadas rápidas superan a una lenta</h3>
-<p>Con la misma energía total, repartirla en varias pasadas rápidas casi siempre da mejor resultado que concentrarla en una lenta. Los motivos son físicos:</p>
-<ul>
-<li><strong>Menos calor acumulado</strong> en cada punto, lo que reduce la zona afectada térmicamente y el ennegrecimiento del borde.</li>
-<li><strong>El humo y los residuos se evacúan</strong> entre pasadas, en lugar de absorber el haz de la propia pasada.</li>
-<li><strong>El corte se profundiza progresivamente</strong> y el haz mantiene mejor su enfoque relativo dentro de la ranura.</li>
-<li><strong>Menor riesgo de ignición</strong>, porque el material no permanece tanto tiempo bajo el haz.</li>
-</ul>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Estrategia</th><th>Ancho de la ranura</th><th>Ennegrecimiento del borde</th><th>Tiempo total</th></tr></thead>
-<tbody>
-<tr><td>1 pasada a 100 mm/min</td><td>0,35 mm</td><td>Alto</td><td>Referencia</td></tr>
-<tr><td>2 pasadas a 200 mm/min</td><td>0,25 mm</td><td>Medio</td><td>Similar</td></tr>
-<tr><td>4 pasadas a 400 mm/min</td><td>0,20 mm</td><td>Bajo</td><td>Similar</td></tr>
-<tr><td>6 pasadas a 600 mm/min</td><td>0,18 mm</td><td>Muy bajo</td><td>Algo mayor por aceleraciones</td></tr>
-</tbody>
-</table>
-</div>
-<p>El límite práctico está en torno a cuatro o seis pasadas: por encima, el tiempo perdido en aceleraciones y deceleraciones en los extremos empieza a dominar.</p>
-<h3>Asistencia de aire</h3>
-<p>Es la mejora más rentable que se le puede hacer a un láser de diodo, y muchos usuarios la descubren tarde. Un chorro de aire dirigido al punto de corte hace tres cosas simultáneamente:</p>
+<figure class="article-img"><img src="matriz-de-prueba-laser-potencia-velocidad.jpg" alt="Matriz de 25 cuadros con potencia de 20 a 100 % y velocidad de 1.000 a 6.000 mm/min; cada cuadro muestra su energía y los útiles están entre 0,4 y 1,0 julios por milímetro cuadrado" loading="lazy" width="1600" height="900"><div class="caption">Los tonos son simulados. Tus límites los define tu propia prueba.</div></figure>
 <ol>
-<li><strong>Aparta el humo</strong> del camino del haz. El humo absorbe luz azul con notable eficacia; sin aire puedes estar perdiendo un 20 a 30 % de la potencia útil.</li>
-<li><strong>Enfría el borde</strong> del corte, reduciendo la carbonización y el amarilleo.</li>
-<li><strong>Protege la lente</strong> del hollín, que de otro modo se deposita y degrada la potencia progresivamente.</li>
+<li>Usa un retazo del <strong>mismo material, grosor y proveedor</strong>.</li>
+<li>Fija el intervalo entre líneas en 0,1 mm.</li>
+<li>Pon la potencia en una dirección, de 20 a 100 %, y la velocidad en la otra, de 1.000 a 6.000 mm/min.</li>
+<li>Limpia el humo con un paño húmedo antes de juzgar.</li>
+<li>Elige un cuadro, anota sus números y guarda la muestra con la fecha.</li>
 </ol>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Fuente de aire</th><th>Caudal</th><th>Ruido</th><th>Idoneidad</th></tr></thead>
-<tbody>
-<tr><td>Bomba de acuario de 5 W</td><td>3 a 5 L/min</td><td>Bajo</td><td>Insuficiente para cortar; sirve para grabar</td></tr>
-<tr><td>Bomba de acuario de 20 W</td><td>15 a 30 L/min</td><td>Medio</td><td>Buena para la mayoría de usos</td></tr>
-<tr><td>Compresor con calderín y regulador</td><td>Regulable</td><td>Alto al cargar</td><td>Óptimo: presión constante y regulable</td></tr>
-<tr><td>Ventilador de PC redirigido</td><td>Alto volumen, baja presión</td><td>Bajo</td><td>No sirve: falta presión en el punto</td></tr>
-</tbody>
-</table>
-</div>
-<div class="note">Con la asistencia de aire activada tendrás que <strong>recalibrar</strong>: la potencia efectiva sube y los parámetros anteriores producirán cortes más agresivos. No es un accesorio neutro, es un cambio de proceso.</div>
-<h3>Limpieza de la lente</h3>
-<p>Una lente sucia es la explicación más frecuente de «mi láser ya no corta como antes». Revísala cada 8 a 10 horas de trabajo, límpiala con alcohol isopropílico de 99 % y un bastoncillo sin pelusa, siempre con el módulo frío y desconectado. Una película de hollín invisible a simple vista puede recortar un 30 % de la potencia.</p>
-</section>
-<section id="seguridad">
-<h2>Seguridad: lo que no es negociable</h2>
-<p>Un módulo de 5 W ópticos concentrado en un punto de 0,08 mm produce cerca de 800 W/mm². Es más que suficiente para causar daño ocular permanente en un tiempo de exposición menor que el reflejo de parpadeo.</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Medida</th><th>Requisito concreto</th><th>¿Negociable?</th></tr></thead>
-<tbody>
-<tr><td>Gafas de protección</td><td>Certificadas EN 207 u OD 5+ para 400 a 470 nm</td><td>No</td></tr>
-<tr><td>Cerramiento</td><td>Paneles opacos o de acrílico naranja específico para láser</td><td>No, si hay terceros cerca</td></tr>
-<tr><td>Extracción de humos</td><td>Conducto al exterior o filtro de carbón activo</td><td>No</td></tr>
-<tr><td>Extintor</td><td>Clase ABC accesible en menos de tres segundos</td><td>No</td></tr>
-<tr><td>Supervisión</td><td>Presencia durante todo el trabajo</td><td>No</td></tr>
-<tr><td>Detector de humo</td><td>En el mismo recinto</td><td>Muy recomendable</td></tr>
-<tr><td>Superficie de trabajo</td><td>Rejilla metálica o panal de aluminio</td><td>Recomendable</td></tr>
-</tbody>
-</table>
-</div>
-<div class="warning">Las gafas de color naranja genéricas que acompañan a muchas máquinas económicas <strong>no son equipo de protección</strong>: reducen el deslumbramiento pero no garantizan la densidad óptica necesaria a la longitud de onda del equipo. Compra gafas con marcado EN 207 que indiquen explícitamente el rango de longitud de onda y el número de escala. Cuestan entre treinta y ochenta dólares, una fracción del valor de tu visión.</div>
-<h3>Los humos</h3>
-<p>La combustión de madera, cuero o acrílico genera partículas finas, monóxido de carbono y compuestos orgánicos volátiles. Un ventilador que empuja el humo hacia la habitación no es extracción: es redistribución. La instalación correcta lleva el conducto al exterior o pasa por un filtro combinado de partículas y carbón activo con caudal suficiente para renovar el volumen del cerramiento varias veces por minuto.</p>
-<h3>Antes de cada trabajo</h3>
-<ol>
-<li>Verificar que el material no contiene cloro ni es desconocido.</li>
-<li>Comprobar el enfoque para el grosor concreto de la pieza.</li>
-<li>Confirmar que la extracción está encendida y que el aire de asistencia fluye.</li>
-<li>Ejecutar el recorrido del marco con el láser apagado o a potencia mínima, para verificar los límites.</li>
-<li>Ponerse las gafas antes de iniciar, no después.</li>
-</ol>
-</section>
-<section id="conclusion">
-<h2>Conclusión</h2>
-<p>Calibrar un láser de diodo no consiste en encontrar el número mágico, sino en construir un procedimiento repetible. Los tres pilares son siempre los mismos: <strong>conocer la potencia óptica real de tu módulo</strong>, <strong>enfocar con una matriz de altura para cada grosor de material</strong> y <strong>ejecutar una matriz de potencia contra velocidad para cada material nuevo</strong>.</p>
-<p>Con esos tres hábitos, las tablas de este artículo dejan de ser recetas y se convierten en puntos de partida que ajustas en veinte minutos. Y si razonas en términos de energía lineal en julios por milímetro en lugar de porcentajes de potencia, podrás trasladar parámetros entre máquinas distintas con fundamento en lugar de por ensayo y error.</p>
-<p>Dos inversiones cambian el resultado más que cualquier ajuste de software: <strong>asistencia de aire con presión suficiente</strong> y <strong>gafas certificadas EN 207</strong>. La primera mejora todos tus cortes de forma inmediata; la segunda es la única que no admite alternativa.</p>
+<p>LightBurn trae esta prueba en <em>Laser Tools → Material Test</em>. Para <strong>cortar</strong>, deja la potencia al 100 % y cambia la velocidad y el número de pasadas. Sirven los cuadros que caen solos.</p>
+<div class="note pack-callout"><strong>¿No usas LightBurn?</strong> El <a href="/producto-digital/pack-calibrar-laser-diodo">Pack Calibrar Láser de Diodo</a> crea esta matriz en G-code para tu máquina, con las de corte, foco, intervalo y kerf. Vale <span data-price-slug="pack-calibrar-laser-diodo">$7.990</span>.</div>
 </section>
 
+<section id="densidad">
+<h2>Cómo copiar parámetros de otra máquina</h2>
+<figure class="article-img"><img src="energia-corte-laser-julios-por-milimetro.jpg" alt="Energía para cortar tilo según xTool: entre 2,0 y 2,9 julios por milímetro en 3 mm, 4 a 5 en 6 mm y 6,7 en 10 mm; ejemplo de traslado de 10 W a 5 W" loading="lazy" width="1600" height="900"><div class="caption">Cálculo propio con velocidades publicadas por xTool para el modelo S1.</div></figure>
+<p>«80 % a 1.000 mm/min» no dice nada sin los vatios. Lo que se traslada es la <strong>energía</strong>:</p>
+<div class="note"><strong>Corte:</strong> J/mm = vatios ópticos ÷ (mm/min ÷ 60) × pasadas.<br><strong>Grabado:</strong> J/mm² = lo mismo, dividido por el intervalo en mm.</div>
+<p>En los datos de xTool, tres potencias distintas necesitan casi la misma energía para el mismo tilo: cerca de 0,7 a 0,95 J/mm por cada milímetro de espesor. Es el mejor caso. Otras tablas piden hasta el triple, según la cola, el aire y el foco.</p>
+</section>
+
+<section id="materiales">
+<h2>Parámetros por material para partir</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Material</th><th>Grabar con 10 W</th><th>Cortar con 10 W al 100 %</th><th>Ojo con</th></tr></thead>
+<tbody>
+<tr><td><strong>Contrachapado de tilo o álamo, 3 mm</strong></td><td>35 % a 3.000</td><td>2 pasadas a 300</td><td>Parte con este</td></tr>
+<tr><td><strong>Contrachapado de abedul, 3 mm</strong></td><td>35 % a 3.000</td><td>3 pasadas a 300</td><td>La cola cambia por lote</td></tr>
+<tr><td><strong>MDF, 3 mm</strong></td><td>23 % a 3.000</td><td>2 pasadas a 270</td><td>Humo fino con formaldehído</td></tr>
+<tr><td><strong>Roble o arce</strong></td><td>60 % a 3.000</td><td>—</td><td>La veta marca disparejo</td></tr>
+<tr><td><strong>Cuero curtido vegetal, 2 mm</strong></td><td>23 % a 3.000</td><td>2 pasadas a 440</td><td>Nunca curtido al cromo</td></tr>
+<tr><td><strong>Cartón, 2 mm</strong></td><td>13 % a 3.000</td><td>1 pasada a 670</td><td>Prende muy fácil</td></tr>
+<tr><td><strong>Acrílico negro colado, 3 mm</strong></td><td>50 % a 3.000</td><td>3 pasadas a 260</td><td>El transparente no se corta</td></tr>
+<tr><td><strong>Pizarra</strong></td><td>80 % a 3.000</td><td>—</td><td>Queda gris claro</td></tr>
+<tr><td><strong>Aluminio anodizado negro</strong></td><td>90 % a 3.000</td><td>—</td><td>Solo aclara la capa</td></tr>
+</tbody>
+</table>
+</div>
+<p>Velocidades en mm/min, con intervalo de 0,1 mm y aire al cortar. Son el punto medio de rangos que calculamos con tablas públicas, no pruebas nuestras. <strong>Con 5 W, usa la mitad de la velocidad; con 20 W, el doble.</strong></p>
+<p>El <strong>acero inoxidable</strong> se marca con spray. Con módulos potentes también se puede oscurecer sin él: Snapmaker muestra colores con 40 W. El <strong>vidrio</strong> y el <strong>acrílico transparente</strong> dejan pasar la luz azul, así que solo marcas una capa puesta encima.</p>
+</section>
+
+<section id="codigo">
+<h2>Un G-code corto para probar potencia</h2>
+<p>Cinco líneas, de 20 a 100 %. Sirve para máquinas con GRBL 1.1 y es una forma rápida de ver si la escala de potencia funciona.</p>
+<pre><code>; 5 lineas de 40 mm: 20, 40, 60, 80 y 100 % de potencia
+; GRBL 1.1 con $32=1 y $30=1000. Origen: abajo a la izquierda
+G21 G90
+M4 S0
+G0 X0 Y0 S0
+G1 X40 Y0 F1500 S200
+G0 X0 Y5 S0
+G1 X40 Y5 S400
+G0 X0 Y10 S0
+G1 X40 Y10 S600
+G0 X0 Y15 S0
+G1 X40 Y15 S800
+G0 X0 Y20 S0
+G1 X40 Y20 S1000
+M5
+G0 X0 Y0
+M2</code></pre>
+<p>Antes, escribe <code>$$</code> en la consola. <code>$32</code> debe ser 1 y <code>$30</code>, el mismo S máximo de tu programa. Si <code>$30</code> es 1000 y tu programa solo manda hasta 255, el «100 %» sale a un cuarto de la potencia.</p>
+<figure class="article-img"><img src="m3-m4-laser-grbl-diferencia.jpg" alt="Energía a lo largo de una línea de 20 mm: con M3 las puntas reciben seis veces más que el centro; con M4 es pareja" loading="lazy" width="1600" height="900"><div class="caption">Cálculo propio, comprobado en el simulador de GRBL 1.1h.</div></figure>
+<p><strong>M4</strong> baja la luz cuando el cabezal frena; <strong>M3</strong> la deja fija y quema las puntas. Usa M4 para casi todo. Y no pidas más velocidad de la que tu máquina alcanza: con M4, la potencia también baja.</p>
+</section>
+
+<section id="tecnicas">
+<h2>Pasadas y asistencia de aire</h2>
+<ul>
+<li><strong>Pasadas:</strong> una sola, ultra lenta, suele dejar más carbón. Parte con dos o tres a velocidad media y compáralas en la matriz. No hay una regla que sirva siempre.</li>
+<li><strong>Aire:</strong> fuerte al cortar, suave al grabar. Aparta el humo, enfría el borde y baja el riesgo de fuego. Si lo agregas, repite la matriz.</li>
+<li><strong>Lente:</strong> si antes cortaba y ahora no, límpialo con el equipo frío y desenchufado, como diga el manual.</li>
+</ul>
+</section>
+
+<section id="prohibidos">
+<h2>Lo que nunca debes cortar</h2>
+<div class="warning"><strong>PVC, vinilo, cuero sintético, cuero curtido al cromo, ABS, policarbonato, fibra de vidrio, placas de circuito, resina epóxica, teflón y Delrin (POM).</strong> Sueltan gases tóxicos o corrosivos, o se prenden. Si no sabes qué es, no lo cortes.</div>
+<p>Tampoco quemes una muestra con un alambre de cobre para ver si es PVC: la prueba suelta justo el gas que quieres evitar. Pide la ficha técnica.</p>
+</section>
+
+<section id="seguridad">
+<h2>Gafas, humo y fuego</h2>
+<ul>
+<li><strong>Gafas:</strong> deben traer impreso el rango en nanómetros, la letra D y un nivel LB. Ojo: hay gafas a la venta en Chile rotuladas de 316 a 450 nm, y xTool declara 455 ± 5 nm para sus módulos. Busca un rango que pase de 460.</li>
+<li><strong>Norma:</strong> la EN 207 tiene reemplazo, la EN ISO 19818-1. Aún verás ambas. El color naranja, sin números, no prueba nada.</li>
+<li><strong>Humo:</strong> extracción con salida al exterior. Lo explicamos en <a href="/blog/extraccion-de-humos-y-seguridad-ocular-en-grabado-laser">extracción de humos y seguridad ocular</a>.</li>
+<li><strong>Fuego:</strong> no dejes la máquina sola; una cámara no cuenta. Ten agua en rociador para una llama chica y un extintor. LightBurn usa los de CO₂ porque no dañan el equipo.</li>
+</ul>
+</section>
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Por qué mi láser de diodo no corta acrílico transparente?</summary><p>Porque el acrílico transparente no absorbe la longitud de onda azul de cuatrocientos cincuenta nanómetros: la deja pasar prácticamente sin interacción, igual que el vidrio deja pasar la luz visible. No es un problema de potencia ni de calibración, y aumentar los vatios no lo resuelve. Las alternativas son usar acrílico negro o de colores oscuros, que sí absorben, aplicar una capa sacrificial de pintura o cinta de carrocero por la cara superior, o recurrir a un láser de dióxido de carbono, cuya longitud de onda de diez mil seiscientos nanómetros es absorbida por todos los acrílicos.</p></details>
-<details><summary>¿Cómo sé la potencia óptica real de mi módulo láser?</summary><p>Si el fabricante no la declara explícitamente como potencia óptica o de salida, divide la cifra anunciada entre siete u ocho: un módulo vendido como de cuarenta vatios entrega en torno a cinco vatios ópticos. Para medirla de verdad necesitas un medidor de potencia láser, un instrumento que ronda los cien a trescientos dólares en versiones básicas. Una alternativa indirecta es comparar tu capacidad de corte con la de un módulo de potencia óptica conocida sobre el mismo material y grosor: si necesitas el doble de pasadas, tienes aproximadamente la mitad de potencia.</p></details>
-<details><summary>¿Es mejor una pasada lenta o varias pasadas rápidas?</summary><p>Varias pasadas rápidas en casi todos los casos. Con la misma energía total, repartirla reduce el calor acumulado en cada punto, disminuye la zona afectada térmicamente y produce bordes mucho más limpios. Además el humo se evacúa entre pasadas en lugar de absorber el haz, y el riesgo de ignición baja notablemente. El punto de equilibrio suele estar entre tres y cinco pasadas: más allá, el tiempo perdido en las aceleraciones de los extremos empieza a dominar sobre el beneficio.</p></details>
-<details><summary>¿Qué materiales no debo cortar nunca con láser?</summary><p>Cualquier material que contenga cloro está terminantemente prohibido: PVC, vinilo, cuero sintético con base de PVC y cloruro de polivinilideno. Al descomponerse liberan cloruro de hidrógeno que forma ácido clorhídrico con la humedad, corroe la mecánica y la electrónica de la máquina en semanas y es gravemente tóxico por inhalación. Tampoco conviene procesar policarbonato, que se amarillea y arde, ni fibra de vidrio o materiales con resinas epoxi, que emiten humos peligrosos, ni ABS, que produce cianuro de hidrógeno. Ante un plástico desconocido, no lo pongas en la máquina.</p></details>
-<details><summary>¿Cada cuánto debo recalibrar los parámetros?</summary><p>Recalibra siempre que cambies de material, de proveedor o incluso de lote, porque la variabilidad del contrachapado y del MDF es notable según el adhesivo empleado. También al modificar el enfoque, al añadir o quitar la asistencia de aire, y tras limpiar la lente si estaba muy sucia. Como rutina de mantenimiento, ejecuta una matriz de referencia sobre un material patrón cada cincuenta horas de trabajo: si los resultados se han desplazado, es señal de que la lente está sucia o de que el diodo ha perdido potencia por envejecimiento.</p></details>
-<details><summary>¿Sirven las gafas naranjas que vienen con la máquina?</summary><p>En general no. Las gafas genéricas que acompañan a las máquinas económicas reducen el deslumbramiento pero rara vez garantizan la densidad óptica necesaria a la longitud de onda del equipo, y casi nunca llevan certificación verificable. Necesitas gafas con marcado EN 207 que indiquen de forma explícita el rango de longitud de onda protegido, que debe cubrir de cuatrocientos a cuatrocientos setenta nanómetros para un diodo azul, y el número de escala correspondiente. Cuestan entre treinta y ochenta dólares y son la única protección real frente a un daño retiniano que ocurre en menos tiempo del que tarda el parpadeo reflejo.</p></details>
-</div>
+<details><summary>¿Qué potencia y velocidad uso para grabar madera?</summary><p>Con 10 W ópticos, parte al 35 % y 3.000 mm/min, con 0,1 mm entre líneas. Con 5 W, usa la misma potencia a 1.500 mm/min. Después haz una matriz: la madera, la cola y el foco cambian el resultado hasta tres veces.</p></details>
+<details><summary>¿Por qué mi láser de diodo no corta?</summary><p>Revisa en este orden: lente sucio, foco, aire y escala de potencia ($30 igual al S máximo del programa). Si todo está bien, prueba con contrachapado de tilo o álamo. Algunas colas oscuras frenan el haz azul, y el acrílico transparente lo deja pasar.</p></details>
+<details><summary>¿Cómo sé la potencia óptica de mi láser?</summary><p>Búscala en la ficha como «optical power» u «output power». Si solo aparece potencia eléctrica o «machine power», pídele el dato al vendedor. No la calcules con un divisor fijo: en módulos conocidos va de 3,6 a 6.</p></details>
+<details><summary>¿Es mejor M3 o M4 en GRBL?</summary><p>M4 para casi todo. Ajusta la luz a la velocidad y evita que se quemen esquinas y bordes. Necesita GRBL 1.1 con $32=1. M3 mantiene la potencia fija: sirve para encuadrar con luz mínima.</p></details>
+<details><summary>¿Cada cuánto hay que recalibrar?</summary><p>Vuelve a enfocar cada vez que cambies el grosor. Repite la matriz cuando cambies de material, proveedor, aire o lente. Si nada cambió y corta peor, limpia el lente antes de tocar los números.</p></details>
+<details><summary>¿Sirven las gafas que vienen con la máquina?</summary><p>Solo si traen impreso un rango que incluya la longitud de onda de tu láser, la letra D, un nivel LB y el fabricante. Si son plástico de color sin números, no las uses como protección.</p></details></div>
 </section>
 
-
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. El código y las conexiones son referenciales y deben adaptarse y probarse con tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. No probamos estos valores en un láser real: son cálculos nuestros con datos publicados. El G-code se revisó en el simulador de GRBL. Haz la primera prueba en un retazo y sin dejar la máquina sola. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -657,16 +467,28 @@ G0 Z0.25           ; subir un escalon (movimiento relativo si G91)</code></pre>
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Normas de seguridad láser y documentación técnica de fabricantes. Verifica siempre la certificación concreta de tu equipo de protección ocular.</p>
+<p style="font-size:.9rem;color:#57534a;">Las energías por material, el desenfoque y la comparación entre M3 y M4 son cálculos propios. Los precios se vieron en diciembre de 2026 y cambian seguido.</p>
 <ul>
-<li><a href="https://webstore.iec.ch/publication/3587" target="_blank" rel="noopener noreferrer">IEC 60825-1 — Seguridad de los productos láser: clasificación y requisitos</a></li>
-<li><a href="https://www.en-standard.eu/bs-en-207-2017-personal-eye-protection-equipment-filters-and-eye-protectors-against-laser-radiation-laser-eye-protectors/" target="_blank" rel="noopener noreferrer">EN 207 — Protección individual de los ojos frente a la radiación láser</a></li>
-<li><a href="https://www.osha.gov/laser-hazards" target="_blank" rel="noopener noreferrer">OSHA — Laser Hazards, Safety and Health Topics</a></li>
-<li><a href="https://docs.lightburnsoftware.com/" target="_blank" rel="noopener noreferrer">LightBurn Software — Documentación oficial de parámetros y pruebas de material</a></li>
-<li><a href="https://www.lia.org/resources/laser-safety-information" target="_blank" rel="noopener noreferrer">Laser Institute of America — ANSI Z136.1 Safe Use of Lasers</a></li>
-<li><a href="https://www.cdc.gov/niosh/docs/hazardcontrol/hc11.html" target="_blank" rel="noopener noreferrer">NIOSH — Control of Smoke From Laser/Electric Arc Surgical Procedures</a></li>
+<li><a href="https://github.com/gnea/grbl/wiki/Grbl-v1.1-Laser-Mode" target="_blank" rel="noopener noreferrer">GRBL 1.1 — Modo láser: M3, M4 y $32 (en inglés)</a></li>
+<li><a href="https://docs.lightburnsoftware.com/2.1/Reference/MaterialTest/" target="_blank" rel="noopener noreferrer">LightBurn — Prueba de material (en inglés)</a></li>
+<li><a href="https://docs.lightburnsoftware.com/FocusTest.html" target="_blank" rel="noopener noreferrer">LightBurn — Prueba de enfoque (en inglés)</a></li>
+<li><a href="https://docs.lightburnsoftware.com/Tools/IntervalTest.html" target="_blank" rel="noopener noreferrer">LightBurn — Prueba de intervalo (en inglés)</a></li>
+<li><a href="https://docs.lightburnsoftware.com/2.1/Safety/FireSafety/" target="_blank" rel="noopener noreferrer">LightBurn — Seguridad contra incendios (en inglés)</a></li>
+<li><a href="https://uk.xtool.com/collections/s1-collection/products/xtool-s1-laser-cutter" target="_blank" rel="noopener noreferrer">xTool — Velocidades de corte del S1 (en inglés)</a></li>
+<li><a href="https://uk.xtool.com/collections/machine/products/d1-pro-5w-laser-machine-40w-laser-module" target="_blank" rel="noopener noreferrer">xTool — Potencia eléctrica y óptica del D1 Pro (en inglés)</a></li>
+<li><a href="https://support.xtool.com/article/428" target="_blank" rel="noopener noreferrer">xTool — Potencia real frente al Ortur Laser Master 2 (en inglés)</a></li>
+<li><a href="https://photo2vector.com/blog/diode-laser-settings-chart" target="_blank" rel="noopener noreferrer">Photo2Vector — Tabla de parámetros de 5 a 40 W (en inglés)</a></li>
+<li><a href="https://plygroundstudio.com/en/blog/plywood-laser-cutting-settings/" target="_blank" rel="noopener noreferrer">Plyground Studio — Corte de contrachapado (en inglés)</a></li>
+<li><a href="https://ehs.stanford.edu/wp-content/uploads/Laser-Cutters-Safety-Guidance.pdf" target="_blank" rel="noopener noreferrer">Stanford — Guía de seguridad para cortadoras láser (en inglés)</a></li>
+<li><a href="https://www.colorado.edu/ehs/laboratory-research-safety/laser-safety/laser-cutters" target="_blank" rel="noopener noreferrer">Universidad de Colorado — Materiales prohibidos (en inglés)</a></li>
+<li><a href="https://cloud.wikis.utexas.edu/wiki/x/6wN8B" target="_blank" rel="noopener noreferrer">Universidad de Texas — Materiales prohibidos y sus gases (en inglés)</a></li>
+<li><a href="https://www.uibk.ac.at/en/exphys/research/quantumoptics/laser-goggle-calculator/tutorial/" target="_blank" rel="noopener noreferrer">Universidad de Innsbruck — Cómo elegir gafas según EN 207 (en inglés)</a></li>
+<li><a href="https://www.iso.org/standard/74268.html" target="_blank" rel="noopener noreferrer">ISO 19818-1:2021 — Protección ocular contra láser (en inglés)</a></li>
+<li><a href="https://www.lideart.cl/producto/2257/110/xtool-gafas-de-seguridad-laser-316nm-450nm-900nm-108" target="_blank" rel="noopener noreferrer">Lideart — Gafas de 316 a 450 nm a la venta en Chile</a></li>
+<li><a href="https://blog.snapmaker.com/blog/color-laser-marking-on-stainless-steel/" target="_blank" rel="noopener noreferrer">Snapmaker — Color en acero inoxidable con 40 W (en inglés)</a></li>
+<li><a href="https://listado.mercadolibre.cl/maquina-grabadora-laser" target="_blank" rel="noopener noreferrer">Mercado Libre Chile — Precios de grabadoras láser</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 26 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -730,6 +552,7 @@ G0 Z0.25           ; subir un escalon (movimiento relativo si G91)</code></pre>
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
