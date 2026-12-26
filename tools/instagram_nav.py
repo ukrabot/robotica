@@ -30,6 +30,7 @@ CSS = '''<style id="ig-css">
 .ig-link svg{flex:none}
 @media (max-width:1000px){.ig-link{width:38px;padding:0;justify-content:center;margin-left:12px}.ig-txt{display:none}.nav-inner .nav-links{gap:14px}}
 @media (max-width:760px){.ig-link{width:44px;height:44px;border-radius:12px;margin-left:auto;margin-right:8px}.ig-link~.ukr-cart-link{margin-left:0}}
+@media (min-width:761px) and (max-width:860px){.nav-inner{flex-wrap:nowrap;gap:10px;padding-left:16px;padding-right:16px}.nav-inner .nav-links{gap:11px;flex-wrap:nowrap}.nav-inner .nav-links a{font-size:.76rem;letter-spacing:0;white-space:nowrap}.ig-link{margin-left:4px}}
 @media (prefers-reduced-motion:reduce){.ig-link{transition:none}}
 </style>
 '''

@@ -122,6 +122,42 @@ page = f'''<!DOCTYPE html>
 open('productos-digitales.html', 'w', encoding='utf-8').write(page)
 print('ok productos-digitales.html', len(page))
 
+# ---------------------------------------------------------------- /productos-ia: los packs con "ia": true
+ia = [(p, c) for p, c in zip(products, cards) if p.get('ia')][::-1]   # el más nuevo primero
+IA_URL = 'https://www.ukrabot.cl/productos-ia'
+IA_DESC = 'Packs de inteligencia artificial para usar en tu computador: quitar fondos, transcribir audio, crear imágenes, chatear sin internet y atender WhatsApp.'
+ia_ld = {"@context": "https://schema.org", "@graph": [
+    {"@type": "CollectionPage", "name": "Productos IA", "url": IA_URL, "description": IA_DESC, "inLanguage": "es-CL",
+     "mainEntity": {"@type": "ItemList", "numberOfItems": len(ia), "itemListElement": [
+         {"@type": "ListItem", "position": i, "name": p['name'].split(':')[0].strip(), "url": 'https://www.ukrabot.cl' + p['url']}
+         for i, (p, _) in enumerate(ia, 1)]}},
+    {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.ukrabot.cl/"},
+        {"@type": "ListItem", "position": 2, "name": "Productos IA", "item": IA_URL}]}]}
+swap = [
+    ('<a href="/productos-digitales" aria-current="page">', '<a href="/productos-digitales">'),
+    ('<a href="/productos-ia">', '<a href="/productos-ia" aria-current="page">'),
+    (chr(10).join(cards), chr(10).join(c for _, c in ia)),
+    ('<div class="dp-eyebrow">Tienda digital</div>', '<div class="dp-eyebrow">Inteligencia artificial</div>'),
+    ('<h1>Productos digitales</h1>', '<h1>Productos IA</h1>'),
+    ('Planillas, guías y herramientas para tus proyectos de electrónica y movilidad eléctrica. Pagas en línea y descargas al instante.',
+     'Herramientas de inteligencia artificial listas para usar, con su guía paso a paso. La mayoría trabaja en tu propio computador, sin mensualidad.'),
+    ('<title>Productos digitales: planillas y guías descargables | ukrabot.cl</title>', '<title>Productos de Inteligencia Artificial para tu PC | ukrabot.cl</title>'),
+    ('Planillas Excel y guías en PDF para proyectos de electrónica y conversión a eléctrico en Chile. Pago en línea y descarga inmediata.', IA_DESC),
+    ('content="https://www.ukrabot.cl/productos-digitales"', f'content="{IA_URL}"'),
+    ('<link rel="canonical" href="https://www.ukrabot.cl/productos-digitales">', f'<link rel="canonical" href="{IA_URL}">'),
+    ('content="Productos digitales | ukrabot.cl"', 'content="Productos IA | ukrabot.cl"'),
+    ('Planillas y guías descargables para tus proyectos. Descarga inmediata.', 'Herramientas de IA para tu computador, con guía paso a paso.'),
+    (f'content="https://www.ukrabot.cl{products[0].get("cover", products[0]["img"])}"', f'content="https://www.ukrabot.cl{ia[0][0]["cover"]}"'),
+    ('</style>\n<link rel="stylesheet" href="/tienda/tienda.css', '@media (min-width:861px){.dp-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}\n</style>\n<script type="application/ld+json">' + json.dumps(ia_ld, ensure_ascii=False) + '</script>\n<link rel="stylesheet" href="/tienda/tienda.css'),
+]
+ia_page = page
+for a, b in swap:
+    assert ia_page.count(a) == 1, (ia_page.count(a), a[:80])
+    ia_page = ia_page.replace(a, b)
+open('productos-ia.html', 'w', encoding='utf-8').write(ia_page)
+print('ok productos-ia.html', len(ia), 'packs')
+
 
 # ---------------------------------------------------------------- una página por pack
 os.makedirs('producto-digital', exist_ok=True)

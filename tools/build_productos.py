@@ -225,6 +225,7 @@ page = f'''<!DOCTYPE html>
     <button type="button" class="mnav-btn" id="mnav-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Abrir menú"><span></span><span></span><span></span></button>
     <nav class="nav-links mnav" id="nav-links" aria-label="Navegación principal">
       <a href="/">Inicio</a>
+      <a href="/productos-ia">Productos IA</a>
       <a href="/blog/">Tutoriales</a>
       <a href="/productos" aria-current="page">Productos</a>
       <a href="/productos-digitales">Productos digitales</a>

@@ -814,7 +814,7 @@ export default {
       if (path.startsWith('/api/')) return fail('No encontrado', 404);
       if ((path.startsWith('/producto/') || path.startsWith('/producto-digital/') || /^\/productos(\.html)?\/?$/.test(path)) && req.method === 'GET') return await storePage(req, env, url);
       if ((path === '/blog' || path.startsWith('/blog/')) && req.method === 'GET') return await blogPage(req, env);
-      if (/^\/productos-digitales(\.html)?\/?$/.test(path) && req.method === 'GET') return await blogPage(req, env);
+      if (/^\/productos-(digitales|ia)(\.html)?\/?$/.test(path) && req.method === 'GET') return await blogPage(req, env);
       return env.ASSETS.fetch(req);
     } catch (e) {
       console.error(path, e);
