@@ -608,17 +608,18 @@ async function storePage(req, env, url) {
       if (p.price !== p.base_price) {
         const from = fmtCLP(p.base_price).slice(1), to = fmtCLP(p.price).slice(1);
         const esc = from.replace(/\./g, '\\.');
-        html = html.replace(new RegExp(`(\\$|%24)${esc}(?!\\.?\\d)`, 'g'), `$1${to}`)
-                   .replace(new RegExp(`("price"\\s*:\\s*"?)${p.base_price}(?!\\d)`, 'g'), `$1${p.price}`);
+        html = html.replace(new RegExp(`(\\$|%24)${esc}(?!\\.?\\d)`, 'g'), (_, a) => a + to)
+                   .replace(new RegExp(`("price"\\s*:\\s*"?)${p.base_price}(?!\\d)`, 'g'), (_, a) => a + p.price);
       }
       if (!p.available) {
         if (html.includes('schema.org/InStock')) html = html.replace(/https:\/\/schema\.org\/InStock/g, 'https://schema.org/OutOfStock');
         else html = html.replace(/("price"\s*:\s*"?\d+"?)/, '$1,"availability":"https://schema.org/OutOfStock"');
       }
     } else {
-      // /productos: tarjeta y datos estructurados de cada producto
-      html = html.replace(new RegExp(`(data-price-slug="${slug}"[^>]*>)[^<]*`, 'g'), `$1${fmtCLP(p.price)} `)
-                 .replace(new RegExp(`("url": "https://www\\.ukrabot\\.cl/producto/${slug}"[^}]*?"price": ")\\d+`, 'g'), `$1${p.price}`);
+      // /productos: tarjeta y datos estructurados de cada producto.
+      // Con función y no con '$1…': un precio como $10.990 se leería como referencia al grupo 1 y rompería el HTML.
+      html = html.replace(new RegExp(`(data-price-slug="${slug}"[^>]*>)[^<]*`, 'g'), (_, a) => a + fmtCLP(p.price) + ' ')
+                 .replace(new RegExp(`("url": "https://www\\.ukrabot\\.cl/producto/${slug}"[^}]*?"price": ")\\d+`, 'g'), (_, a) => a + p.price);
     }
   }
   const h = new Headers(res.headers); h.delete('content-length'); h.set('cache-control', 'public, max-age=0, must-revalidate');
