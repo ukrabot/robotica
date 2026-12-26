@@ -82,7 +82,9 @@ def load():
         out.append(dict(slug=slug, title=title, full=h1, desc=desc, topic=classify(slug, eb),
                         date=(ld.get('datePublished') or '2026-01-01')[:10], mins=int(mins.group(1)) if mins else None,
                         hero='/blog/' + hero if not hero.startswith(('/', 'http')) else hero))
-    out.sort(key=lambda a: (a['date'], a['slug']), reverse=True)
+    # Mismo día: el más nuevo es el que está antes en sitemap.xml (desde el 26-12-2026; antes, por nombre)
+    orden = {u: -i for i, u in enumerate(re.findall(r'/blog/([\w-]+)</loc>', open('sitemap.xml', encoding='utf-8').read()))}
+    out.sort(key=lambda a: (a['date'], orden.get(a['slug'], -9999) if a['date'] >= '2026-12-26' else 0, a['slug']), reverse=True)
     return out
 
 
