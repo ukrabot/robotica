@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Domótica Local al Alcance de Todos: La Revolución de Home Assistant Green</title>
-<meta name="description" content="Qué es Home Assistant Green, por qué la domótica local-first importa, protocolos Zigbee/Wi-Fi/Matter, primeros pasos, automatizaciones y seguridad.">
+<meta name="description" content="Home Assistant Green no trae Zigbee ni WiFi. Qué incluye, cuánto cuesta en Chile, qué adaptador usar, cómo instalarlo y reglas probadas que no fallan.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Domótica Local al Alcance de Todos: La Revolución de Home Assistant Green">
-<meta property="og:description" content="Privacidad, cero nube obligatoria y radio Zigbee integrada: por qué Home Assistant Green cambia las reglas de la domótica casera.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/home_assistant_green_hero.jpg">
+<meta property="og:description" content="Lo que trae y lo que falta, comparado con Raspberry Pi y mini PC. Con reglas probadas y respaldos que se pueden abrir.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/home-assistant-equipo-adaptador-zigbee.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Domótica Local al Alcance de Todos: La Revolución de Home Assistant Green">
-<meta name="twitter:description" content="La domótica local-first explicada con Home Assistant Green: hardware, protocolos y automatizaciones.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/home_assistant_green_hero.jpg">
+<meta name="twitter:description" content="Lo que trae y lo que falta, comparado con Raspberry Pi y mini PC. Con reglas probadas y respaldos que se pueden abrir.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/home-assistant-equipo-adaptador-zigbee.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Domótica Local al Alcance de Todos: La Revolución de Home Assistant Green",
-  "description":"Guía sobre Home Assistant Green y la domótica local-first: qué significa que una casa inteligente funcione sin depender de la nube (privacidad, latencia, funcionamiento sin internet), qué es Home Assistant y su ecosistema de código abierto, el hardware Home Assistant Green con su radio Zigbee integrada y almacenamiento eMMC, primeros pasos desde el desembalaje hasta la primera automatización, comparación de protocolos (Zigbee, Z-Wave, Wi-Fi, Matter y Thread), dispositivos recomendados para empezar con presupuesto bajo, ejemplos de automatizaciones YAML (iluminación, clima, seguridad), seguridad y respaldos, limitaciones y alternativas (HA Yellow, Raspberry Pi), y preguntas frecuentes.",
+  "description":"Home Assistant Green no trae Zigbee ni WiFi. Qué incluye, cuánto cuesta en Chile, qué adaptador usar, cómo instalarlo y reglas probadas que no fallan.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -43,12 +43,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-08-15",
-  "dateModified":"2026-08-15",
+  "dateModified":"2026-12-29",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green"},
-  "image":"https://www.ukrabot.cl/blog/home_assistant_green_hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/home-assistant-equipo-adaptador-zigbee.jpg",
   "proficiencyLevel":"Principiante a intermedio",
-  "dependencies":"Home Assistant Green, dispositivos Zigbee (sensores, enchufes, bombillas), router con puerto Ethernet libre, app Home Assistant en el celular",
-  "wordCount":"2600",
+  "dependencies":"Home Assistant Green, Raspberry Pi 5 o mini PC; router con puerto libre; adaptador USB Zigbee aparte para sensores Zigbee",
+  "wordCount":"1291",
   "inLanguage":"es-CL"
 }
 </script>
@@ -65,13 +65,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[{"@type":"Question","name":"¿Necesito internet para que funcione Home Assistant Green?","acceptedAnswer":{"@type":"Answer","text":"No para su funcionamiento central. Las automatizaciones, los paneles, el historial y el control Zigbee corren localmente en el dispositivo: si se corta internet, las luces siguen obedeciendo los horarios y las alarmas siguen disparando. Internet solo se necesita para actualizar el sistema, descargar integraciones adicionales y, si lo configuras, el acceso remoto. Es justamente la diferencia fundamental frente a los hubs que dependen de la nube del fabricante."}},{"@type":"Question","name":"¿Home Assistant Green incluye el Zigbee o hay que comprarlo aparte?","acceptedAnswer":{"@type":"Answer","text":"Lo incluye. El Green trae una radio Zigbee 3.0 / Thread integrada (chip Silicon Labs EFR32MG21) con antena interna, lista para emparejar dispositivos directamente desde el asistente de instalación. A diferencia de ejecutar Home Assistant en una Raspberry Pi, no necesitas comprar un stick USB como el SkyConnect o el ConBee II."}},{"@type":"Question","name":"¿Puedo usar mis dispositivos Tuya, Xiaomi o IKEA con Home Assistant?","acceptedAnswer":{"@type":"Answer","text":"En la mayoría de los casos, sí. IKEA (TRÅDFRI), Aqara/Xiaomi, Philips Hue y muchas marcas usan Zigbee y se emparejan sin problemas con el radio del Green, perdiendo la dependencia del hub de la marca. Los dispositivos Wi-Fi Tuya se integran con localTuya o, si usan chips ESP, reemplazando su firmware con ESPHome. La base de datos de integraciones de Home Assistant documenta cada marca y el nivel de soporte; revísala antes de comprar para evitar sorpresas."}},{"@type":"Question","name":"¿Qué pasa con mis datos? ¿Home Assistant vende mi información?","acceptedAnswer":{"@type":"Answer","text":"El proyecto es de código abierto y su empresa matriz, Nabu Casa, no vende datos: la información de tu casa vive en tu hardware y no sale de él salvo que configures servicios externos (nube de respaldo, integraciones de voz, etc.). La suscripción opcional de Nabu Casa es un servicio de túnel cifrado para acceso remoto, no un modelo de datos. Como con cualquier software, revisa las integraciones que instalas: algunas conectan con servicios en la nube del fabricante del dispositivo si tú las habilitas."}},{"@type":"Question","name":"¿Cuántos dispositivos soporta Home Assistant Green?","acceptedAnswer":{"@type":"Answer","text":"No hay un límite publicado de dispositivos, y en la práctica un hogar típico (30–80 dispositivos entre Zigbee y Wi-Fi) funciona con holgura en el Green. El límite real está en tareas pesadas como visión por computadora con cámaras en tiempo real (Frigate), que saturan su CPU y RAM; para ese uso se recomienda un mini-PC con más recursos. La red Zigbee además no depende del hub: los routers de malla (enchufes conectados a red fija) extienden el alcance."}}]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Home Assistant Green trae Zigbee?", "acceptedAnswer": {"@type": "Answer", "text": "No. Tampoco Thread, Z-Wave, Bluetooth ni WiFi. Necesitas un adaptador USB, como el Connect ZBT-2 o un Sonoff, y conviene ponerlo con cable de extensión."}}, {"@type": "Question", "name": "¿Dónde comprar Home Assistant Green en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "En diciembre de 2026 no lo encontramos en tiendas chilenas, solo importado. Vale US$199 en origen; con envío e IVA calculamos cerca de $272.000. A ese precio, compara con una Raspberry Pi 5 o un mini PC."}}, {"@type": "Question", "name": "¿Funciona sin internet?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, con aparatos locales: Zigbee, Z-Wave, Matter o Shelly. Las reglas y el historial viven en el equipo. Los que solo trabajan con la nube de su marca dejan de responder."}}, {"@type": "Question", "name": "¿Home Assistant es gratis?", "acceptedAnswer": {"@type": "Answer", "text": "Sí, el programa es gratuito y de código abierto. Pagas el equipo. La suscripción Home Assistant Link es opcional, y sirve para entrar desde afuera, Google Home y Alexa."}}, {"@type": "Question", "name": "¿Cuántos aparatos soporta el Green?", "acceptedAnswer": {"@type": "Answer", "text": "No hay un límite publicado. Para luces, sensores y enchufes de una casa, alcanza. Donde se queda corto es en cámaras que reconocen personas: para eso, un mini PC."}}, {"@type": "Question", "name": "¿Green o Home Assistant Yellow?", "acceptedAnswer": {"@type": "Answer", "text": "Green. El Yellow, que sí traía radio integrada, ya no se fabrica."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -212,6 +206,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -247,219 +259,181 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="home_assistant_green_hero.jpg" alt="Hub de domótica Home Assistant Green sobre un escritorio junto a una bombilla inteligente y un sensor Zigbee" fetchpriority="high">
+  <img src="home-assistant-equipo-adaptador-zigbee.jpg" alt="Ilustración de un equipo de domótica con cable de red y un adaptador Zigbee aparte, conectado con un cable de extensión, junto a un sensor de puerta" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Internet de las Cosas (IoT) y domótica · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Internet de las Cosas (IoT) y domótica · Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time></div>
     <h1>Domótica Local al Alcance de Todos: La Revolución de Home Assistant Green</h1>
-    <p>Todo el ecosistema domótico local en una caja verde: radio Zigbee integrada, sin suscripciones y con tus datos en casa. Así se instala y se automatiza.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 14 min de lectura</p>
+    <p>Qué trae y qué no, cuánto cuesta en Chile frente a una Raspberry Pi o un mini PC, y cómo crear reglas que no fallan de madrugada.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 6 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="home_assistant_green_red.svg" alt="Topología de una red domótica local con Home Assistant Green: dispositivos Zigbee y Wi-Fi conectados al hub, router y acceso móvil" loading="lazy">
-  <div class="caption">La diferencia frente a los ecosistemas cerrados: los sensores hablan con el hub local, no con un servidor externo.</div>
-</div>
-
-<div class="toc" aria-label="Tabla de contenidos">
+<nav class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
-    <li><a href="#domotica-local">Qué es la domótica local y por qué importa</a></li>
-    <li><a href="#que-es-ha">Qué es Home Assistant</a></li>
-    <li><a href="#el-green">El hardware: Home Assistant Green</a></li>
-    <li><a href="#primeros-pasos">Primeros pasos: del desembalaje a la primera luz</a></li>
-    <li><a href="#protocolos">Protocolos: Zigbee, Z-Wave, Wi-Fi y Matter</a></li>
-    <li><a href="#dispositivos">Dispositivos recomendados para empezar</a></li>
-    <li><a href="#automatizaciones">Automatizaciones: ejemplos YAML</a></li>
-    <li><a href="#escenarios">Escenarios completos</a></li>
-    <li><a href="#seguridad">Seguridad, privacidad y respaldos</a></li>
-    <li><a href="#limitaciones">Limitaciones y alternativas</a></li>
-    <li><a href="#conclusion">Conclusión</a></li>
+    <li><a href="#el-green">Qué trae Home Assistant Green, y qué falta</a></li>
+    <li><a href="#domotica-local">¿Qué significa «local»?</a></li>
+    <li><a href="#comparar">¿Green, Raspberry Pi o mini PC?</a></li>
+    <li><a href="#zigbee">El adaptador Zigbee: cuál, dónde y en qué canal</a></li>
+    <li><a href="#primeros-pasos">Cómo instalarlo, paso a paso</a></li>
+    <li><a href="#automatizaciones">Tu primera automatización, sin el error de medianoche</a></li>
+    <li><a href="#respaldos">Respaldos: guarda también la clave</a></li>
+    <li><a href="#seguridad">Entrar desde afuera, sin abrir puertos</a></li>
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
-</div>
+</nav>
 
+
+<aside id="pack" class="pack-link" data-ukr-pack="pack-home-assistant" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-home-assistant" tabindex="-1" aria-hidden="true"><img src="/blog/pack-home-assistant.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-home-assistant">Pack Home Assistant: que funcione, y que siga funcionando</a></h2>
+    <p>Instala y cuida tu Home Assistant: encuentra errores en tus reglas, usa diez plantillas que se llenan como formulario y comprueba que tu respaldo esté completo.</p>
+    <ul><li>Herramienta que se abre con doble clic en el navegador, sin internet: revisa tus automatizaciones y explica cada error en español</li><li>Diez plantillas (blueprints): luces, puertas abiertas, pilas, lavadora, fuga de agua, extractor, casa vacía y más. Se llenan como un formulario</li><li>Revisor de respaldos: abre tu archivo y dice si está completo, cifrado y qué incluye</li><li>Canal Zigbee según tus WiFi, nombres ordenados para tus aparatos y costo de Green, Raspberry Pi o mini PC</li><li>Nueve aparatos virtuales para practicar sin comprar nada</li><li>Planificador en Excel con 13 hojas: compras, inventario, red, reglas, respaldos, pilas, actualizaciones y mudanza de equipo</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-home-assistant">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-home-assistant">Ver el pack completo</a>
+  </div>
+</aside>
+
+<p><strong>Respuesta corta:</strong> Home Assistant Green es un equipo pequeño que trae Home Assistant instalado. Junta tus aparatos en un solo lugar, dentro de tu casa y sin mensualidad obligatoria. <strong>No trae Zigbee ni WiFi:</strong> necesita un cable al router y, para sensores Zigbee, un adaptador USB aparte. Cuesta US$199 en origen. Si no te asusta grabar un disco, una Raspberry Pi 5 sale más barata en Chile.</p>
+<div class="warning"><strong>Corrección.</strong> La versión anterior de esta guía decía que el Green trae Zigbee integrado, un procesador Broadcom y red de 10/100. Era incorrecto. Si lo compraste por eso, lee <a href="#zigbee">qué adaptador necesitas</a>.</div>
+
+<section id="el-green">
+<h2>Qué trae Home Assistant Green, y qué falta</h2>
+<figure class="article-img"><img src="home-assistant-green-que-trae-y-que-falta.jpg" alt="Dos listas: en la caja vienen procesador, disco, red por cable, dos USB y fuente; no trae Zigbee, Thread, Z-Wave, WiFi ni Bluetooth" loading="lazy" width="1600" height="900"><div class="caption">Súmale el adaptador al presupuesto.</div></figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Componente</th><th>Home Assistant Green</th></tr></thead>
+<tbody>
+<tr><td><strong>Procesador</strong></td><td>Rockchip RK3566, 4 núcleos a 1,8 GHz</td></tr>
+<tr><td><strong>Memoria y disco</strong></td><td>4 GB y 32 GB eMMC</td></tr>
+<tr><td><strong>Red</strong></td><td>Gigabit por cable. Sin WiFi</td></tr>
+<tr><td><strong>Puertos</strong></td><td>2 USB 2.0. El HDMI es solo para diagnóstico</td></tr>
+<tr><td><strong>Energía</strong></td><td>Fuente de 12 V incluida. 1,7 W en reposo, unos 3 W en uso</td></tr>
+<tr><td><strong>Radios</strong></td><td>Ninguna. Zigbee, Thread, Z-Wave y Bluetooth van por USB</td></tr>
+</tbody>
+</table>
+</div>
+</section>
 
 <section id="domotica-local">
-<h2>Qué es la domótica local y por qué importa</h2>
-<p>La mayoría de los sistemas de casa inteligente comerciales funcionan así: tu sensor envía datos a un <strong>servidor en la nube</strong> del fabricante, ese servidor procesa la automatización y devuelve la orden al dispositivo. Esto tiene tres costos que casi nadie explica al comprar:</p>
+<h2>¿Qué significa «local»?</h2>
+<p>Que la orden no sale de tu casa. El sensor le habla al equipo, y el equipo prende la luz. Si se corta internet, sigue funcionando.</p>
+<p>Pero <strong>depende de cada aparato</strong>. Uno WiFi que solo trabaja con la nube de su marca seguirá necesitando internet, aunque lo agregues a Home Assistant. Antes de comprar, busca su integración en el sitio oficial y mira si dice <em>Local</em> o <em>Cloud</em>.</p>
 <ul>
-<li><strong>Dependencia de internet:</strong> si se cae tu conexión, las bombillas "inteligentes" dejan de obedecer a los horarios y las alarmas pierden su lógica.</li>
-<li><strong>Privacidad:</strong> tus horarios de sueño, presencia y rutinas pasan por servidores de terceros, sujetos a los términos del fabricante (y a veces a sus filtraciones).</li>
-<li><strong>Obsolescencia forzada:</strong> cuando el fabricante cierra el servicio o cambia la app, tu hardware deja de funcionar aunque siga perfecto.</li>
+<li><strong>Casi siempre local:</strong> Zigbee, Z-Wave, Matter, Shelly y lo que armes con ESPHome.</li>
+<li><strong>Revísalo:</strong> Tuya. Su integración oficial usa la nube. Hay alternativas locales de la comunidad, con más trabajo.</li>
+<li><strong>Mira el modelo:</strong> hay aparatos IKEA con Zigbee y otros con Thread. Piden adaptadores distintos.</li>
 </ul>
-<p>La <strong>domótica local-first</strong> invierte el modelo: un hub en tu casa ejecuta las automatizaciones, los dispositivos le hablan directamente a ese hub, y la nube solo se usa si tú decides usarla (por ejemplo, para acceso remoto cifrado). Internet se cae y la casa sigue funcionando; el fabricante cierra y el hardware sigue vivo porque lo controla software abierto.</p>
-</section>
-<section id="que-es-ha">
-<h2>Qué es Home Assistant</h2>
-<p><strong>Home Assistant</strong> es un software de automatización del hogar de código abierto que integra más de <strong>2.500 marcas y servicios</strong> bajo un mismo panel: Zigbee, Z-Wave, Wi-Fi, Matter, Thread, ESPHome, MQTT, cámaras, energía, clima y casi cualquier protocolo que exista. Todo se controla desde una interfaz web local y una app móvil.</p>
-<p>Sus características centrales:</p>
-<ul>
-<li><strong>Local por defecto:</strong> la lógica (automatizaciones, paneles, historial) corre en el dispositivo que lo ejecuta, no en la nube.</li>
-<li><strong>Ecosistema integrador:</strong> en lugar de tener cinco apps (una por fabricante), un solo panel une todo y permite que dispositivos de marcas distintas se hablen entre sí.</li>
-<li><strong>Comunidad enorme:</strong> miles de integraciones mantenidas por la comunidad, documentación extensa y un mercado de add-ons (ESPHome, Node-RED, Frigate) que amplían las capacidades.</li>
-<li><strong>Sin suscripción obligatoria:</strong> el núcleo es gratuito; la empresa que lo desarrolla (Nabu Casa) se financia con una suscripción opcional de acceso remoto, a la que puedes renunciar y usar tu propia VPN.</li>
-</ul>
-<p>Históricamente, ejecutar Home Assistant requería armar una Raspberry Pi o un mini-PC; la complejidad de la instalación era la barrera de entrada más grande para el público general.</p>
-</section>
-<section id="el-green">
-<h2>El hardware: Home Assistant Green</h2>
-<p>El <strong>Home Assistant Green</strong> es el intento de la propia Nabu Casa de eliminar esa barrera: un dispositivo de producción propia, en caja de consumo, que ejecuta Home Assistant recién instalado. Sus características:</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Componente</th><th>Especificación</th></tr></thead>
-<tbody>
-<tr><td>Procesador</td><td>Broadcom BCM2711 (4× Cortex-A72, 1,8 GHz)</td></tr>
-<tr><td>Memoria</td><td>4 GB LPDDR4</td></tr>
-<tr><td>Almacenamiento</td><td>32 GB eMMC (con el sistema operativo preinstalado)</td></tr>
-<tr><td>Radio Zigbee</td><td>Silicon Labs EFR32MG21 — Zigbee 3.0 / Thread, antena interna</td></tr>
-<tr><td>Conectividad</td><td>Ethernet 10/100, USB-C (alimentación), 1× USB-A</td></tr>
-<tr><td>Alimentación</td><td>Adaptador USB-C de 27 W incluido</td></tr>
-<tr><td>Sistema</td><td>Home Assistant OS — arranca listo para usar</td></tr>
-</tbody>
-</table>
-</div>
-<p>Frente a armar tu propio hardware, el Green aporta tres ventajas concretas: <strong>el Zigbee viene integrado</strong> (con una Raspberry Pi necesitarías comprar un stick como el SkyConnect o el ConBee II), <strong>el sistema viene instalado</strong> (cero terminales y tarjetas SD), y <strong>el soporte lo da la misma organización</strong> que desarrolla el software. Es, en la práctica, el equivalente domótico de una consola frente a armar un PC: menos flexible, mucho más simple.</p>
-</section>
-<section id="primeros-pasos">
-<h2>Primeros pasos: del desembalaje a la primera luz</h2>
-<p>El flujo de instalación está diseñado para resolverse en una tarde:</p>
-<ol>
-<li><strong>Conecta y enciende:</strong> cable Ethernet al router y el adaptador USB-C. El Green arranca solo con Home Assistant OS.</li>
-<li><strong>Descubre la instancia:</strong> abre <code>http://homeassistant.local:8123</code> en el navegador (o la IP que te asigne el router). Se abre el asistente de incorporación.</li>
-<li><strong>Crea tu cuenta y nombre de casa:</strong> el asistente pide usuario, contraseña y datos de ubicación/hora. La ubicación se usa solo localmente para los cálculos de amanecer/atardecer.</li>
-<li><strong>Configura la radio Zigbee:</strong> el asistente detecta el radio integrado (ZHA o Zigbee2MQTT). Con ZHA, presiona "incorporar dispositivo" y pon el sensor en modo de emparejamiento (normalmente 5 pulsaciones en el botón).</li>
-<li><strong>Primera automatización guiada:</strong> desde Ajustes → Automatizaciones puedes crear una regla con asistente gráfico: "cuando se abra la puerta, encender la luz del pasillo".</li>
-</ol>
-<p>Ese flujo guiado (asistente, emparejamiento Zigbee, automatización visual) es exactamente lo que antes requería leer tutoriales de instalación en Linux. El Green lo reduce a clics.</p>
-</section>
-<section id="protocolos">
-<h2>Protocolos: Zigbee, Z-Wave, Wi-Fi y Matter</h2>
-<p>Elegir el protocolo correcto define la confiabilidad y el precio de tu instalación:</p>
-<div class="table-wrap">
-<table>
-<thead><tr><th>Protocolo</th><th>Frecuencia</th><th>Ventajas</th><th>Limitaciones</th></tr></thead>
-<tbody>
-<tr><td>Zigbee 3.0</td><td>2,4 GHz (malla)</td><td>Barato, bajo consumo, red mallada, funciona sin internet</td><td>Alcance por nodo limitado; requiere coordinar la malla</td></tr>
-<tr><td>Z-Wave</td><td>868/908 MHz</td><td>Muy robusto, menos interferencia que 2,4 GHz</td><td>Más caro; certificación estricta</td></tr>
-<tr><td>Wi-Fi</td><td>2,4/5 GHz</td><td>Sin hub extra, enorme oferta</td><td>Consume más, satura la red, depende de tu router</td></tr>
-<tr><td>Matter / Thread</td><td>2,4 GHz (Thread)</td><td>Estándar abierto de la industria, interoperable</td><td>Ecosistema joven; requiere borde de Thread</td></tr>
-</tbody>
-</table>
-</div>
-<p>La recomendación práctica: <strong>Zigbee para sensores y actuadores de bajo consumo</strong> (el Green trae el radio listo), <strong>Wi-Fi para dispositivos que ya lo usan</strong> (bombillas, enchufes ESP) y <strong>Thread/Matter cuando el dispositivo lo ofrezca</strong> de forma nativa. Los dispositivos Wi-Fi chinos de bajo coste (Tuya) se pueden incorporar con localTuya o reemplazando su firmware con ESPHome si usan chip ESP — un tema amplio que merece su propio artículo.</p>
 </section>
 
-<section id="dispositivos">
-<h2>Dispositivos recomendados para empezar</h2>
-<p>Con un presupuesto de 60–100 USD (además del hub) se monta una instalación real y útil:</p>
+<section id="comparar">
+<h2>¿Green, Raspberry Pi o mini PC?</h2>
+<figure class="article-img"><img src="home-assistant-green-raspberry-pi-o-mini-pc.jpg" alt="Barras de costo en 5 años: Green $328.365, Raspberry Pi 5 $263.730, mini PC N150 $421.490 y PC viejo $685.990 por la electricidad" loading="lazy" width="1600" height="900"><div class="caption">Equipo, adaptador Zigbee y luz, en cinco años.</div></figure>
 <div class="table-wrap">
 <table>
-<thead><tr><th>Dispositivo</th><th>Protocolo</th><th>Precio orientativo (USD)</th><th>Para qué</th></tr></thead>
+<thead><tr><th>Equipo</th><th>Para quién</th><th>Precio en Chile</th><th>En 5 años</th></tr></thead>
 <tbody>
-<tr><td>Sensor de puerta/ventana Aqara</td><td>Zigbee</td><td>8–12</td><td>Alarmas de intrusión, luces al abrir</td></tr>
-<tr><td>Sensor de temperatura/humedad</td><td>Zigbee</td><td>8–10</td><td>Clima, aviso de humedad en baños</td></tr>
-<tr><td>Enchufe inteligente con medición</td><td>Zigbee o Wi-Fi</td><td>10–15</td><td>Apagar standby, medir consumo</td></tr>
-<tr><td>Bombilla Zigbee (A19 o GU10)</td><td>Zigbee</td><td>8–12</td><td>Iluminación regulable y color</td></tr>
-<tr><td>Sensor de movimiento PIR</td><td>Zigbee</td><td>10–15</td><td>Luces por presencia, seguridad</td></tr>
+<tr><td><strong>Home Assistant Green</strong></td><td>Quieres enchufar y usar</td><td>No lo vimos en tiendas locales. Importado, cerca de $272.000</td><td>$328.365</td></tr>
+<tr><td><strong>Raspberry Pi 5, 4 GB</strong></td><td>Te animas a grabar un disco</td><td>$139.990 a $189.990, en kit</td><td>$263.730</td></tr>
+<tr><td><strong>Mini PC N150, 16 GB</strong></td><td>Tendrás cámaras u otros programas</td><td>Desde $283.000</td><td>$421.490</td></tr>
+<tr><td><strong>Un PC que ya tienes</strong></td><td>Quieres probar unas semanas</td><td>$0</td><td>$685.990</td></tr>
 </tbody>
 </table>
 </div>
-<p>Compra primero <strong>un sensor de puerta y un enchufe</strong>, haz que funcionen con el asistente y deja una semana de uso real antes de expandir. La domótica se construye sobre hábitos observados, no sobre catálogos: lo que automatices debe salir de cómo vives, no de lo que el vendedor quiere venderte.</p>
+<p>El programa es el mismo en todos, y puedes cambiar de equipo después: un respaldo se lleva cuentas, reglas y aparatos. Si vas por el mini PC, mira nuestra <a href="/blog/mini-pc-para-servidor-casero-guia-de-compra">guía de mini PC para servidor</a>.</p>
+<div class="note pack-callout"><strong>¿Ya tienes Home Assistant?</strong> El <a href="/producto-digital/pack-home-assistant">Pack Home Assistant</a> encuentra errores en tus reglas, trae diez plantillas en español y revisa que tu respaldo esté completo. Vale <span data-price-slug="pack-home-assistant">$7.990</span>.</div>
 </section>
+
+<section id="zigbee">
+<h2>El adaptador Zigbee: cuál, dónde y en qué canal</h2>
+<figure class="article-img"><img src="canal-zigbee-15-20-25-wifi-interferencia.jpg" alt="Espectro de 2,4 GHz: los canales Zigbee 15, 20 y 25 quedan entre los WiFi 1, 6 y 11; los demás chocan, y el 26 está libre pero con menos potencia" loading="lazy" width="1600" height="900"><div class="caption">Zigbee y WiFi usan la misma banda.</div></figure>
+<ul>
+<li><strong>Cuál:</strong> el Connect ZBT-2 oficial cuesta US$49 y hace Zigbee <em>o</em> Thread, no los dos a la vez. En Chile, el Sonoff ZBDongle-E se vende a unos $29.000, aunque lo encontramos agotado en tres tiendas.</li>
+<li><strong>Dónde:</strong> con su cable de extensión, lejos del router y de puertos USB 3.0.</li>
+<li><strong>Canal:</strong> 15, 20 o 25. Si ya tienes la red armada, cambia primero el canal del WiFi.</li>
+<li><strong>Orden:</strong> agrega primero los enchufes. Repiten la señal para los sensores a pilas.</li>
+<li><strong>¿Z-Wave?</strong> En Chile usa 919,8 y 921,4 MHz. Un aparato europeo de 868 MHz no sirve.</li>
+</ul>
+</section>
+
+<section id="primeros-pasos">
+<h2>Cómo instalarlo, paso a paso</h2>
+<ol>
+<li>Conecta el cable de red al router y después la corriente. Espera unos 10 minutos.</li>
+<li>Abre <code>http://homeassistant.local:8123</code> en la misma red. Si no abre, usa la IP que muestra tu router.</li>
+<li>Crea tu cuenta y marca tu casa en el mapa: de ahí sale la hora del atardecer.</li>
+<li>Reserva su dirección IP en el router.</li>
+<li>Activa los respaldos automáticos y guarda la clave. Antes de agregar nada.</li>
+<li>Conecta el adaptador y agrega <strong>un enchufe y un sensor</strong>. Úsalos dos semanas antes de comprar más.</li>
+</ol>
+<p>Ponles nombre de lugar, no de marca: «Entrada puerta», no «Aqara T1». Si un día cambias el sensor, le das el mismo nombre y tus reglas siguen funcionando.</p>
+</section>
+
 <section id="automatizaciones">
-<h2>Automatizaciones: ejemplos YAML</h2>
-<p>Home Assistant permite automatizaciones visuales y también YAML, que es lo mismo con precisión quirúrgica. Una automatización tiene tres partes: <code>trigger</code> (qué lo dispara), <code>condition</code> (condiciones opcionales) y <code>action</code> (qué hacer).</p>
-<pre><code>alias: "Luz de pasillo al abrir la puerta (solo de noche)"
+<h2>Tu primera automatización, sin el error de medianoche</h2>
+<figure class="article-img"><img src="automatizacion-home-assistant-falla-medianoche-sunset.jpg" alt="Línea de tiempo: la condición después del atardecer deja de funcionar a las 0:00; con la posición del sol funciona toda la noche" loading="lazy" width="1600" height="900"><div class="caption">Probado en Home Assistant con aparatos virtuales.</div></figure>
+<p>Ejecutamos los dos ejemplos que tenía este artículo. Los dos fallaban:</p>
+<ul>
+<li><strong>La luz del pasillo</strong> usaba «después del atardecer». Esa condición termina a medianoche: a las 2 de la mañana no encendía. Y nada la apagaba: siguió encendida 10 horas.</li>
+<li><strong>El corte del televisor</strong> esperaba menos de 5 W, pero decía ahorrar un consumo en espera de 8 a 15 W. Con esos valores nunca se activó.</li>
+</ul>
+<p>Esta versión funciona toda la noche y se apaga sola:</p>
+<pre><code>alias: "Pasillo: encender de noche y apagar solo"
+mode: restart
 triggers:
   - trigger: state
-    entity_id: binary_sensor.puerta_principal
+    entity_id: binary_sensor.entrada_puerta
     to: "on"
 conditions:
-  - condition: sun
-    after: sunset
   - condition: state
-    entity_id: binary_sensor.casa_vacia
-    state: "off"
+    entity_id: sun.sun
+    state: "below_horizon"
 actions:
   - action: light.turn_on
     target:
       entity_id: light.pasillo
     data:
       brightness_pct: 60
-  - action: timer.start
+  - delay: "00:05:00"
+  - action: light.turn_off
     target:
-      entity_id: timer.luz_pasillo
-    data:
-      duration: "00:05:00"</code></pre>
-<p>Otra clásica y de las más valiosas: <strong>apagar standby</strong>. Un enchufe con medición detecta cuando el televisor pasa a espera (consumo &lt; 5 W durante 10 minutos) y corta el enchufe por completo, ahorrando los 8–15 W de standby durante 16 horas al día.</p>
-<pre><code>alias: "Cortar standby del TV"
-triggers:
-  - trigger: numeric_state
-    entity_id: sensor.tv_potencia
-    below: 5
-    for: "00:10:00"
-actions:
-  - action: switch.turn_off
-    target:
-      entity_id: switch.tv_enchufe</code></pre>
-<p>Estas reglas se escriben, prueban y corrigen en el mismo panel; cada ejecución queda registrada en el historial con su duración y resultado, lo que facilita depurar por qué una automatización no disparó.</p>
-</section>
-<section id="escenarios">
-<h2>Escenarios completos</h2>
-<p>Con sensores básicos se construyen escenarios que cambian la experiencia de la casa:</p>
-<ul>
-<li><strong>Presencia simulada:</strong> cuando no hay nadie, las luces encienden y apagan siguiendo horarios ligeramente aleatorios — disuasión de intrusos sin cámaras.</li>
-<li><strong>Clima por habitación:</strong> un sensor de temperatura por pieza y válvulas termostáticas inteligentes (Zigbee) permiten calefaccionar solo las habitaciones ocupadas, con ahorros de energía típicos del 10–20 %.</li>
-<li><strong>Alarma local:</strong> sensores de puerta y movimiento alimentan una sirena Zigbee y notifican al celular, todo sin depender de un servicio de alarma externo.</li>
-<li><strong>Energía:</strong> con una pinza amperimétrica CT o medidores compatibles, el panel de energía de Home Assistant muestra consumo por dispositivo y por circuito en tiempo real.</li>
-</ul>
-<p>La clave de estos escenarios es que <strong>comparten sensores</strong>: el mismo sensor de puerta alimenta la luz del pasillo, la alarma y la simulación de presencia, algo imposible de hacer con cinco apps de fabricantes distintos.</p>
-</section>
-<section id="seguridad">
-<h2>Seguridad, privacidad y respaldos</h2>
-<p>Domótica local no significa automáticamente segura; significa que la seguridad está en tus manos. Lo mínimo no negociable:</p>
-<ul>
-<li><strong>Contraseña fuerte y 2FA</strong> en tu cuenta de Home Assistant; nunca expongas el puerto 8123 a internet directamente.</li>
-<li><strong>Acceso remoto con cifrado:</strong> usa Nabu Casa (túnel cifrado gestionado, con suscripción opcional), una VPN (WireGuard) o Tailscale. Nunca reenvío de puertos sin protección.</li>
-<li><strong>Actualizaciones:</strong> activa las actualizaciones automáticas del sistema; el software evoluciona rápido y cada versión corrige vulnerabilidades.</li>
-<li><strong>Respaldos:</strong> configura los respaldos automáticos (diarios, cifrados) a un NAS o a la nube de tu preferencia; el Green guarda todo en su eMMC y un respaldo local es tu seguro contra fallos.</li>
-<li><strong>Red separada (opcional pero recomendada):</strong> aísla los dispositivos IoT en una VLAN o red de invitados con firewall, de modo que una bombilla comprometida no llegue a tus computadores.</li>
-</ul>
-</section>
-<section id="limitaciones">
-<h2>Limitaciones y alternativas</h2>
-<p>El Green no es la respuesta universal:</p>
-<ul>
-<li><strong>Instalaciones grandes o exigentes:</strong> con muchas cámaras (Frigate con detección por IA), decenas de dispositivos y paneles pesados, conviene más un mini-PC con más CPU y RAM (un Intel N100 o similar), o el <strong>Home Assistant Yellow</strong>, que comparte diseño pero permite ampliar radio (Zigbee/Z-Wave) y memoria.</li>
-<li><strong>Ethernet limitado:</strong> el Green trae 10/100 y un solo USB-A; si planeas cámaras PoE y discos, busca otro hardware.</li>
-<li><strong>Zigbee 2.4 GHz:</strong> en casas con mucho Wi-Fi 2,4 GHz saturado, un hub con Z-Wave (868 MHz) puede ser más robusto — cosa que se resuelve añadiendo un stick Z-Wave por USB.</li>
-</ul>
-<p>También puedes ejecutar Home Assistant en una Raspberry Pi 4/5, un NAS (Docker) o una máquina virtual, con el mismo software y cero coste de licencia. El Green brilla cuando quieres <em>que simplemente funcione</em> sin dedicar un fin de semana a instalarlo.</p>
-</section>
-<section id="conclusion">
-<h2>Conclusión</h2>
-<p>Home Assistant Green cierra la brecha que mantenía la domótica local fuera del alcance del público general: por primera vez, instalar un hub local-first con Zigbee integrado toma menos de una hora y no requiere conocimientos de Linux. Y al hacerlo, redefine la conversación sobre casa inteligente: <strong>de "qué app compro" a "qué reglas quiero para mi casa"</strong>.</p>
-<p>Empieza pequeño, con dos sensores y una automatización, mide los resultados reales y expande desde la experiencia. La casa inteligente más valiosa no es la que tiene más dispositivos, sino la que sigue funcionando cuando se corta internet.</p>
+      entity_id: light.pasillo</code></pre>
+<p>Escribe siempre <code>"on"</code> y las horas entre comillas. Sin ellas, Home Assistant rechaza la regla: lee <code>on</code> como «verdadero» y <code>23:00:00</code> como el número 82.800.</p>
 </section>
 
+<section id="respaldos">
+<h2>Respaldos: guarda también la clave</h2>
+<figure class="article-img"><img src="respaldo-home-assistant-3-2-1-kit-de-emergencia.jpg" alt="Tres copias del respaldo: en el equipo, en otro aparato de la casa y fuera de la casa; abajo, tres consejos para guardar el kit de emergencia" loading="lazy" width="1600" height="900"><div class="caption">Un respaldo sin su clave no se puede abrir.</div></figure>
+<p>Ve a Ajustes, Sistema, Copias de seguridad. Actívalos cada noche, agrega un lugar fuera del equipo y descarga el <strong>kit de emergencia</strong>. Es un archivo de texto con la clave. Si la pierdes y el equipo muere, nadie puede abrir tus respaldos.</p>
+</section>
+
+<section id="seguridad">
+<h2>Entrar desde afuera, sin abrir puertos</h2>
+<p><strong>Nunca abras el puerto 8123 en tu router.</strong> Usa una de estas formas:</p>
+<ul>
+<li><strong>Home Assistant Link,</strong> el nuevo nombre de Home Assistant Cloud desde diciembre de 2026. Es de pago, y suma Google Home, Alexa y una copia de respaldo.</li>
+<li><strong>Una VPN</strong> como WireGuard, en tu router. Mira la <a href="/blog/vpn-y-seguridad-digital-en-casa-guia-practica">guía de VPN en casa</a>.</li>
+</ul>
+<p>Activa la verificación en dos pasos, y haz un respaldo antes de cada actualización. Un detector de humo o de gas nunca debe depender solo de esto.</p>
+</section>
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Necesito internet para que funcione Home Assistant Green?</summary><p>No para su funcionamiento central. Las automatizaciones, los paneles, el historial y el control Zigbee corren localmente en el dispositivo: si se corta internet, las luces siguen obedeciendo los horarios y las alarmas siguen disparando. Internet solo se necesita para actualizar el sistema, descargar integraciones adicionales y, si lo configuras, el acceso remoto. Es justamente la diferencia fundamental frente a los hubs que dependen de la nube del fabricante.</p></details>
-<details><summary>¿Home Assistant Green incluye el Zigbee o hay que comprarlo aparte?</summary><p>Lo incluye. El Green trae una radio Zigbee 3.0 / Thread integrada (chip Silicon Labs EFR32MG21) con antena interna, lista para emparejar dispositivos directamente desde el asistente de instalación. A diferencia de ejecutar Home Assistant en una Raspberry Pi, no necesitas comprar un stick USB como el SkyConnect o el ConBee II.</p></details>
-<details><summary>¿Puedo usar mis dispositivos Tuya, Xiaomi o IKEA con Home Assistant?</summary><p>En la mayoría de los casos, sí. IKEA (TRÅDFRI), Aqara/Xiaomi, Philips Hue y muchas marcas usan Zigbee y se emparejan sin problemas con el radio del Green, perdiendo la dependencia del hub de la marca. Los dispositivos Wi-Fi Tuya se integran con localTuya o, si usan chips ESP, reemplazando su firmware con ESPHome. La base de datos de integraciones de Home Assistant documenta cada marca y el nivel de soporte; revísala antes de comprar para evitar sorpresas.</p></details>
-<details><summary>¿Qué pasa con mis datos? ¿Home Assistant vende mi información?</summary><p>El proyecto es de código abierto y su empresa matriz, Nabu Casa, no vende datos: la información de tu casa vive en tu hardware y no sale de él salvo que configures servicios externos (nube de respaldo, integraciones de voz, etc.). La suscripción opcional de Nabu Casa es un servicio de túnel cifrado para acceso remoto, no un modelo de datos. Como con cualquier software, revisa las integraciones que instalas: algunas conectan con servicios en la nube del fabricante del dispositivo si tú las habilitas.</p></details>
-<details><summary>¿Cuántos dispositivos soporta Home Assistant Green?</summary><p>No hay un límite publicado de dispositivos, y en la práctica un hogar típico (30–80 dispositivos entre Zigbee y Wi-Fi) funciona con holgura en el Green. El límite real está en tareas pesadas como visión por computadora con cámaras en tiempo real (Frigate), que saturan su CPU y RAM; para ese uso se recomienda un mini-PC con más recursos. La red Zigbee además no depende del hub: los routers de malla (enchufes conectados a red fija) extienden el alcance.</p></details>
-</div>
+<details><summary>¿Home Assistant Green trae Zigbee?</summary><p>No. Tampoco Thread, Z-Wave, Bluetooth ni WiFi. Necesitas un adaptador USB, como el Connect ZBT-2 o un Sonoff, y conviene ponerlo con cable de extensión.</p></details>
+<details><summary>¿Dónde comprar Home Assistant Green en Chile?</summary><p>En diciembre de 2026 no lo encontramos en tiendas chilenas, solo importado. Vale US$199 en origen; con envío e IVA calculamos cerca de $272.000. A ese precio, compara con una Raspberry Pi 5 o un mini PC.</p></details>
+<details><summary>¿Funciona sin internet?</summary><p>Sí, con aparatos locales: Zigbee, Z-Wave, Matter o Shelly. Las reglas y el historial viven en el equipo. Los que solo trabajan con la nube de su marca dejan de responder.</p></details>
+<details><summary>¿Home Assistant es gratis?</summary><p>Sí, el programa es gratuito y de código abierto. Pagas el equipo. La suscripción Home Assistant Link es opcional, y sirve para entrar desde afuera, Google Home y Alexa.</p></details>
+<details><summary>¿Cuántos aparatos soporta el Green?</summary><p>No hay un límite publicado. Para luces, sensores y enchufes de una casa, alcanza. Donde se queda corto es en cámaras que reconocen personas: para eso, un mini PC.</p></details>
+<details><summary>¿Green o Home Assistant Yellow?</summary><p>Green. El Yellow, que sí traía radio integrada, ya no se fabrica.</p></details></div>
 </section>
 
-
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. El código y las conexiones son referenciales y deben adaptarse y probarse con tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. Si en futuras actualizaciones se agregan enlaces a proveedores de componentes, serán identificados explícitamente. No probamos un Home Assistant Green ni aparatos reales: las reglas se ejecutaron en Home Assistant 2026.10.4 con aparatos virtuales. Los costos y los canales son cálculos nuestros. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -474,16 +448,21 @@ actions:
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Referencias oficiales del proyecto Home Assistant y de los estándares de protocolos. Las especificaciones del hardware corresponden a la versión Green de Nabu Casa.</p>
+<p style="font-size:.9rem;color:#57534a;">Los precios se vieron en diciembre de 2026 en MCI, SP Digital, Raspberrypi.cl, Sonoff.cl, Blustore y Mercado Libre, y cambian seguido. El del Green incluye un envío supuesto de US$42, IVA y un dólar a $950.</p>
 <ul>
-<li><a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener noreferrer">Home Assistant Green — Página oficial del producto</a></li>
-<li><a href="https://www.home-assistant.io/getting-started/" target="_blank" rel="noopener noreferrer">Home Assistant — Documentación de primeros pasos</a></li>
-<li><a href="https://www.home-assistant.io/integrations/zha/" target="_blank" rel="noopener noreferrer">Home Assistant — Integración ZHA (Zigbee Home Automation)</a></li>
-<li><a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener noreferrer">Connectivity Standards Alliance — Especificación Matter</a></li>
-<li><a href="https://www.nabucasa.com/" target="_blank" rel="noopener noreferrer">Nabu Casa — Servicios de Home Assistant y política de privacidad</a></li>
-<li><a href="https://www.home-assistant.io/blog/2023/11/16/home-assistant-green/" target="_blank" rel="noopener noreferrer">Anuncio oficial del Home Assistant Green</a></li>
+<li><a href="https://www.home-assistant.io/green/" target="_blank" rel="noopener noreferrer">Home Assistant — Green, especificaciones oficiales (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/connect/zbt-2" target="_blank" rel="noopener noreferrer">Home Assistant — Connect ZBT-2 (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/conditions/sun/" target="_blank" rel="noopener noreferrer">Home Assistant — Condición de sol y medianoche (en inglés)</a></li>
+<li><a href="https://home-assistant.io/more-info/backup-emergency-kit" target="_blank" rel="noopener noreferrer">Home Assistant — Kit de emergencia de los respaldos (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/common-tasks/general/backups/" target="_blank" rel="noopener noreferrer">Home Assistant — Respaldos automáticos (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/blog/2026/12/02/release-202612/" target="_blank" rel="noopener noreferrer">Home Assistant — Notas de la versión 2026.12 (en inglés)</a></li>
+<li><a href="https://matter-smarthome.de/en/products/thread-border-router-with-antenna-for-home-assistant/" target="_blank" rel="noopener noreferrer">Matter Smart Home — El Yellow se descontinuó y el Green no trae radio (en inglés)</a></li>
+<li><a href="https://github.com/zigpy/zigpy/wiki/Generic-best-practice-tips-on-improving-Zigbee-network-range-and-general-stability" target="_blank" rel="noopener noreferrer">zigpy — Consejos para mejorar una red Zigbee (en inglés)</a></li>
+<li><a href="https://www.silabs.com/wireless/z-wave/global-regions" target="_blank" rel="noopener noreferrer">Silicon Labs — Frecuencias Z-Wave por país (en inglés)</a></li>
+<li><a href="https://mcielectronics.cl/shop/product/dongle-usb-sonoff-zigbee-3-0-plus/" target="_blank" rel="noopener noreferrer">MCI Electronics — Sonoff ZBDongle-E, precio</a></li>
+<li><a href="https://raspberrypi.cl/products/kit-original-raspberry-pi-5-4gb-ram" target="_blank" rel="noopener noreferrer">Raspberrypi.cl — Raspberry Pi 5 de 4 GB en kit, precio</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 29 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -547,6 +526,7 @@ actions:
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
 
