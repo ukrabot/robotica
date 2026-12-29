@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Domótica: Cómo Automatizar tu Casa desde Cero (Guía Completa)</title>
-<meta name="description" content="Guía completa de domótica residencial: ecosistemas (Zigbee, Matter, WiFi), hubs, dispositivos esenciales, automatizaciones útiles y cómo empezar sin complicarse.">
+<meta name="description" content="Cómo automatizar tu casa desde cero: qué hub elegir, Zigbee, Thread, Matter o WiFi, precios en Chile y reglas que funcionan sin internet.">
 <meta name="keywords" content="domotica casa, automatizar casa, smart home, casa inteligente, zigbee vs wifi, home assistant domotica, philips hue, aqara, shelly, cerraduras inteligentes">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,23 +13,23 @@
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Domótica: Cómo Automatizar tu Casa desde Cero (Guía Completa)">
-<meta property="og:description" content="Zigbee o WiFi, qué hub elegir, los primeros dispositivos que valen la pena y las automatizaciones que realmente se usan: la guía para empezar sin complicarse.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/domotica-como-automatizar-tu-casa-desde-cero-guia-completa-hero.jpg">
+<meta property="og:description" content="Qué comprar primero, dónde poner el hub, cuánto cuesta en Chile y las automatizaciones que sí se usan, probadas en un simulador.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/casa-inteligente-sensores-luces-hub.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/domotica-como-automatizar-tu-casa-desde-cero-guia-completa">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Domótica: Cómo Automatizar tu Casa desde Cero (Guía Completa)">
-<meta name="twitter:description" content="Zigbee o WiFi, qué hub elegir, los primeros dispositivos que valen la pena y las automatizaciones que realmente se usan: la guía para empezar sin complicarse.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/domotica-como-automatizar-tu-casa-desde-cero-guia-completa-hero.jpg">
+<meta name="twitter:description" content="Qué comprar primero, dónde poner el hub, cuánto cuesta en Chile y las automatizaciones que sí se usan, probadas en un simulador.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/casa-inteligente-sensores-luces-hub.jpg">
 
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"TechArticle",
   "headline":"Domótica: Cómo Automatizar tu Casa desde Cero (Guía Completa)",
-  "description":"Guía completa de automatización del hogar para principiantes: diferencia entre ecosistemas (Zigbee, Z-Wave, WiFi, Thread/Matter), por qué necesitas un hub y cuál elegir, los primeros dispositivos que realmente aportan valor (luces, sensores, enchufes, cerraduras), automatizaciones que de verdad se usan después del primer mes, local vs nube, integración con Home Assistant, y tabla de presupuesto para empezar por gama.",
+  "description":"Cómo automatizar tu casa desde cero: qué hub elegir, Zigbee, Thread, Matter o WiFi, precios en Chile y reglas que funcionan sin internet.",
   "author":{
     "@type":"Person",
     "name":"Alberto Gallardo",
@@ -44,12 +44,12 @@
     "logo":{"@type":"ImageObject","url":"https://www.ukrabot.cl/logo.png"}
   },
   "datePublished":"2026-09-05",
-  "dateModified":"2026-09-05",
+  "dateModified":"2026-12-29",
   "mainEntityOfPage":{"@type":"WebPage","@id":"https://www.ukrabot.cl/blog/domotica-como-automatizar-tu-casa-desde-cero-guia-completa"},
-  "image":"https://www.ukrabot.cl/blog/domotica-como-automatizar-tu-casa-desde-cero-guia-completa-hero.jpg",
+  "image":"https://www.ukrabot.cl/blog/casa-inteligente-sensores-luces-hub.jpg",
   "proficiencyLevel":"Principiante",
   "dependencies":"Red WiFi doméstica estable, un smartphone con iOS o Android, y disposición a instalar una app más en el teléfono",
-  "wordCount":"2650",
+  "wordCount":"1800",
   "inLanguage":"es-CL"
 }
 </script>
@@ -66,19 +66,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Necesito cambiar toda la instalación eléctrica para tener una casa inteligente?","acceptedAnswer":{"@type":"Answer","text":"No. La domótica moderna funciona sobre la instalación eléctrica existente: las bombillas inteligentes se atornillan en el portalámparas normal, los enchufes se enchufan en el tomacorriente normal, y los sensores funcionan con baterías. No se necesita obra eléctrica para empezar. Los únicos dispositivos que pueden requerir intervención en la instalación son los relés empotrados (tipo Shelly) que se instalan detrás del interruptor, y las cerraduras y persianas motorizadas, pero esos son pasos avanzados, no de inicio."}},
-    {"@type":"Question","name":"¿Qué pasa con mis dispositivos inteligentes si se cae internet?","acceptedAnswer":{"@type":"Answer","text":"Depende de si el procesamiento es local o en nube. Las automatizaciones que corren en un hub local (Home Assistant, Hue Bridge, Aqara Hub) siguen funcionando sin internet. Las que dependen de la nube (Alexa Routines, Google Home, apps de fabricantes baratos) dejan de funcionar hasta que vuelve la conexión. Los dispositivos en sí siguen encendiéndose y apagándose de forma manual, pero las automatizaciones y el control por voz se pierden."}},
-    {"@type":"Question","name":"¿Zigbee o WiFi para empezar?","acceptedAnswer":{"@type":"Answer","text":"WiFi es más simple para los primeros 3-5 dispositivos porque no necesita hub adicional. Zigbee es mejor a partir de ese punto: no satura el WiFi, los sensores con batería duran mucho más, y la red mesh mejora la cobertura con cada dispositivo que agregas. La combinación ideal es WiFi para enchufes y relés (donde la alimentación no es problema) y Zigbee para sensores y luces (donde el bajo consumo y la red mesh importan)."}},
-    {"@type":"Question","name":"¿Es segura una cerradura inteligente?","acceptedAnswer":{"@type":"Answer","text":"Las cerraduras inteligentes de marcas reconocidas (Aqara, Yale, Nuki, August) usan cifrado de comunicación y tienen mecanismo de llave física de respaldo. El riesgo real no es que alguien 'hackee' la cerradura (es extraordinariamente difícil con cifrado moderno) sino que la batería se agote y no hayas configurado el aviso de batería baja, o que el hub falle y pierdas el control remoto. La llave física de respaldo es la red de seguridad que ninguna cerradura inteligente debería omitir."}},
-    {"@type":"Question","name":"¿Puedo empezar con domótica sin un asistente de voz (Alexa, Google, Siri)?","acceptedAnswer":{"@type":"Answer","text":"Sí, y de hecho muchos usuarios avanzados prefieren no depender de un asistente de voz. Las automatizaciones que realmente aportan valor son las que se ejecutan solas por condiciones (movimiento, hora, presencia, estado de un sensor), no las que necesitan que digas algo en voz alta. Un hub con su app es suficiente para controlar todo desde el teléfono y para programar automatizaciones sin necesidad de voz."}}
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuánto cuesta automatizar una casa en Chile?", "acceptedAnswer": {"@type": "Answer", "text": "Con luces y enchufes WiFi, desde unos $75.000 para seis aparatos. Con hub y sensores, entre $249.000 y $462.000 para doce, según el sistema. Conviene partir con cinco, cerca de $111.000. Son precios de diciembre de 2026, con algunos estimados."}}, {"@type": "Question", "name": "¿Es mejor Zigbee o WiFi para una casa inteligente?", "acceptedAnswer": {"@type": "Answer", "text": "Zigbee para sensores a pila y para muchas luces, porque gasta poco y los aparatos enchufados repiten la señal. WiFi para dos o tres enchufes, porque no pide hub. Se pueden usar los dos juntos."}}, {"@type": "Question", "name": "¿Necesito un hub?", "acceptedAnswer": {"@type": "Answer", "text": "Para unas pocas luces y enchufes WiFi, no. Para sensores de puerta, movimiento o agua, casi siempre sí. También lo necesitas si quieres que las reglas sigan funcionando sin internet."}}, {"@type": "Question", "name": "¿Qué es Matter y conviene esperar?", "acceptedAnswer": {"@type": "Answer", "text": "Es un idioma común para que un aparato funcione con varias marcas. No hace falta esperar: elige un hub compatible con Matter y compra lo que sirva hoy, aunque sea Zigbee. Tu hub hará de puente."}}, {"@type": "Question", "name": "¿Hay que cambiar la instalación eléctrica?", "acceptedAnswer": {"@type": "Answer", "text": "No para empezar. Ampolletas, enchufes y sensores a pila se instalan sin obras. Los relés detrás del interruptor sí intervienen la red de 220 V: los pone un electricista autorizado por la SEC."}}, {"@type": "Question", "name": "¿Se puede en una casa arrendada?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Usa ampolletas, enchufes y sensores con cinta adhesiva, y guarda las ampolletas originales. Al irte, te llevas todo. Evita relés, cerraduras y cortinas empotradas sin permiso del dueño."}}, {"@type": "Question", "name": "¿Se puede sin Alexa ni Google?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las reglas más útiles se activan solas, por movimiento, hora o puerta. Un hub local con su app, o Home Assistant, funciona sin asistente de voz y sin micrófonos en la casa."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -219,6 +207,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('js', new Date());
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -254,148 +260,201 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="domotica-como-automatizar-tu-casa-desde-cero-guia-completa-hero.jpg" alt="Sala de estar con dispositivos de domótica: luces inteligentes, altavoz con asistente y sensor de movimiento" fetchpriority="high">
+  <img src="casa-inteligente-sensores-luces-hub.jpg" alt="Ilustración de una casa vista desde arriba, con la ubicación de sus sensores de puerta, ventana, movimiento, agua y temperatura, la luz, el hub y el asistente de voz" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Domótica y Smart Home · Publicado el <time datetime="2026-09-05">5 de septiembre de 2026</time></div>
+    <div class="eyebrow">Domótica y Smart Home · Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time></div>
     <h1>Domótica: Cómo Automatizar tu Casa desde Cero (Guía Completa)</h1>
-    <p>La diferencia entre Zigbee y WiFi, por qué el hub importa más que los dispositivos, los primeros productos que realmente aportan valor, y las automatizaciones que sigues usando después del primer mes.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 13 min de lectura</p>
+    <p>Qué comprar primero, qué hub funciona sin internet, cuánto cuesta en Chile y las reglas que tu familia no va a querer apagar.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 8 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="domotica-como-automatizar-tu-casa-desde-cero-guia-completa-hero.jpg" alt="Sala de estar con dispositivos de domótica: luces inteligentes, altavoz con asistente y sensor de movimiento" loading="lazy">
-  <div class="caption">La domótica que funciona no es la que tiene más dispositivos, sino la que automatiza las cosas que haces todos los días sin que tengas que pensar en ella.</div>
-</div>
-
-<div class="toc" aria-label="Tabla de contenidos">
+<nav class="toc" aria-label="Tabla de contenidos">
   <h2>Qué cubre esta guía</h2>
   <ol>
-    <li><a href="#protocolos">Protocolos: Zigbee, WiFi, Thread/Matter y por qué importa</a></li>
-    <li><a href="#hub">El hub: por qué necesitas uno y cuál elegir</a></li>
-    <li><a href="#primeros">Los primeros dispositivos que valen la pena</a></li>
-    <li><a href="#automatizaciones">Automatizaciones que realmente se usan</a></li>
-    <li><a href="#local-vs-nube">Local vs nube: privacidad y confiabilidad</a></li>
-    <li><a href="#ha">Home Assistant: el siguiente nivel</a></li>
-    <li><a href="#tabla">Tabla de presupuesto para empezar</a></li>
-    <li><a href="#errores">Errores de principiante</a></li>
+    <li><a href="#empezar">Por dónde empezar</a></li>
+    <li><a href="#protocolos">Zigbee, Thread, Matter y WiFi: la diferencia</a></li>
+    <li><a href="#hub">Qué hub elegir en Chile</a></li>
+    <li><a href="#presupuesto">Cuánto cuesta automatizar una casa en Chile</a></li>
+    <li><a href="#ubicar">Dónde poner el hub</a></li>
+    <li><a href="#automatizaciones">Automatizaciones que sí se usan</a></li>
+    <li><a href="#sin-internet">Qué sigue funcionando sin internet</a></li>
+    <li><a href="#seguridad">Electricidad, sello SEC y privacidad</a></li>
+    <li><a href="#errores">Errores que salen caros</a></li>
     <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
-</div>
+</nav>
 
 
+
+<aside id="pack" class="pack-link" data-ukr-pack="pack-casa-inteligente" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-casa-inteligente" tabindex="-1" aria-hidden="true"><img src="/blog/pack-casa-inteligente.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-casa-inteligente">Pack Casa Inteligente: pruébala en pantalla antes de gastar</a></h2>
+    <p>Prueba tu casa inteligente en pantalla antes de comprar: dónde va el hub, qué reglas funcionan en un día real, cuánto cuesta en Chile y qué sigue andando sin internet.</p>
+    <ul><li>Herramienta que se abre con doble clic en el navegador, sin internet: dibuja tu casa, ubica hub y sensores, y muestra dónde llega la señal</li><li>Sugerencia automática del mejor lugar para un repetidor Zigbee o Thread</li><li>16 automatizaciones listas para editar, con simulador de un día completo que avisa choques y luces que nadie apaga</li><li>Descarga de tus reglas para Home Assistant, y en palabras para Alexa, Google Home, Apple Casa u otra app</li><li>Casa virtual para practicar en Home Assistant sin comprar ningún aparato</li><li>Planificador en Excel con 14 hojas: qué sistema elegir, compra por etapas, inventario, pilas, consumo, ahorro, seguridad y fallas</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-casa-inteligente">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-casa-inteligente">Ver el pack completo</a>
+  </div>
+</aside>
+
+<p><strong>Respuesta corta:</strong> parte por un problema que se repita, no por un aparato. Compra <strong>un hub que funcione sin internet, una luz, un enchufe y dos sensores</strong>, y úsalos un mes. Para sensores a pila, elige <strong>Zigbee o Thread</strong>; el WiFi déjalo para uno que otro enchufe. En Chile, esa primera etapa sale cerca de $111.000 si ya tienes un computador que quede encendido.</p>
+
+<section id="empezar">
+<h2>Por dónde empezar</h2>
+<ol>
+<li><strong>Anota una semana</strong> lo que haces a mano: la luz del pasillo, volver a ver si cerraste, el extractor del baño.</li>
+<li><strong>Elige tres</strong>: las que más se repiten y más molestan.</li>
+<li><strong>Escoge el hub</strong> antes que los aparatos. Él decide qué podrás comprar después.</li>
+<li><strong>Escribe la regla en palabras</strong>: cuándo, solo si, qué hacer y quién lo apaga.</li>
+<li><strong>Compra lo justo</strong> para esas tres. Si al mes nadie las desactivó, sigue con la etapa dos.</li>
+</ol>
+<p>Lo que suele durar: luz por movimiento en pasillo y baño, un botón que apaga todo al acostarse, y avisos de agua o puerta abierta. Lo que suele olvidarse: colores por estado de ánimo y pedir por voz lo que un interruptor hace más rápido.</p>
+</section>
 
 <section id="protocolos">
-<h2>Protocolos: Zigbee, WiFi, Thread/Matter y por qué importa</h2>
-<p>El protocolo de comunicación es la decisión más importante de la domótica y la que menos gente entiende antes de comprar su primer dispositivo. Define cómo hablan los dispositivos entre sí y con el hub, y tiene consecuencias directas en fiabilidad, consumo de energía y escalabilidad:</p>
+<h2>Zigbee, Thread, Matter y WiFi: la diferencia</h2>
+<figure class="article-img"><img src="zigbee-thread-matter-wifi-diferencias.jpg" alt="Tabla que compara WiFi, Zigbee, Thread y Matter: qué es cada uno, qué necesita, su energía, su alcance y cuándo elegirlo" loading="lazy" width="1600" height="900"><div class="caption">Matter es un idioma; los otros tres son la forma de transmitir.</div></figure>
 <ul>
-<li><strong>WiFi:</strong> cada dispositivo se conecta directo al router de la casa. La ventaja es que no necesita hub adicional. La desventaja es que cada dispositivo ocupa un puesto en la red WiFi, y al sumar 15-20 dispositivos inteligentes el router de un ISP típico empieza a saturarse, con desconexiones aleatorias y latencia. Además, los dispositivos WiFi consumen más batería, por lo que los sensores de puerta, movimiento y temperatura casi nunca son WiFi (necesitarían carga frecuente). Marcas típicas: Shelly (excelente relación calidad/precio para enchufes y relés), TP-Link Tapo.</li>
-<li><strong>Zigbee:</strong> protocolo de bajo consumo y red mesh (cada dispositivo con alimentación fija actúa como repetidor, extendiendo la cobertura). Necesita un hub que traduzca entre Zigbee y la red doméstica. Es el protocolo dominante en domótica seria: sensores de puerta, movimiento, temperatura, humedad, botones y persianas suelen ser Zigbee porque una batería de botón les dura 1-2 años. Marcas típicas: Aqara, IKEA DIRIGERA, Philips Hue (luces), Sonoff.</li>
-<li><strong>Thread/Matter:</strong> el estándar más nuevo, impulsado por Apple, Google y Amazon para que los dispositivos de distintas marcas funcionen juntos sin problemas. Thread es el protocolo de red (similar a Zigbee pero basado en IP), y Matter es la capa de aplicación que unifica el control. Está creciendo rápido y es el futuro de la interoperabilidad, pero en 2026 el catálogo de dispositivos Matter disponibles todavía es más reducido que el de Zigbee.</li>
-<li><strong>Z-Wave:</strong> similar a Zigbee en concepto (mesh de bajo consumo con hub) pero con una base de dispositivos más pequeña y precios más altos. Sigue vigente pero ha perdido momentum frente a Zigbee y Matter.</li>
+<li><strong>WiFi:</strong> no pide hub, pero gasta más pila y no repite la señal. Sirve para pocos enchufes o relés.</li>
+<li><strong>Zigbee:</strong> los aparatos enchufados repiten la señal y los sensores duran años con una pila. Es la oferta más amplia y barata que vimos en Chile.</li>
+<li><strong>Thread:</strong> parecido a Zigbee, más nuevo. Necesita un «router de borde», que viene dentro de algunos hubs y parlantes.</li>
+<li><strong>Matter:</strong> permite que un mismo aparato funcione con Alexa, Google, Apple o Home Assistant. Desde la versión 1.5 incluye también cámaras, portones y cortinas.</li>
 </ul>
-<div class="note">
-<strong>Recomendación práctica en 2026:</strong> empieza con <strong>Zigbee</strong> para sensores y dispositivos de batería, y con <strong>WiFi</strong> para enchufes y relés donde no necesitas batería. Eso te da el mejor de ambos mundos sin saturar la red. Matter aún no tiene suficiente catálogo para ser la única opción, pero conviene que el hub que elijas sea compatible con Matter para tener la puerta abierta al futuro.
-</div>
+<div class="warning">Ojo con los sensores nuevos de IKEA: usan Matter sobre Thread. Sin un hub con Thread, no se conectan. Un sensor Zigbee tampoco entra a una red Thread, aunque ambos usen la misma banda.</div>
+<h3>¿El WiFi se satura?</h3>
+<p>No con 15 aparatos, como se repite mucho. TP-Link dice que un router doméstico soporta más de 64 conexiones en laboratorio. En una casa con vecinos encima, desde unos 30 conviene pasar lo nuevo a Zigbee o Thread.</p>
 </section>
 
 <section id="hub">
-<h2>El hub: por qué necesitas uno y cuál elegir</h2>
-<p>El hub es el cerebro central que coordina los dispositivos, ejecuta las automatizaciones y los hace accesibles desde la app en tu teléfono. Sin un hub, cada marca necesita su propia app, y las automatizaciones entre marcas distintas no son posibles o dependen de servicios de nube poco confiables.</p>
-<p>Las opciones principales:</p>
-<ul>
-<li><strong>Amazon Echo con Zigbee integrado:</strong> la opción más accesible si ya tienes un Echo. Controlas dispositivos Zigbee y WiFi con Alexa, con automatizaciones básicas ("Rutinas"). Limitación: las automatizaciones dependen de la nube de Amazon.</li>
-<li><strong>Apple HomePod Mini / Apple TV (Thread/Matter):</strong> hub nativo para el ecosistema Apple y dispositivos Thread/Matter. Excelente si toda la casa es Apple. Limitado si quieres dispositivos Zigbee puros que no soporten Matter.</li>
-<li><strong>IKEA DIRIGERA:</strong> hub Zigbee de IKEA, económico y con una gama creciente de dispositivos propios (luces, enchufes, persianas, sensores). Buena opción de entrada si hay una IKEA cerca.</li>
-<li><strong>Aqara Hub M3:</strong> hub Zigbee/Thread/Matter con procesamiento local. La opción más completa en la gama de hubs comerciales, compatible con la extensa línea de sensores Aqara que son, dispositivo por dispositivo, de los más confiables y asequibles del mercado.</li>
-<li><strong>Home Assistant Green / Yellow:</strong> un hub que corre un sistema operativo completo de automatización de código abierto. Es la opción más potente y flexible, con soporte para Zigbee (con dongle), WiFi, Matter, y miles de integraciones, pero con una curva de aprendizaje más pronunciada. Lo cubrimos en detalle en <a href="/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">Home Assistant Green</a>.</li>
-</ul>
-</section>
-
-<section id="primeros">
-<h2>Los primeros dispositivos que valen la pena</h2>
-<p>No automatices todo el primer día. Empieza con los que aportan valor real desde el día uno:</p>
-<ul>
-<li><strong>Luces inteligentes:</strong> es el punto de entrada natural porque el resultado es inmediato y visible. Opciones: bombillas Philips Hue o IKEA TRÅDFRI (Zigbee, necesitan hub), o bombillas Tapo/Shelly (WiFi, sin hub). Automatización más útil: encender al atardecer y apagar al irse a dormir, sin tocar un interruptor.</li>
-<li><strong>Enchufes inteligentes:</strong> convierten cualquier aparato "tonto" en uno controlable: la lámpara de pie, el ventilador, la cafetera. Shelly Plug (WiFi) o IKEA TRETAKT (Zigbee) son opciones sólidas y económicas. Automatización clave: apagar todo lo que no se usa cuando la casa queda vacía.</li>
-<li><strong>Sensor de puerta/ventana:</strong> un pequeño imán y un sensor que detecta si la puerta está abierta o cerrada. Es la base para las automatizaciones más útiles: encender la luz del pasillo cuando se abre la puerta de entrada de noche, o enviar una notificación si la puerta del garaje lleva abierta más de 10 minutos.</li>
-<li><strong>Sensor de movimiento:</strong> enciende luces al detectar presencia y las apaga cuando no hay nadie. En el baño, en el pasillo y en la escalera, es una automatización que una vez configurada nadie quiere desactivar.</li>
-<li><strong>Sensor de temperatura y humedad:</strong> útil para controlar calefacción, ventilación y para verificar que las condiciones de una habitación son las correctas (cuarto de un bebé, bodega de vinos, invernadero).</li>
-</ul>
-</section>
-
-
-<section id="automatizaciones">
-<h2>Automatizaciones que realmente se usan</h2>
-<p>La mayor parte de las automatizaciones "creativas" que la gente configura el primer fin de semana se desactivan al mes siguiente porque eran ingeniosas pero no útiles. Las que sobreviven al uso diario son las simples:</p>
-<ul>
-<li><strong>"Llegué a casa":</strong> al detectar el teléfono en la red WiFi o al abrir la puerta, encender las luces del pasillo y la sala, desactivar el modo alarma si lo tienes, y ajustar la temperatura.</li>
-<li><strong>"Buenas noches":</strong> al decirlo, al pulsar un botón en la mesita de noche o a una hora fija, apagar todas las luces, verificar que la puerta de entrada está cerrada (y notificar si no lo está), bajar las persianas y activar la alarma.</li>
-<li><strong>"Nadie en casa":</strong> al detectar que todos los teléfonos de la familia salieron de la red, apagar luces, enchufes no esenciales, bajar la calefacción y activar las cámaras de seguridad.</li>
-<li><strong>Luces de pasillo y baño por movimiento:</strong> encender al detectar movimiento, apagar 3-5 minutos después del último movimiento detectado. De noche, encender al mínimo de brillo para no deslumbrar.</li>
-<li><strong>Alerta de puerta abierta:</strong> notificación al teléfono si la puerta del garaje, la puerta de entrada o una ventana llevan abiertas más de 10-15 minutos.</li>
-</ul>
-</section>
-
-<section id="local-vs-nube">
-<h2>Local vs nube: privacidad y confiabilidad</h2>
-<p>La diferencia que casi nadie evalúa al comprar: <strong>¿las automatizaciones se ejecutan dentro de tu casa o en un servidor en otro país?</strong></p>
-<ul>
-<li><strong>Procesamiento en nube:</strong> las automatizaciones de Alexa Routines, Google Home y la mayoría de las apps de marcas baratas WiFi viajan a un servidor externo, se procesan ahí, y el comando vuelve al dispositivo. Si se cae internet, la automatización no funciona. Si el fabricante cierra el servicio (ha pasado con Insteon, Wink, y parcialmente con SmartThings), los dispositivos dejan de funcionar.</li>
-<li><strong>Procesamiento local:</strong> el hub ejecuta las automatizaciones dentro de la red local, sin depender de internet. Home Assistant, Apple HomeKit (para dispositivos compatibles) y algunos hubs Aqara y Philips Hue ejecutan las automatizaciones de forma local. Es más confiable y más privado: ningún dato sale de tu casa.</li>
-</ul>
-<p>La recomendación: busca dispositivos y un hub que funcionen de forma local para las automatizaciones críticas (luces, alarma, cerraduras), y acepta la nube solo para funciones secundarias como control por voz desde fuera de casa.</p>
-</section>
-
-<section id="ha">
-<h2>Home Assistant: el siguiente nivel</h2>
-<p>Si empezaste con un hub comercial y te quedaste con ganas de más, <strong>Home Assistant</strong> es el paso natural. Es una plataforma de automatización de código abierto que corre en un mini computador (Home Assistant Green, Raspberry Pi, mini PC) y que unifica dispositivos de cualquier marca y protocolo en un solo dashboard y un solo motor de automatizaciones.</p>
-<p>Su ventaja sobre cualquier hub comercial es la <strong>flexibilidad</strong>: soporta Zigbee, WiFi, Matter, Bluetooth, Z-Wave, Modbus, MQTT y literalmente miles de integraciones, incluyendo cámaras IP con detección de objetos vía Frigate, servicios de clima, precios de electricidad, y prácticamente cualquier API pública. La contrapartida es que requiere más tiempo de configuración inicial y una curva de aprendizaje real.</p>
-<p>Si quieres explorar esa ruta, empieza por nuestra guía de <a href="/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">Home Assistant Green</a> para el hardware, y complementa con <a href="/blog/domotica-con-esp32-y-mqtt-controla-tu-casa-desde-el-celular">Domótica con ESP32 y MQTT</a> si quieres construir tus propios sensores y actuadores.</p>
-</section>
-
-<section id="tabla">
-<h2>Tabla de presupuesto para empezar</h2>
+<h2>Qué hub elegir en Chile</h2>
 <div class="table-wrap">
 <table>
-<caption style="caption-side:bottom;text-align:left;font-size:.75rem;color:#8b8577;padding-top:8px;">Rangos orientativos en USD de 2026. Precios varían por marca, tienda y región.</caption>
-<thead><tr><th>Nivel</th><th>Qué incluye</th><th>Rango de inversión</th></tr></thead>
+<thead><tr><th>Sistema</th><th>Precio en Chile</th><th>¿Sin internet?</th><th>Para quién</th></tr></thead>
 <tbody>
-<tr><td>Mínimo viable</td><td>2-3 bombillas WiFi + 2 enchufes WiFi + app del fabricante</td><td>US$ 40–80</td></tr>
-<tr><td>Entrada con hub</td><td>Hub Zigbee (IKEA o Echo) + 4 luces + 2 sensores puerta + 1 sensor movimiento</td><td>US$ 100–200</td></tr>
-<tr><td>Medio</td><td>Hub Aqara/HA Green + 6 luces + 4 sensores + 2 enchufes + automatizaciones avanzadas</td><td>US$ 250–500</td></tr>
-<tr><td>Completo</td><td>Home Assistant + Zigbee + cámaras IP + cerradura inteligente + persianas motorizadas</td><td>US$ 500–1.500+</td></tr>
+<tr><td><strong>IKEA DIRIGERA</strong></td><td>$69.990</td><td>Sí, sus reglas viven en el hub</td><td>Empezar barato y simple</td></tr>
+<tr><td><strong>Echo con hub integrado</strong></td><td>$229.990 el Echo Hub</td><td>En parte: la voz necesita internet</td><td>Quien ya usa Alexa</td></tr>
+<tr><td><strong>Aqara Hub M3</strong></td><td>$205.990</td><td>Sí, entre aparatos Aqara</td><td>Muchos sensores de una marca</td></tr>
+<tr><td><strong>Apple TV 4K o HomePod</strong></td><td>No lo revisamos</td><td>Sí, con aparatos locales</td><td>Casas donde todos usan iPhone</td></tr>
+<tr><td><strong>Home Assistant</strong></td><td>Adaptador USB desde $42.990</td><td>Sí, todo</td><td>Quien quiere mezclar marcas y mandar sus datos</td></tr>
 </tbody>
 </table>
 </div>
-</section>
-
-<section id="errores">
-<h2>Errores de principiante</h2>
+<p>No los probamos: comparamos fichas, tiendas y documentación en diciembre de 2026.</p>
 <ul>
-<li><strong>Comprar dispositivos de marcas distintas sin un hub que los unifique:</strong> terminas con 4 apps distintas en el teléfono, automatizaciones que no pueden cruzar marcas, y la sensación de que la domótica es complicada cuando el problema es la fragmentación.</li>
-<li><strong>Automatizar por automatizar:</strong> si la automatización no ahorra tiempo, energía o esfuerzo real, es un juguete que se desactiva al mes. Las mejores automatizaciones son las invisibles: las que hacen que las cosas pasen sin que tengas que pensar en ellas.</li>
-<li><strong>No asegurar el WiFi antes de agregar dispositivos IoT:</strong> cada dispositivo inteligente es un punto de entrada potencial a tu red. Cambiar la contraseña por defecto del router, usar WPA3 si está disponible, y considerar una red separada (VLAN o red de invitados) para los dispositivos IoT son pasos básicos de seguridad que conviene hacer antes, no después.</li>
-<li><strong>Comprar una cerradura inteligente como primer dispositivo:</strong> es caro, requiere instalación física, y si falla te deja fuera de casa. Mejor empezar con dispositivos de bajo riesgo (luces, enchufes, sensores) para entender cómo funciona el ecosistema antes de confiarle la puerta de entrada.</li>
+<li><strong>IKEA DIRIGERA</strong> dejó de ser solo Zigbee: también es controlador Matter y router de borde Thread.</li>
+<li><strong>Echo:</strong> no todos traen hub. Busca «Zigbee» y «Thread» en la ficha, no solo «compatible con Alexa».</li>
+<li><strong>Home Assistant Yellow</strong> ya no se fabrica. El equipo oficial es el <a href="/blog/domotica-local-al-alcance-de-todos-la-revolucion-de-home-assistant-green">Home Assistant Green</a>, que necesita un adaptador para Zigbee o Thread. También corre en un mini PC.</li>
 </ul>
 </section>
 
+<section id="presupuesto">
+<h2>Cuánto cuesta automatizar una casa en Chile</h2>
+<figure class="article-img"><img src="cuanto-cuesta-domotizar-casa-chile.jpg" alt="Costo de la misma lista de doce aparatos: solo WiFi 75.450 pesos sin sensores, Home Assistant 248.950, Alexa con Echo Hub 435.950 y Aqara con Hub M3 461.930" loading="lazy" width="1600" height="900"><div class="caption">Con los precios que vimos y algunos estimados; el detalle está al pie de la imagen.</div></figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Aparato</th><th>Precio visto</th></tr></thead>
+<tbody>
+<tr><td>Ampolleta Tapo L530E, WiFi</td><td>$12.990 a $14.000</td></tr>
+<tr><td>Enchufe Sonoff S26, WiFi, pack de 2</td><td>$23.490</td></tr>
+<tr><td>Sensor de movimiento Aqara P1</td><td>$17.990 a $24.990</td></tr>
+<tr><td>Sensor de puerta Aqara T1</td><td>$19.742 a $19.990</td></tr>
+<tr><td>Hub IKEA DIRIGERA</td><td>$69.990</td></tr>
+<tr><td>Adaptador Zigbee USB Sonoff</td><td>$42.990 a $66.990</td></tr>
+<tr><td>Aqara Hub M3</td><td>$205.990</td></tr>
+<tr><td>Echo Hub</td><td>$229.990</td></tr>
+</tbody>
+</table>
+</div>
+<p>Compra por etapas. La primera es un hub, una luz, un enchufe, un sensor de puerta y uno de movimiento. Deja para el final cortinas, relés y cerradura: son lo más caro y lo que más cuesta deshacer.</p>
+<h3>¿Baja la cuenta de la luz?</h3>
+<p>Con ampolletas LED, casi nada. Apagar dos horas antes cuatro de 10 W ahorra 24 kWh al año, y el propio sistema gasta unos 17 en espera. Quedan <strong>$1.400 al año</strong>. Donde sí se nota es en la calefacción: por ejemplo, cortarla cuando alguien abre la ventana.</p>
+</section>
+
+<section id="ubicar">
+<h2>Dónde poner el hub</h2>
+<figure class="article-img"><img src="donde-poner-hub-zigbee-cobertura-casa.jpg" alt="Plano de una casa de dos pisos con el hub en una esquina dentro del mueble de la TV, con 57 % de señal firme, y con el hub al centro, con 100 %; al lado, barras para tres casas típicas" loading="lazy" width="1600" height="900"><div class="caption">Verde: señal firme. Amarillo: puede fallar. Rojo: sin señal.</div></figure>
+<p>Calculamos la señal en tres casas típicas. Con el hub en una esquina y dentro del mueble de la TV, entre 57 y 81 % de la casa queda con señal firme. <strong>Al centro y al aire, el 100 %.</strong> No costó un peso.</p>
+<ul>
+<li>Ponlo a la vista, a media altura y a un metro del router, la TV y los discos externos.</li>
+<li>Si usas un adaptador USB, conéctalo a un puerto USB 2.0 con un cable de extensión.</li>
+<li>¿No puedes moverlo? Un enchufe Zigbee o Thread a mitad de camino repite la señal. Los sensores a pila no repiten.</li>
+</ul>
+<div class="note pack-callout"><strong>¿Y en tu casa?</strong> Con el <a href="/producto-digital/pack-casa-inteligente">Pack Casa Inteligente</a> dibujas tu plano, ves dónde llega la señal y simulas un día con 16 reglas antes de comprar. Vale <span data-price-slug="pack-casa-inteligente">$7.990</span>.</div>
+</section>
+
+<section id="automatizaciones">
+<h2>Automatizaciones que sí se usan</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Regla</th><th>El detalle que la hace servir</th></tr></thead>
+<tbody>
+<tr><td>Luz del pasillo por movimiento</td><td>Solo de noche, al 30 %, y se apaga a los 3 minutos</td></tr>
+<tr><td>Luz del baño</td><td>Espera 10 minutos: el sensor no ve a quien está quieto</td></tr>
+<tr><td>Lámpara al atardecer</td><td>Necesita una pareja: «al llegar, si está oscuro»</td></tr>
+<tr><td>Nadie en casa: apagar todo</td><td>Espera 10 minutos y usa la ubicación de la app</td></tr>
+<tr><td>Buenas noches</td><td>Un botón en el velador, no una hora fija</td></tr>
+<tr><td>Puerta abierta</td><td>Avisa a los 10 minutos, no al segundo</td></tr>
+<tr><td>Extractor del baño</td><td>Prende sobre 70 % de humedad y apaga bajo 60 %</td></tr>
+<tr><td>Terminó la lavadora</td><td>Consumo bajo 5 W por 3 minutos, para no confundir una pausa</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><strong>No confíes solo en el WiFi del celular</strong> para saber si hay alguien. Muchos teléfonos lo sueltan al dormir, y la casa se apagaría contigo adentro.</div>
+<h3>El error que encontramos al simular un día</h3>
+<figure class="article-img"><img src="ejemplo-automatizaciones-casa-un-dia.jpg" alt="Línea de tiempo de un día de invierno: con la regla solo al atardecer la lámpara nunca se enciende; al agregar la regla al llegar, se enciende a las 18:40" loading="lazy" width="1600" height="900"><div class="caption">La casa estaba vacía cuando la regla se revisó.</div></figure>
+<p>Una regla muy común es «enciende la lámpara al atardecer, si hay alguien en casa». Con un horario de oficina, en invierno, <strong>no se activa nunca</strong>: se revisa a las 17:37, cuando no hay nadie. Falta otra que parta al llegar.</p>
+<p>Lo vimos con un simulador propio. Para confiar en él, corrimos 63 días, con reglas de ejemplo y al azar, también en Home Assistant con sensores virtuales. Coincidió cada acción.</p>
+</section>
+
+<section id="sin-internet">
+<h2>Qué sigue funcionando sin internet</h2>
+<figure class="article-img"><img src="domotica-sin-internet-que-sigue-funcionando.jpg" alt="Tabla que muestra qué funciona sin internet con Home Assistant, un hub local, Alexa o Google con hub, y una app WiFi en la nube" loading="lazy" width="1600" height="900"><div class="caption">La prueba es simple: desconecta el cable de internet, no la corriente.</div></figure>
+<p>Lo que importa es <strong>dónde vive la regla</strong>. Si está en un hub de tu casa, sigue. Si está en la nube, se detiene. No es cosa de WiFi o Zigbee: un relé Shelly, por ejemplo, es WiFi y se controla dentro de la casa sin su nube.</p>
+<p>Deja en local las luces, la sirena y el sensor de agua. La voz y el control desde afuera pueden depender de internet.</p>
+</section>
+
+<section id="seguridad">
+<h2>Electricidad, sello SEC y privacidad</h2>
+<ul>
+<li><strong>Sello SEC:</strong> escanea el QR del enchufe o busca su número en el sitio de la SEC. Si lo traes de afuera sin sello, nadie en Chile comprobó que sea seguro.</li>
+<li><strong>Relé detrás del interruptor:</strong> trabaja a 220 V y la mayoría pide cable neutro, que en muchas casas no llega a esa caja. Lo instala un electricista autorizado por la SEC.</li>
+<li><strong>Nada de estufas ni hervidores</strong> encendidos a distancia. Más detalle en <a href="/blog/enchufes-inteligentes-guia-de-compra-wifi-zigbee-y-medicion-de-consumo">enchufes inteligentes</a>.</li>
+<li><strong>Humo y gas:</strong> el detector debe sonar por sí solo. El aviso al celular es un extra.</li>
+<li><strong>Cuentas:</strong> una contraseña por app, verificación en dos pasos y ningún puerto del router abierto.</li>
+<li><strong>Personas:</strong> cámaras y micrófonos, solo con acuerdo de quienes viven ahí.</li>
+</ul>
+</section>
+
+<section id="errores">
+<h2>Errores que salen caros</h2>
+<ul>
+<li>Comprar diez aparatos antes de probar uno.</li>
+<li>Mezclar marcas WiFi sin mirar si tu hub o tu app las une.</li>
+<li>Dejar el interruptor de la pared apagado: la ampolleta inteligente se queda sin corriente y deja de repetir señal.</li>
+<li>Botar la caja con el código Matter. Sácale una foto: sin él, no podrás volver a emparejar.</li>
+<li>Partir por la cerradura. Es la que peor se siente cuando falla. Que tenga llave física.</li>
+<li>No explicarle a nadie más cómo prender todo a mano.</li>
+</ul>
+</section>
 
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Necesito cambiar toda la instalación eléctrica para tener una casa inteligente?</summary><p>No. La domótica moderna funciona sobre la instalación eléctrica existente: las bombillas inteligentes se atornillan en el portalámparas normal, los enchufes se enchufan en el tomacorriente normal, y los sensores funcionan con baterías. No se necesita obra eléctrica para empezar. Los únicos dispositivos que pueden requerir intervención en la instalación son los relés empotrados (tipo Shelly) que se instalan detrás del interruptor, y las cerraduras y persianas motorizadas, pero esos son pasos avanzados, no de inicio.</p></details>
-<details><summary>¿Qué pasa con mis dispositivos inteligentes si se cae internet?</summary><p>Depende de si el procesamiento es local o en nube. Las automatizaciones que corren en un hub local (Home Assistant, Hue Bridge, Aqara Hub) siguen funcionando sin internet. Las que dependen de la nube (Alexa Routines, Google Home, apps de fabricantes baratos) dejan de funcionar hasta que vuelve la conexión. Los dispositivos en sí siguen encendiéndose y apagándose de forma manual, pero las automatizaciones y el control por voz se pierden.</p></details>
-<details><summary>¿Zigbee o WiFi para empezar?</summary><p>WiFi es más simple para los primeros 3-5 dispositivos porque no necesita hub adicional. Zigbee es mejor a partir de ese punto: no satura el WiFi, los sensores con batería duran mucho más, y la red mesh mejora la cobertura con cada dispositivo que agregas. La combinación ideal es WiFi para enchufes y relés (donde la alimentación no es problema) y Zigbee para sensores y luces (donde el bajo consumo y la red mesh importan).</p></details>
-<details><summary>¿Es segura una cerradura inteligente?</summary><p>Las cerraduras inteligentes de marcas reconocidas (Aqara, Yale, Nuki, August) usan cifrado de comunicación y tienen mecanismo de llave física de respaldo. El riesgo real no es que alguien 'hackee' la cerradura (es extraordinariamente difícil con cifrado moderno) sino que la batería se agote y no hayas configurado el aviso de batería baja, o que el hub falle y pierdas el control remoto. La llave física de respaldo es la red de seguridad que ninguna cerradura inteligente debería omitir.</p></details>
-<details><summary>¿Puedo empezar con domótica sin un asistente de voz (Alexa, Google, Siri)?</summary><p>Sí, y de hecho muchos usuarios avanzados prefieren no depender de un asistente de voz. Las automatizaciones que realmente aportan valor son las que se ejecutan solas por condiciones (movimiento, hora, presencia, estado de un sensor), no las que necesitan que digas algo en voz alta. Un hub con su app es suficiente para controlar todo desde el teléfono y para programar automatizaciones sin necesidad de voz.</p></details>
-</div>
+<details><summary>¿Cuánto cuesta automatizar una casa en Chile?</summary><p>Con luces y enchufes WiFi, desde unos $75.000 para seis aparatos. Con hub y sensores, entre $249.000 y $462.000 para doce, según el sistema. Conviene partir con cinco, cerca de $111.000. Son precios de diciembre de 2026, con algunos estimados.</p></details>
+<details><summary>¿Es mejor Zigbee o WiFi para una casa inteligente?</summary><p>Zigbee para sensores a pila y para muchas luces, porque gasta poco y los aparatos enchufados repiten la señal. WiFi para dos o tres enchufes, porque no pide hub. Se pueden usar los dos juntos.</p></details>
+<details><summary>¿Necesito un hub?</summary><p>Para unas pocas luces y enchufes WiFi, no. Para sensores de puerta, movimiento o agua, casi siempre sí. También lo necesitas si quieres que las reglas sigan funcionando sin internet.</p></details>
+<details><summary>¿Qué es Matter y conviene esperar?</summary><p>Es un idioma común para que un aparato funcione con varias marcas. No hace falta esperar: elige un hub compatible con Matter y compra lo que sirva hoy, aunque sea Zigbee. Tu hub hará de puente.</p></details>
+<details><summary>¿Hay que cambiar la instalación eléctrica?</summary><p>No para empezar. Ampolletas, enchufes y sensores a pila se instalan sin obras. Los relés detrás del interruptor sí intervienen la red de 220 V: los pone un electricista autorizado por la SEC.</p></details>
+<details><summary>¿Se puede en una casa arrendada?</summary><p>Sí. Usa ampolletas, enchufes y sensores con cinta adhesiva, y guarda las ampolletas originales. Al irte, te llevas todo. Evita relés, cerraduras y cortinas empotradas sin permiso del dueño.</p></details>
+<details><summary>¿Se puede sin Alexa ni Google?</summary><p>Sí. Las reglas más útiles se activan solas, por movimiento, hora o puerta. Un hub local con su app, o Home Assistant, funciona sin asistente de voz y sin micrófonos en la casa.</p></details></div>
 </section>
 
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. El código, las conexiones y los precios son referenciales y deben verificarse con tu proveedor y tu propio hardware. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. No probamos los hubs ni los sensores nombrados. La señal y los costos son cálculos nuestros, y las reglas se ejecutaron en Home Assistant con sensores virtuales. Los trabajos a 220 V son para un instalador autorizado por la SEC. Si detectas un error en esta guía, por favor <a href="/contact">avísanos</a>.</p>
 
 <div class="cta">
   <h3>Sigue aprendiendo</h3>
@@ -410,13 +469,24 @@ details p{padding-top:10px;margin-bottom:0}
 </article>
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Referencias que sustentan los conceptos generales de la guía. Los valores exactos pueden variar según el fabricante.</p>
+<p style="font-size:.9rem;color:#57534a;">Los precios se vieron en diciembre de 2026 y cambian seguido. La cobertura por casa, los costos y los días simulados son cálculos propios.</p>
 <ul>
-<li><a href="https://csa-iot.org/all-solutions/matter/" target="_blank" rel="noopener noreferrer">CSA — Estándar Matter</a></li>
-<li><a href="https://zigbeealliance.org/" target="_blank" rel="noopener noreferrer">Connectivity Standards Alliance — Zigbee</a></li>
-<li><a href="https://www.home-assistant.io/" target="_blank" rel="noopener noreferrer">Home Assistant — Documentación oficial</a></li>
+<li><a href="https://csa-iot.org/newsroom/matter-1-5-introduces-cameras-closures-and-enhanced-energy-management-capabilities/" target="_blank" rel="noopener noreferrer">CSA — Novedades de Matter 1.5 (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/faq/works-without-internet/" target="_blank" rel="noopener noreferrer">Home Assistant — Qué funciona sin internet (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/blog/2025/10/15/yellow-end-of-life/" target="_blank" rel="noopener noreferrer">Home Assistant — Fin de la producción del Yellow (en inglés)</a></li>
+<li><a href="https://www.home-assistant.io/integrations/device_tracker" target="_blank" rel="noopener noreferrer">Home Assistant — Saber quién está en casa (en inglés)</a></li>
+<li><a href="https://connectzbt1.home-assistant.io/connectivity" target="_blank" rel="noopener noreferrer">Home Assistant — Interferencias con Zigbee y Thread (en inglés)</a></li>
+<li><a href="https://developer.amazon.com/es-ES/docs/smarthome/wwa-connection-options.html" target="_blank" rel="noopener noreferrer">Amazon — Conexión local de aparatos con Alexa (en inglés)</a></li>
+<li><a href="https://matterhome.io/guides/ikea-matter-range-do-you-need-dirigera" target="_blank" rel="noopener noreferrer">MatterHome — Qué necesitan los aparatos Matter de IKEA (en inglés)</a></li>
+<li><a href="https://www.ikea.com/cl/es/p/dirigera-hub-para-productos-inteligentes-blanco-inteligente-10503406/" target="_blank" rel="noopener noreferrer">IKEA Chile — Hub DIRIGERA</a></li>
+<li><a href="https://community.tp-link.com/en/smart-home/stories/detail/1302" target="_blank" rel="noopener noreferrer">TP-Link — Cuántos aparatos soporta un router (en inglés)</a></li>
+<li><a href="https://www.shelly.com/pl/blogs/documentation/shelly-1l-gen4" target="_blank" rel="noopener noreferrer">Shelly — Relé que no necesita neutro (en inglés)</a></li>
+<li><a href="https://www.itu.int/dms_pubrec/itu-r/rec/p/R-REC-P.2040-3-202308-I!!PDF-E.pdf" target="_blank" rel="noopener noreferrer">ITU-R P.2040 — Materiales de construcción y señal de radio (PDF, en inglés)</a></li>
+<li><a href="https://www.chileatiende.gob.cl/fichas/24131-verificar-la-certificacion-de-productos-electricos-y-de-combustibles" target="_blank" rel="noopener noreferrer">ChileAtiende — Verificar el sello SEC de un producto</a></li>
+<li><a href="https://tienda.mercadolibre.cl/aqara" target="_blank" rel="noopener noreferrer">Aqara en Mercado Libre Chile — Precios de sensores</a></li>
+<li><a href="https://www.spdigital.cl/ampolleta-tapo-smart-wi-fi-light-bulb-multicolor/" target="_blank" rel="noopener noreferrer">SP Digital — Precio de la ampolleta Tapo L530E</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 5 de septiembre de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 29 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -480,5 +550,6 @@ details p{padding-top:10px;margin-bottom:0}
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
