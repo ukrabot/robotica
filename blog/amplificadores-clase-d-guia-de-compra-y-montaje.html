@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Amplificadores Clase D: Guía de Compra y Montaje</title>
-<meta name="description" content="Guía completa de amplificadores de audio Clase D: TPA3255 vs MA12070 vs TPA3116D2, fuentes de alimentación, filtro LC de salida, PFFB y montaje sin ruido ni zumbidos.">
+<meta name="description" content="Amplificadores clase D: watts reales del TPA3255 y TPA3116, qué fuente usar, precios en Chile y cómo conectarlos con tierra segura y sin zumbidos.">
 <meta name="author" content="Alberto Gallardo">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://www.ukrabot.cl/blog/amplificadores-clase-d-guia-de-compra-y-montaje">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Amplificadores Clase D: Guía de Compra y Montaje">
-<meta property="og:description" content="Guía completa de amplificadores de audio Clase D: TPA3255 vs MA12070 vs TPA3116D2, fuentes de alimentación, filtro LC de salida, PFFB y montaje sin ruido ni zumbidos.">
-<meta property="og:image" content="https://www.ukrabot.cl/blog/amplificador_clase_d_esquema.svg">
+<meta property="og:description" content="Cuántos watts llegan de verdad, qué fuente elegir, qué comprar en Chile y cómo quitar un zumbido sin tocar la tierra.">
+<meta property="og:image" content="https://www.ukrabot.cl/blog/amplificador-clase-d-fuente-parlantes.jpg">
 <meta property="og:url" content="https://www.ukrabot.cl/blog/amplificadores-clase-d-guia-de-compra-y-montaje">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Robótica e IA">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Amplificadores Clase D: Guía de Compra y Montaje">
-<meta name="twitter:description" content="Guía completa de amplificadores de audio Clase D: TPA3255 vs MA12070 vs TPA3116D2, fuentes de alimentación, filtro LC de salida, PFFB y montaje sin ruido ni zumbidos.">
-<meta name="twitter:image" content="https://www.ukrabot.cl/blog/amplificador_clase_d_esquema.svg">
+<meta name="twitter:description" content="Cuántos watts llegan de verdad, qué fuente elegir, qué comprar en Chile y cómo quitar un zumbido sin tocar la tierra.">
+<meta name="twitter:image" content="https://www.ukrabot.cl/blog/amplificador-clase-d-fuente-parlantes.jpg">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "TechArticle",
   "headline": "Amplificadores Clase D: Guía de Compra y Montaje",
-  "description": "Guía completa de amplificadores de audio Clase D: TPA3255 vs MA12070 vs TPA3116D2, fuentes de alimentación, filtro LC de salida, PFFB y montaje sin ruido ni zumbidos.",
+  "description": "Amplificadores clase D: watts reales del TPA3255 y TPA3116, qué fuente usar, precios en Chile y cómo conectarlos con tierra segura y sin zumbidos.",
   "author": {
     "@type": "Person",
     "name": "Alberto Gallardo",
@@ -49,15 +49,15 @@
     }
   },
   "datePublished": "2026-08-15",
-  "dateModified": "2026-08-15",
+  "dateModified": "2026-12-29",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.ukrabot.cl/blog/amplificadores-clase-d-guia-de-compra-y-montaje"
   },
-  "image": "https://www.ukrabot.cl/blog/amplificador_clase_d_esquema.svg",
+  "image": "https://www.ukrabot.cl/blog/amplificador-clase-d-fuente-parlantes.jpg",
   "proficiencyLevel": "Intermedio - Avanzado",
-  "dependencies": "Placa amplificadora Clase D (TPA3255 / MA12070), fuente de alimentación conmutada industrial (Mean Well LRS-350-48 o 24V), cables de audio apantallados, caja metálica de aluminio, multímetro",
-  "wordCount": "3400",
+  "dependencies": "Placa amplificadora Clase D (TPA3255 / MA12070), fuente de alimentación conmutada industrial (Mean Well LRS-350-48 o 24V), cables de audio apantallados, caja metálica con conexión a tierra, multímetro",
+  "wordCount":"1938",
   "inLanguage": "es-CL"
 }
 </script>
@@ -89,54 +89,7 @@
 }
 </script>
 
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "¿Por qué un amplificador Clase D suena 'frío' o 'digital' según algunos audiófilos?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Esa reputación proviene de los primeros chips de los años 90 con bajas frecuencias de conmutación y filtros LC pobres. Los chips modernos de alta gama (TPA3255 con PFFB, Hypex Ncore, Purifi Eigentakt) tienen tasas de distorsión y ruido inaudibles (< 0.002%), con una neutralidad y transparencia idénticas a los mejores amplificadores Clase AB de miles de dólares."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Qué pasa si alimento mi placa TPA3255 con una fuente de 12V de PC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Funcionará, pero la potencia de salida quedará severamente limitada a menos de 10 Watts por canal antes de entrar en distorsión por recorte (clipping), desaprovechando completamente el potencial del circuito."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Necesita disipador térmico con ventilador un amplificador Clase D?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "En aplicaciones domésticas normales de música estéreo, un buen disipador pasivo de aluminio anodizado es más que suficiente debido a su eficiencia del 90%. Solo se recomienda ventilación forzada en aplicaciones de megafonía continua (PA) o en subwoofers sometidos a tonos senoidales constantes a máxima potencia."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Puedo conectar un amplificador Clase D en modo puente mono (PBTL)?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Sí. La mayoría de las placas basadas en TPA3255 o TPA3116 tienen micro-interruptores o jumpers para configurar el chip en Parallel Bridge Tied Load (PBTL). Esto une las salidas en paralelo duplicando la entrega de corriente para alimentar subwoofers exigentes de 2 Ω con hasta 600 W pico."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "¿Por qué se calientan los inductores del filtro de salida LC?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Los inductores de salida deben estar construidos con núcleos toroidales de polvo de hierro especial o ferritas blindadas de bajas pérdidas por histéresis a 400 kHz (como Sagami, Coilcraft o Wurth). Si la placa usa inductores baratos de núcleo sólido no blindados, se calentarán intensamente debido a las corrientes parásitas de Foucault generadas por la portadora PWM."
-      }
-    }
-  ]
-}
-</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Cuántos watts necesito para un living?", "acceptedAnswer": {"@type": "Answer", "text": "Con parlantes de 87 dB y a 2,5 metros, unos 20 W limpios por canal bastan para escuchar fuerte. Si tus parlantes son de 84 dB, el doble. Más potencia da margen para los golpes, no mejor sonido."}}, {"@type": "Question", "name": "¿Qué pasa si alimento un TPA3255 con 12 V?", "acceptedAnswer": {"@type": "Answer", "text": "No enciende. El chip necesita entre 18 y 53,5 V. Para 12 V elige una placa con TPA3116D2, que parte en 4,5 V y entrega unos 13 W en 4 Ω con ese voltaje."}}, {"@type": "Question", "name": "¿Un amplificador clase D necesita disipador?", "acceptedAnswer": {"@type": "Answer", "text": "Los de potencia, sí. Con música fuerte, un TPA3255 estéreo bota unos 6 W de calor, y hasta 26 W con un tono continuo. El chip es muy chico: sin disipador se protege y se corta. El ventilador rara vez hace falta en casa."}}, {"@type": "Question", "name": "¿Puedo conectar parlantes de 4 Ω y de 8 Ω?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Con 4 Ω entrega casi el doble de watts y exige más a la fuente. No bajes de 4 Ω por canal, salvo que la ficha lo permita o uses el modo mono en paralelo."}}, {"@type": "Question", "name": "¿Qué es el modo PBTL o mono?", "acceptedAnswer": {"@type": "Answer", "text": "Une los dos canales para mover un solo parlante de baja impedancia, como un subwoofer de 2 Ω. El TPA3255 da así 480 W limpios. Se activa con un puente en la placa. No unas las salidas de una placa que no esté en ese modo."}}, {"@type": "Question", "name": "¿Por qué se calientan las bobinas aunque no suene nada?", "acceptedAnswer": {"@type": "Answer", "text": "Por la corriente de conmutación, que circula siempre. Con 48 V y 10 µH son unos 2,7 A de punta a punta. Tibias es normal. Si queman, suelen ser de mala calidad o estar cerca de saturarse."}}]}</script>
 
 <style>
 :root{--ink:#f6f4ee;--card:#ffffff;--text:#1e1b15;--muted:#57534a;--quiet:#8b8577;--gold:#a97b23;--gold-bright:#e4c07a;--blue:#2f6fb0;--line:rgba(30,25,15,.09)}
@@ -276,6 +229,24 @@ details p{padding-top:10px;margin-bottom:0}
     gtag('config', 'G-1ZVHF8X35Q');
   </script>
 
+<style>
+.pack-link{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;margin:48px 0;padding:28px;border:1px solid rgba(169,123,35,.35);border-radius:18px;background:#fff;box-shadow:0 18px 40px rgba(30,25,15,.07)}
+.pack-link .pack-link-img img{width:100%;height:auto;border-radius:12px;display:block}
+.pack-link .pack-tag{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#a97b23}
+.pack-link h2{font-family:Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.2;margin:8px 0 12px;color:#1e1b15}
+.pack-link h2 a{color:inherit;text-decoration:none}
+.pack-link h2 a:hover{text-decoration:underline}
+.pack-link p{margin:0 0 12px}
+.pack-link ul{padding-left:20px;margin:0 0 16px}
+.pack-link li{margin-bottom:6px}
+.pack-link .pack-price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:4px 0 14px}
+.pack-link .pack-price strong{font-family:Georgia,serif;font-size:2rem;font-weight:400;color:#1e1b15}
+.pack-link .pack-price span{color:#57534a;font-size:.9rem}
+.pack-link .pack-link-btn{display:inline-block;padding:13px 24px;border-radius:999px;background:#a97b23;color:#fff;font-weight:700;text-decoration:none;font-size:1rem}
+.pack-link .pack-link-btn:hover{background:#8d6519}
+.pack-callout a{font-weight:600}
+@media (max-width:820px){.pack-link{grid-template-columns:1fr;gap:20px;padding:20px}.pack-link h2{font-size:1.5rem}}
+</style>
 <style id="ig-css">
 .nav-inner .nav-links{margin-left:auto}
 .nav-toggle,.mnav-btn{order:2}
@@ -311,162 +282,187 @@ details p{padding-top:10px;margin-bottom:0}
 </nav>
 
 <header class="hero">
-  <img src="amplificador_clase_d_esquema.svg" alt="Amplificadores Clase D: Guía de Compra y Montaje" fetchpriority="high">
+  <img src="amplificador-clase-d-fuente-parlantes.jpg" alt="Ilustración de un amplificador clase D abierto, con su fuente de 48 V, el chip bajo el disipador y las bobinas del filtro, conectado a dos parlantes y junto a un multímetro" fetchpriority="high">
   <div class="hero-inner">
-    <div class="eyebrow">Audio y Electrónica de Sonido · Actualizado el <time datetime="2026-08-15">15 de agosto de 2026</time></div>
+    <div class="eyebrow">Audio y Electrónica de Sonido · Actualizado el <time datetime="2026-12-29">29 de diciembre de 2026</time></div>
     <h1>Amplificadores Clase D: Guía de Compra y Montaje</h1>
-    <p>Fundamentos de conmutación PWM de alta frecuencia, comparativa de chipsets (Texas Instruments TPA3255, Infineon MA12070, TPA3116D2), cálculo de fuentes SMPS, filtro de reconstrucción LC, retroalimentación PFFB y masa en estrella.</p>
-    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 19 min de lectura</p>
+    <p>Cuántos watts entrega de verdad, qué fuente usar, qué comprar en Chile y cómo conectarlo sin zumbidos ni riesgo.</p>
+    <p class="byline">Por <a href="/about">Alberto Gallardo</a>, Analista Programador Computacional · 8 min de lectura</p>
   </div>
 </header>
 
 <main class="container article-body">
 <article>
 
-<div class="article-img">
-  <img src="amplificador_clase_d_esquema.svg" alt="Cadena de señal de audio en un amplificador Clase D: modulación PWM, puente H MOSFET de potencia, filtro LC pasivo y circuito de masa en estrella." loading="lazy">
-  <div class="caption">Cadena de señal de audio en un amplificador Clase D: modulación PWM, puente H MOSFET de potencia, filtro LC pasivo y circuito de masa en estrella.</div>
-</div>
-
 <nav class="toc" aria-label="Índice del contenido">
   <h2>Contenido de la guía</h2>
   <ol>
-    <li><a href="#que-es-clase-d">Principios de operación: por qué la Clase D domina el audio moderno</a></li>
-<li><a href="#comparativa-chipsets">Comparativa de chipsets líderes: TPA3255 vs MA12070 vs TPA3116D2</a></li>
-<li><a href="#tecnologia-pffb">La revolución del Post-Filter Feedback (PFFB)</a></li>
-<li><a href="#fuente-alimentacion-dimensionamiento">Fuentes de alimentación (SMPS) y dimensionamiento eléctrico</a></li>
-<li><a href="#montaje-masa-estrella">Montaje en chasis, topología de masa en estrella y eliminación de ruido</a></li>
-<li><a href="#faq">Preguntas frecuentes</a></li>
+    <li><a href="#que-es">Qué es un amplificador clase D</a></li>
+    <li><a href="#watts">¿Cuántos watts entrega de verdad?</a></li>
+    <li><a href="#chips">TPA3255, TPA3251, TPA3116D2 y MA12070</a></li>
+    <li><a href="#fuente">Qué fuente de poder usar</a></li>
+    <li><a href="#pffb">¿Vale la pena el PFFB?</a></li>
+    <li><a href="#comprar">Qué comprar en Chile</a></li>
+    <li><a href="#montaje">Cómo conectarlo sin riesgo</a></li>
+    <li><a href="#ruido">Zumbido, pito o soplido: cómo quitarlo</a></li>
+    <li><a href="#faq">Preguntas frecuentes</a></li>
   </ol>
 </nav>
 
-<section id="que-es-clase-d">
-<h2>Principios de operación: por qué la Clase D domina el audio moderno</h2>
+<aside id="pack" class="pack-link" data-ukr-pack="pack-amplificador-clase-d" aria-labelledby="pack-t">
+  <a class="pack-link-img" href="/producto-digital/pack-amplificador-clase-d" tabindex="-1" aria-hidden="true"><img src="/blog/pack-amplificador-clase-d.jpg" alt="" width="1200" height="800" loading="lazy"></a>
+  <div>
+    <span class="pack-tag">Pack digital de esta guía · descarga inmediata</span>
+    <h2 id="pack-t"><a href="/producto-digital/pack-amplificador-clase-d">Pack Amplificador Clase D: watts reales, conexión segura y cero zumbidos</a></h2>
+    <p>Descubre los watts reales de un amplificador clase D, obtén un plano de conexión con la tierra bien puesta y encuentra el origen de un zumbido grabándolo con el teléfono.</p>
+    <ul><li>Herramienta que se abre con doble clic en el navegador, sin internet: watts reales según tu chip, tu fuente y tu parlante, y cuántos necesitas para tu pieza</li><li>Plano de conexiones, pasos y lista de materiales según tu fuente, tu caja y tu equipo de audio, listo para imprimir</li><li>Detector de ruidos: suelta una grabación del zumbido y te dice de dónde suele venir y qué probar primero</li><li>Curva de agudos con 4, 6 y 8 Ω, con y sin PFFB, más cálculo de bobina, cable y condensadores</li><li>Seis señales de prueba en .wav: canales, polaridad, ruido rosa, dos tonos y barrido</li><li>Planificador en Excel con 14 hojas: potencia, volumen, fuente, filtro, cable, calor, comparación de seis modelos, costo, encendido y bitácora de ruidos</li><li>Guía en PDF de 18 páginas, tres hojas para imprimir, dos planos y cinco diagramas</li></ul>
+    <div class="pack-price"><strong data-price-slug="pack-amplificador-clase-d">$7.990</strong><span>Pago único · archivo .zip</span></div>
+    <a class="pack-link-btn" href="/producto-digital/pack-amplificador-clase-d">Ver el pack completo</a>
+  </div>
+</aside>
 
-<p>Durante décadas, el mundo del audio de alta fidelidad estuvo dominado por amplificadores lineales en <strong>Clase AB</strong> o <strong>Clase A</strong>. Aunque ofrecían una excelente linealidad, su eficiencia energética teórica rara vez superaba el 50% a 65% (y menos del 25% en Clase A pura), disipando el resto de la potencia en forma de calor masivo que requería transformadores toroidales gigantescos y pesados disipadores de aluminio.</p>
-<p>El amplificador <strong>Clase D</strong> no es un amplificador "digital" (la letra D fue simplemente la siguiente en la nomenclatura tras la Clase C). Es un amplificador <strong>de conmutación analógica por modulación de ancho de pulso (PWM)</strong>:</p>
+<p><strong>Respuesta corta:</strong> para un living, compra un estéreo con chip <strong>TPA3255 y fuente de 32 a 48 V</strong>; en Chile los hay desde unos $74.000. Para un escritorio basta uno con TPA3116D2 y 24 V. No te fíes del número de la caja: con una fuente de 48 V y 5 A, uno de «300 W» entrega cerca de <strong>133 W limpios en 8 Ω</strong>, y tú usas menos de 1 W casi todo el tiempo.</p>
+
+<div class="warning"><strong>Corrección importante de seguridad.</strong> La versión anterior de esta guía decía que la tierra del enchufe se uniera al chasis por una resistencia de 10 Ω. <strong>Eso es peligroso.</strong> Va directo al metal de la caja. Si armaste el tuyo así, desenchúfalo y corrígelo: <a href="#montaje">aquí explicamos cómo</a>.</div>
+
+<section id="que-es">
+<h2>Qué es un amplificador clase D</h2>
+<p>La «D» no significa digital: es la letra que seguía. En vez de regular la corriente como una llave de agua a medio abrir, estos amplificadores <strong>abren y cierran por completo</strong>, unas 400.000 veces por segundo.</p>
 <ol>
-  <li>La señal de audio analógica de entrada se compara con una onda triangular de alta frecuencia (entre 300 kHz y 600 kHz).</li>
-  <li>El modulador genera un tren de pulsos cuadrados cuyo ciclo de trabajo (Duty Cycle) varía en función de la amplitud de la música.</li>
-  <li>Los transistores MOSFET de potencia del puente H operan exclusivamente en dos estados: <em>completamente abiertos (resistencia infinita, corriente cero) o completamente saturados (resistencia casi nula, caída de voltaje mínima)</em>. En ambos estados, la potencia disipada internamente ($P = V \cdot I$) es teóricamente cero.</li>
-  <li>Un <strong>filtro pasabajo LC pasivo</strong> en la salida reconstruye la señal senoidal audible eliminando la portadora de alta frecuencia antes de llegar a los altavoces.</li>
+<li>Comparan tu música con una onda triangular muy rápida.</li>
+<li>De ahí salen pulsos, más anchos o más angostos según la señal.</li>
+<li>Los transistores conectan el parlante a la fuente siguiendo esos pulsos.</li>
+<li>Una bobina y un condensador los promedian. Lo que queda es la música.</li>
 </ol>
-<div class="note"><strong>Resultado de ingeniería:</strong> Eficiencias energéticas superiores al <strong>90% a 93%</strong>, permitiendo entregar 300 W por canal en placas del tamaño de una tarjeta de crédito que apenas se entibian durante horas de uso a alto volumen.</div>
-
+<p>Como los transistores casi no pasan tiempo a medio abrir, pierden poco calor: la eficiencia llega cerca del 90 % a potencia alta. Aun así necesitan disipador. ¿Suenan fríos? Los chips actuales distorsionan menos de 0,01 % hasta cerca del máximo. El parlante y la pieza cambian mucho más el sonido.</p>
 </section>
-<section id="comparativa-chipsets">
-<h2>Comparativa de chipsets líderes: TPA3255 vs MA12070 vs TPA3116D2</h2>
 
-<p>Al armar o comprar un amplificador DIY, la elección del circuito integrado principal define el techo de rendimiento audiófilo y la potencia disponible:</p>
+<section id="watts">
+<h2>¿Cuántos watts entrega de verdad?</h2>
+<figure class="article-img"><img src="watts-reales-amplificador-clase-d.jpg" alt="Barras de un amplificador anunciado con 300 W: 162 W distorsionando, 133 W limpios, 104 W sostenidos con dos canales, y 0,2 W en promedio con 20 W en los golpes para música a 75 dB" loading="lazy" width="1600" height="900"><div class="caption">TPA3255 con fuente de 48 V y 5 A, y parlantes de 8 Ω.</div></figure>
+<p>Tres trucos inflan el número de la caja:</p>
+<ul>
+<li><strong>Medir distorsionando.</strong> El TPA3255 da 315 W por canal en 4 Ω al 10 % de distorsión. Limpio, al 1 %, son 260.</li>
+<li><strong>Usar la impedancia más baja.</strong> El mismo chip baja a 150 W limpios con 8 Ω.</li>
+<li><strong>Olvidar la fuente.</strong> El Fosi ZA3 se anuncia con 180 W por canal, pero viene con 48 V y 5 A: son 240 W en total. Con los dos canales a la vez, sostiene poco más de 100 cada uno.</li>
+</ul>
+<h3>¿Cuántos necesitas?</h3>
+<p>Con parlantes de 87 dB, a 2,5 metros, escuchar con ganas (75 dB) pide <strong>0,2 W en promedio y unos 20 W en los golpes</strong>. Doblar los watts sube solo 3 dB. Antes de gastar en potencia, mira la sensibilidad del parlante: pasar de 84 a 90 dB vale por un amplificador cuatro veces mayor.</p>
+<div class="note pack-callout"><strong>¿Y tu amplificador?</strong> El <a href="/producto-digital/pack-amplificador-clase-d">Pack Amplificador Clase D</a> calcula sus watts reales, dibuja tu plano de conexión y reconoce un zumbido a partir de una grabación. Vale <span data-price-slug="pack-amplificador-clase-d">$7.990</span>.</div>
+</section>
+
+<section id="chips">
+<h2>TPA3255, TPA3251, TPA3116D2 y MA12070</h2>
 <div class="table-wrap">
 <table>
-<thead>
-<tr>
-<th>Chipset / Fabricante</th>
-<th>Arquitectura</th>
-<th>Potencia Máxima (THD 1%)</th>
-<th>Rango de Voltaje DC</th>
-<th>THD+N Típico</th>
-<th>Soporte PFFB</th>
-<th>Perfil y Recomendación</th>
-</tr>
-</thead>
+<thead><tr><th>Chip</th><th>Voltaje</th><th>Limpio, por canal</th><th>Máximo, distorsionando</th><th>Ojo con</th></tr></thead>
 <tbody>
-<tr>
-<td><strong>Texas Instruments TPA3255</strong></td>
-<td>PurePath Ultra-HD (Puente H Clásico)</td>
-<td>2 × 315 W (4Ω @ 51V)<br>2 × 150 W (8Ω @ 48V)</td>
-<td>18 V a 53.5 V DC</td>
-<td>0.005 %</td>
-<td>Sí (Nativo o modificado)</td>
-<td><strong>El rey de la potencia y calidad audiófila:</strong> Graves profundos, dinámica brutal y excelente micro-detalle. Requiere fuente de 48V.</td>
-</tr>
-<tr>
-<td><strong>Infineon MERUS MA12070</strong></td>
-<td>Conmutación Multinivel (5 niveles)</td>
-<td>2 × 80 W (4Ω @ 26V)<br>2 × 40 W (8Ω @ 26V)</td>
-<td>4.5 V a 26.0 V DC</td>
-<td>0.003 %</td>
-<td>No requiere</td>
-<td><strong>Eficiencia extrema y cero filtro LC:</strong> No necesita inductores grandes de salida ni disipador. Ideal para audio de escritorio y cajas a batería.</td>
-</tr>
-<tr>
-<td><strong>Texas Instruments TPA3251</strong></td>
-<td>PurePath Ultra-HD</td>
-<td>2 × 175 W (4Ω @ 36V)</td>
-<td>12 V a 36.0 V DC</td>
-<td>0.002 % (Muy bajo)</td>
-<td>Sí</td>
-<td><strong>Máxima pureza en distorsión:</strong> Misma arquitectura que el 3255 pero optimizado para voltajes de 32V a 36V.</td>
-</tr>
-<tr>
-<td><strong>Texas Instruments TPA3116D2</strong></td>
-<td>Clase D Clásica (2012)</td>
-<td>2 × 50 W (4Ω @ 21V)</td>
-<td>4.5 V a 26.0 V DC</td>
-<td>0.1 %</td>
-<td>No</td>
-<td><strong>Opción ultra-económica básica:</strong> Bueno para proyectos maker y altavoces Bluetooth pequeños, pero inferior en detalle y agudos.</td>
-</tr>
+<tr><td><strong>TPA3255</strong></td><td>18 a 53,5 V</td><td>260 W en 4 Ω; 150 W en 8 Ω</td><td>315 W en 4 Ω; 185 W en 8 Ω</td><td>El más potente de la lista. Con 12 V no enciende</td></tr>
+<tr><td><strong>TPA3251</strong></td><td>12 a 36 V</td><td>140 W en 4 Ω</td><td>175 W en 4 Ω</td><td>No lo conectes a 48 V</td></tr>
+<tr><td><strong>TPA3116D2</strong></td><td>4,5 a 26 V</td><td>unos 40 W en 4 Ω (cálculo nuestro)</td><td>50 W en 4 Ω, con 21 V</td><td>Con 24 V anda bien. Más de 26 V lo quema</td></tr>
+<tr><td><strong>MA12070</strong></td><td>4 a 26 V</td><td>30 W sostenidos en 8 Ω, sin disipador</td><td>80 W en 4 Ω, solo por momentos</td><td>Infineon ya descontinuó la versión digital MA12070P</td></tr>
 </tbody>
 </table>
 </div>
-
-</section>
-
-<section id="tecnologia-pffb">
-<h2>La revolución del Post-Filter Feedback (PFFB)</h2>
-
-<p>El talón de Aquiles tradicional de la Clase D era la <strong>dependencia de la impedancia del altavoz</strong>. Debido a que el filtro de salida LC (inductores y capacitores) se diseña para una impedancia fija (típicamente 4 Ω u 8 Ω), conectar un altavoz cuya impedancia real varía con la frecuencia causaba un realce excesivo o una caída prematura en las frecuencias agudas (&gt; 10 kHz).</p>
-<p>La tecnología <strong>Post-Filter Feedback (PFFB)</strong> resuelve esto tomando la señal de retroalimentación <em>después</em> del filtro LC de salida (en lugar de antes de los inductores), inyectándola de vuelta en la etapa de entrada del amplificador operacional:</p>
+<p>Los datos son de Texas Instruments e Infineon. La versión anterior de esta tabla rotulaba como «1 % de distorsión» cifras medidas al 10 %.</p>
 <ul>
-  <li><strong>Respuesta en frecuencia completamente plana:</strong> Inmune a la carga del altavoz (la curva de 4 Ω y 8 Ω es idéntica hasta 40 kHz).</li>
-  <li><strong>Reducción drástica de distorsión:</strong> Baja el THD+N a la mitad y mejora el factor de amortiguamiento (Damping Factor) para un control de graves más seco y preciso.</li>
-  <li><strong>Placas recomendadas con PFFB de fábrica:</strong> <em>3e Audio TPA3255, Aiyima A07 Pro (versiones actualizadas), Fosi Audio V3 / ZA3</em>.</li>
+<li><strong>TPA3255:</strong> para living y parlantes difíciles.</li>
+<li><strong>TPA3251:</strong> casi igual de limpio, con menos potencia y tope de 36 V.</li>
+<li><strong>TPA3116D2:</strong> barato y suficiente para escritorio, taller o un parlante portátil.</li>
+<li><strong>MA12070:</strong> gasta muy poco en silencio, ideal con batería. Sus 80 W son de momentos.</li>
 </ul>
-
 </section>
-<section id="fuente-alimentacion-dimensionamiento">
-<h2>Fuentes de alimentación (SMPS) y dimensionamiento eléctrico</h2>
 
-<p>El 50% del sonido de un amplificador Clase D depende de la fuente de alimentación. La afirmación publicitaria "amplificador de 600W" alimentado por un transformador de 24V 3A (72W) es una ilusión matemática.</p>
-<div class="note"><strong>Fórmula de potencia continua real:</strong>
-$$P_{real} = rac{V_{DC}^2}{2 \cdot R_{altavoz}} \cdot \eta$$
-Para un altavoz de 8 Ω con fuente de 48V y eficiencia $\eta = 0.90$:
-$$P_{real} = rac{48^2}{16} \cdot 0.90 = rac{2304}{16} \cdot 0.90 = 144 \cdot 0.90 = \mathbf{129.6	ext{ Watts por canal}}$$
+<section id="fuente">
+<h2>Qué fuente de poder usar</h2>
+<figure class="article-img"><img src="voltaje-fuente-amplificador-clase-d-watts.jpg" alt="Tabla de watts limpios por chip con fuentes de 12, 24, 32, 36 y 48 V: el TPA3255 no enciende con 12 V y entrega 133 W en 8 Ω con 48 V; TPA3251, TPA3116D2 y MA12070 pueden quemarse con 48 V" loading="lazy" width="1600" height="900"><div class="caption">El voltaje define los watts, y también qué puede quemarse.</div></figure>
+<p>Dos reglas: <strong>nunca pases el voltaje máximo del chip</strong>, y elige la corriente según cuánto quieras sostener. Watts de la fuente = volts × amperes, para todos los canales juntos.</p>
+<p>¿Y con los 12 V de un computador? Un TPA3255 no enciende: pide 18 V como mínimo. Un TPA3116D2 sí funciona, con unos 13 W en 4 Ω.</p>
+<h3>La Mean Well LRS-350-48</h3>
+<p>Es la favorita para armar un TPA3255. Entrega 48 V y 7,3 A, y en Chile la vimos entre $36.500 y $49.975. Tres cuidados:</p>
+<ul>
+<li><strong>Trae una llave 115/230.</strong> En Chile va en 230, antes de enchufarla.</li>
+<li>Se ajusta con un tornillo entre 43,2 y 52,8 V. Déjala en 48.</li>
+<li>Tiene los bornes de 220 V a la vista. Necesita caja, tierra y fusible.</li>
+</ul>
+<p>Agregar condensadores ayuda con los graves fuertes. En nuestro cálculo, 4.400 µF limitan la caída a unos 3 V con un tono de 40 Hz a tope. Con música normal no los notas.</p>
+</section>
+
+<section id="pffb">
+<h2>¿Vale la pena el PFFB?</h2>
+<figure class="article-img"><img src="pffb-amplificador-clase-d-agudos.jpg" alt="Dos gráficos de los agudos con parlantes de 4 y 8 Ω: sin PFFB hay 1,2 dB de diferencia a 20 kHz y con PFFB baja a 0,3 dB" loading="lazy" width="1600" height="900"><div class="caption">Comprobado con un amplificador completo simulado en ngspice.</div></figure>
+<p>El filtro de salida se calcula para una impedancia. Con otra, los agudos suben o bajan. El <strong>PFFB</strong> (realimentación después del filtro) toma la señal ya filtrada y la corrige.</p>
+<p>Entre 4 y 8 Ω calculamos 1,2 dB de diferencia a 20 kHz, que baja a 0,3 con PFFB. Es real, pero sutil. Si te gusta un modelo que no lo trae, no lo descartes por eso.</p>
+<p>Lo traen el Fosi V3 Mono, el Aiyima A70 y los 3e Audio A5 y A7. El <strong>Fosi ZA3 y el V3 estéreo no</strong>, aunque la versión anterior de esta guía decía lo contrario.</p>
+</section>
+
+<section id="comprar">
+<h2>Qué comprar en Chile</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Opción</th><th>Para quién</th><th>Precio visto</th><th>¿PFFB?</th><th>Ojo con</th></tr></thead>
+<tbody>
+<tr><td><strong>Placa o caja con TPA3116D2</strong></td><td>Escritorio, taller, parlantes sensibles</td><td>$31.814 a $49.011</td><td>No suele indicarlo</td><td>Usa 24 V y al menos 4 Ω</td></tr>
+<tr><td><strong>Aiyima con TPA3255 (A07)</strong></td><td>Mucha potencia por poco</td><td>desde $73.938</td><td>Confírmalo en la ficha</td><td>Mira qué fuente incluye: ahí está el límite</td></tr>
+<tr><td><strong>Fosi Audio ZA3</strong></td><td>Estéreo con entradas balanceadas</td><td>$112.990 a $179.900</td><td>No: varía hasta 1 dB en agudos</td><td>Anuncia 180 W por canal con 240 W de fuente</td></tr>
+<tr><td><strong>Fosi Audio V3 Mono (uno por parlante)</strong></td><td>Quien quiere agudos iguales con cualquier parlante</td><td>$139.990 a $159.990 cada uno</td><td>Sí</td><td>Necesitas dos</td></tr>
+<tr><td><strong>Placa y fuente Mean Well LRS-350-48</strong></td><td>Armarlo tú</td><td>Fuente: $36.500 a $49.975</td><td>Depende de la placa</td><td>220 V a la vista: caja metálica con tierra</td></tr>
+</tbody>
+</table>
 </div>
-<h3>Selección de fuente recomendada:</h3>
-<ul>
-  <li>Para exprimir al máximo una placa TPA3255 estéreo (2 canales): Utiliza una fuente conmutada industrial <strong>Mean Well LRS-350-48</strong> (48V DC, 7.3A, 350W) o <strong>Mean Well SE-600-48</strong> si vas a conectar subwoofers de 2 Ω.</li>
-  <li><strong>Filtrado de rizado:</strong> Agrega un banco desacoplador de capacitores electrolíticos Low-ESR (por ejemplo, 2 × 2200 μF / 63V) cerca de los bornes de la placa para suplir transitorios rápidos de graves sin caídas de tensión.</li>
-</ul>
-
+<p>Son precios de diciembre de 2026. No probamos estos equipos: comparamos fichas, tiendas y mediciones publicadas.</p>
+<p><strong>¿Armarlo sale más barato?</strong> Casi nunca. Con placa, fuente, caja y conectores calculamos unos $146.000, con varios precios supuestos. Un estéreo hecho parte cerca de $113.000. Ármalo para aprender, o si quieres meterlo en un mueble.</p>
+<p>Si lo que buscas es un parlante completo con caja y Bluetooth, sigue la guía para <a href="/blog/construye-tu-propio-altavoz-bluetooth-de-alta-fidelidad">construir tu propio altavoz</a>.</p>
 </section>
-<section id="montaje-masa-estrella">
-<h2>Montaje en chasis, topología de masa en estrella y eliminación de ruido</h2>
 
-<p>Para evitar el zumbido de red (hum de 50/60 Hz) y el siseo de conmutación de alta frecuencia en los tweeters, aplica estas normas de ensamblaje en tu gabinete:</p>
+<section id="montaje">
+<h2>Cómo conectarlo sin riesgo</h2>
+<figure class="article-img"><img src="conexion-segura-amplificador-clase-d-tierra.jpg" alt="Plano de conexión de un amplificador clase D con fuente abierta: enchufe, entrada con fusible y llave, tierra directa al chasis, fuente de 48 V, placa, entrada de audio aislada y dos parlantes" loading="lazy" width="1600" height="900"><div class="caption">La tierra va directo. Solo el 0 V del audio puede llegar por una resistencia.</div></figure>
+<p>La opción más segura es una <strong>fuente externa sellada</strong>, como la de un notebook: los 220 V nunca entran a tu caja. Si usas una abierta:</p>
 <ol>
-  <li><strong>Masa en Estrella (Star Ground):</strong> Debe existir un único punto central de conexión a masa en el chasis metálico de aluminio. La masa de la fuente de potencia (PGND), la masa de señal de audio (AGND) y la tierra de protección de la red eléctrica de 220V se unen exclusivamente en ese punto a través de una red Ground Lift (resistencia de 10 Ω en paralelo con capacitor de 100 nF y puente de diodos).</li>
-  <li><strong>Aislamiento de conectores RCA:</strong> Los conectores RCA hembra del panel posterior deben estar aislados del chasis mediante arandelas plásticas para no crear bucles de masa (Ground Loops).</li>
-  <li><strong>Cables de señal apantallados y cables de salida trenzados:</strong> Trenza los cables que van desde la placa a los bornes de altavoz (Binding Posts); esto cancela el campo electromagnético residual de conmutación PWM.</li>
+<li><strong>Une el pin de tierra al chasis metálico, directo</strong>, con un perno solo para eso. Si un cable de 220 V toca la caja, eso hace saltar el automático.</li>
+<li>Pasa la fase por un fusible y una llave antes de la fuente.</li>
+<li>Cubre todos los bornes. No debe quedar cobre a la vista.</li>
+<li>Aísla las entradas RCA de la caja.</li>
+<li>Une el <strong>0 V del audio</strong> al chasis en un solo punto. Aquí sí puede ir la resistencia de 10 Ω, con un condensador de 100 nF y dos diodos en paralelo.</li>
+<li>Usa cable de audio corto y apantallado, lejos de las bobinas y de los 220 V.</li>
 </ol>
-
+<div class="warning">Si no has trabajado con red eléctrica, no abras una fuente. Y si tu casa no tiene tierra ni diferencial, llama primero a un electricista autorizado por la SEC.</div>
+<h3>La primera vez</h3>
+<ol>
+<li>Mide el voltaje de la fuente <strong>antes</strong> de conectar la placa.</li>
+<li>Enciende un minuto sin parlantes. Nada debe oler ni calentarse.</li>
+<li>Mide voltaje continuo en cada salida: menos de 50 mV está bien.</li>
+<li>Conecta un parlante barato y empieza con el volumen al mínimo.</li>
+</ol>
+<p><strong>Los bornes negros no son masa.</strong> No los unas entre sí ni a la caja, y no conectes ahí un subwoofer activo.</p>
 </section>
 
+<section id="ruido">
+<h2>Zumbido, pito o soplido: cómo quitarlo</h2>
+<figure class="article-img"><img src="zumbido-amplificador-50-hz-100-hz-causas.jpg" alt="Cuatro espectros de ruido: zumbido de 50 Hz por bucle de masa, de 100 Hz por la fuente, pito por fuente conmutada o USB, y soplido por exceso de ganancia, con la primera prueba para cada uno" loading="lazy" width="1600" height="900"><div class="caption">El tono del ruido delata su origen.</div></figure>
+<ol>
+<li><strong>Desconecta el cable de audio.</strong> Si se calla, el problema viene de lo que enchufaste.</li>
+<li><strong>Pasa el notebook a batería.</strong> Si se calla, es un bucle de masa por el cargador.</li>
+<li><strong>Conecta todo a la misma zapatilla</strong> con tierra, o usa un aislador de audio con transformador.</li>
+<li><strong>Prueba otra fuente</strong> del mismo voltaje.</li>
+<li>¿Es un soplido? Baja la ganancia del amplificador y sube el volumen del equipo.</li>
+</ol>
+<div class="warning">Nunca cortes la pata de tierra ni uses un adaptador que la anule para quitar un zumbido. El ruido se va, y la protección también.</div>
+</section>
 
-<section class="faq" id="faq" aria-label="Preguntas frecuentes">
-<h2>Preguntas Frecuentes</h2>
+<section id="faq">
+<h2>Preguntas frecuentes</h2>
 <div class="faq">
-<details><summary>¿Por qué un amplificador Clase D suena 'frío' o 'digital' según algunos audiófilos?</summary><p>Esa reputación proviene de los primeros chips de los años 90 con bajas frecuencias de conmutación y filtros LC pobres. Los chips modernos de alta gama (TPA3255 con PFFB, Hypex Ncore, Purifi Eigentakt) tienen tasas de distorsión y ruido inaudibles (< 0.002%), con una neutralidad y transparencia idénticas a los mejores amplificadores Clase AB de miles de dólares.</p></details>
-<details><summary>¿Qué pasa si alimento mi placa TPA3255 con una fuente de 12V de PC?</summary><p>Funcionará, pero la potencia de salida quedará severamente limitada a menos de 10 Watts por canal antes de entrar en distorsión por recorte (clipping), desaprovechando completamente el potencial del circuito.</p></details>
-<details><summary>¿Necesita disipador térmico con ventilador un amplificador Clase D?</summary><p>En aplicaciones domésticas normales de música estéreo, un buen disipador pasivo de aluminio anodizado es más que suficiente debido a su eficiencia del 90%. Solo se recomienda ventilación forzada en aplicaciones de megafonía continua (PA) o en subwoofers sometidos a tonos senoidales constantes a máxima potencia.</p></details>
-<details><summary>¿Puedo conectar un amplificador Clase D en modo puente mono (PBTL)?</summary><p>Sí. La mayoría de las placas basadas en TPA3255 o TPA3116 tienen micro-interruptores o jumpers para configurar el chip en Parallel Bridge Tied Load (PBTL). Esto une las salidas en paralelo duplicando la entrega de corriente para alimentar subwoofers exigentes de 2 Ω con hasta 600 W pico.</p></details>
-<details><summary>¿Por qué se calientan los inductores del filtro de salida LC?</summary><p>Los inductores de salida deben estar construidos con núcleos toroidales de polvo de hierro especial o ferritas blindadas de bajas pérdidas por histéresis a 400 kHz (como Sagami, Coilcraft o Wurth). Si la placa usa inductores baratos de núcleo sólido no blindados, se calentarán intensamente debido a las corrientes parásitas de Foucault generadas por la portadora PWM.</p></details>
-</div>
+<details><summary>¿Cuántos watts necesito para un living?</summary><p>Con parlantes de 87 dB y a 2,5 metros, unos 20 W limpios por canal bastan para escuchar fuerte. Si tus parlantes son de 84 dB, el doble. Más potencia da margen para los golpes, no mejor sonido.</p></details>
+<details><summary>¿Qué pasa si alimento un TPA3255 con 12 V?</summary><p>No enciende. El chip necesita entre 18 y 53,5 V. Para 12 V elige una placa con TPA3116D2, que parte en 4,5 V y entrega unos 13 W en 4 Ω con ese voltaje.</p></details>
+<details><summary>¿Un amplificador clase D necesita disipador?</summary><p>Los de potencia, sí. Con música fuerte, un TPA3255 estéreo bota unos 6 W de calor, y hasta 26 W con un tono continuo. El chip es muy chico: sin disipador se protege y se corta. El ventilador rara vez hace falta en casa.</p></details>
+<details><summary>¿Puedo conectar parlantes de 4 Ω y de 8 Ω?</summary><p>Sí. Con 4 Ω entrega casi el doble de watts y exige más a la fuente. No bajes de 4 Ω por canal, salvo que la ficha lo permita o uses el modo mono en paralelo.</p></details>
+<details><summary>¿Qué es el modo PBTL o mono?</summary><p>Une los dos canales para mover un solo parlante de baja impedancia, como un subwoofer de 2 Ω. El TPA3255 da así 480 W limpios. Se activa con un puente en la placa. No unas las salidas de una placa que no esté en ese modo.</p></details>
+<details><summary>¿Por qué se calientan las bobinas aunque no suene nada?</summary><p>Por la corriente de conmutación, que circula siempre. Con 48 V y 10 µH son unos 2,7 A de punta a punta. Tibias es normal. Si queman, suelen ser de mala calidad o estar cerca de saturarse.</p></details></div>
 </section>
 
-<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. El código, esquemas y parámetros de diseño son de carácter técnico y deben validarse con las hojas de datos de los fabricantes correspondientes. Si detectas un error técnico o tienes una sugerencia, puedes <a href="/contact">contactarnos directamente</a>.</p>
+<p class="disclosure">Este artículo es contenido editorial independiente: no contiene ubicaciones patrocinadas ni enlaces de afiliado. No probamos los equipos nombrados. Los watts son cálculos nuestros, comparados con datos de fabricantes, y el filtro se comprobó en un simulador. Los 220 V pueden matar: ante la duda, usa una fuente externa sellada o llama a un electricista autorizado por la SEC. Si detectas un error técnico o tienes una sugerencia, puedes <a href="/contact">contactarnos directamente</a>.</p>
 
 <div class="cta">
   <h3>Continúa explorando tutoriales técnicos</h3>
@@ -482,14 +478,22 @@ $$P_{real} = rac{48^2}{16} \cdot 0.90 = rac{2304}{16} \cdot 0.90 = 144 \cdot 0
 
 <section class="editorial-sources" aria-label="Fuentes primarias" style="margin:48px 0 24px;padding:22px 24px;background:#ffffff;border:1px solid rgba(30,25,15,.09);border-radius:12px;">
 <h2 style="margin-top:0;font-family:Georgia,serif;font-weight:400;font-size:1.4rem;color:#1e1b15;">Fuentes primarias y lecturas recomendadas</h2>
-<p style="font-size:.9rem;color:#57534a;">Hojas de datos oficiales, estándares internacionales de ingeniería y documentación técnica citada en este artículo.</p>
+<p style="font-size:.9rem;color:#57534a;">Los precios se vieron en diciembre de 2026 en MCI Electronics, Audiostore, HiFi.cl, Needle, LK, Afel y Mercado Libre, y cambian seguido. Los cálculos de potencia, filtro y volumen son propios.</p>
 <ul>
-<li><a href="https://www.ti.com/" target="_blank" rel="noopener noreferrer">Texas Instruments — TPA3255 315-W Stereo / 600-W Mono Ultra-HD Analog-Input Class-D Amplifier Datasheet</a></li>
-<li><a href="https://www.ti.com/lit/an/slaa701a/slaa701a.pdf" target="_blank" rel="noopener noreferrer">Texas Instruments Application Report (SLAA701) — Post-Filter Feedback (PFFB) Design for Class-D Amplifiers</a></li>
-<li><a href="https://www.infineon.com/" target="_blank" rel="noopener noreferrer">Infineon Technologies — MERUS MA12070 Proprietary Multi-level Switching Class-D Audio Amplifier</a></li>
-<li><a href="https://www.aes.org/" target="_blank" rel="noopener noreferrer">Audio Engineering Society (AES) — High-Performance Class-D Audio Amplifiers and Filter Topologies</a></li>
+<li><a href="https://www.ti.com/product/TPA3255" target="_blank" rel="noopener noreferrer">Texas Instruments — TPA3255, potencia y voltajes (en inglés)</a></li>
+<li><a href="https://www.ti.com/product/TPA3251" target="_blank" rel="noopener noreferrer">Texas Instruments — TPA3251 (en inglés)</a></li>
+<li><a href="https://www.ti.com/lit/ds/symlink/tpa3116d2.pdf" target="_blank" rel="noopener noreferrer">Texas Instruments — Ficha del TPA3116D2 (PDF, en inglés)</a></li>
+<li><a href="https://www.ti.com/lit/pdf/slaa701" target="_blank" rel="noopener noreferrer">Texas Instruments — Diseño del filtro LC, SLAA701 (en inglés)</a></li>
+<li><a href="https://ti.com/lit/pdf/slaa788" target="_blank" rel="noopener noreferrer">Texas Instruments — PFFB en TPA324x y TPA325x, SLAA788 (en inglés)</a></li>
+<li><a href="https://cdn.sparkfun.com/assets/8/6/d/d/4/MA12070_Datasheet.pdf" target="_blank" rel="noopener noreferrer">Infineon — Ficha del MA12070 (PDF, en inglés)</a></li>
+<li><a href="https://www.meanwell.com/catalog/product/files/basic-html/page5.html" target="_blank" rel="noopener noreferrer">Mean Well — Serie LRS de 150 a 350 W (en inglés)</a></li>
+<li><a href="https://www.pragmaticaudio.com/reviews/2024/04/fosi-audio-v3-mono/" target="_blank" rel="noopener noreferrer">Pragmatic Audio — Fosi V3 Mono, potencia por fuente y PFFB (en inglés)</a></li>
+<li><a href="https://sound-au.com/earthing.htm" target="_blank" rel="noopener noreferrer">Rod Elliott — Puesta a tierra en equipos de audio (en inglés)</a></li>
+<li><a href="https://www.federalregister.gov/documents/2024/06/12/2024-12744/trade-regulation-rule-relating-to-power-output-claims-for-amplifiers-utilized-in-home-entertainment" target="_blank" rel="noopener noreferrer">FTC — Cómo se deben anunciar los watts en Estados Unidos (en inglés)</a></li>
+<li><a href="https://mcielectronics.cl/marcas/fosi-audio/" target="_blank" rel="noopener noreferrer">MCI Electronics — Fosi Audio en Chile</a></li>
+<li><a href="https://lk.cl/p/7438" target="_blank" rel="noopener noreferrer">LK — Fuente Mean Well LRS-350-48</a></li>
 </ul>
-<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces y especificaciones revisadas: 15 de agosto de 2026.</p>
+<p style="font-size:.75rem;color:#8b8577;margin-bottom:0;">Enlaces revisados: 29 de diciembre de 2026.</p>
 </section>
 </main>
 
@@ -553,5 +557,6 @@ $$P_{real} = rac{48^2}{16} \cdot 0.90 = rac{2304}{16} \cdot 0.90 = 144 \cdot 0
   });
 })();
 </script>
+<script src="/tienda/tienda.js?v=7" defer></script>
 </body>
 </html>
